@@ -345,9 +345,61 @@ main{padding:12px}
 .app-info-actions [hidden]{display:none!important}
 .app-info-status{min-height:1.5em;margin:9px 0 0;font-size:10.5px;color:var(--muted);line-height:1.4}
 @media (max-width:350px){.app-info-grid{grid-template-columns:1fr}.app-info-actions{display:block}.app-info-actions .btn{width:100%;margin-bottom:7px}}
+
+/* Intraday candlestick scenarios — observation and conditional confirmation */
+.candle-panel{margin:0 0 14px;padding:14px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.candle-title{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.candle-title h3{margin:0;font-size:16px;color:var(--navy)}
+.candle-time{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}
+.candle-state{font-size:10px;font-weight:800;border-radius:99px;padding:6px 9px;background:#e8f3ee;color:#16794f;white-space:nowrap}
+.candle-state.bearish{background:#faeeee;color:#b44749}.candle-state.neutral{background:#f3f2e7;color:#876b25}
+.candle-chart{width:100%;height:auto;display:block;background:#f8fafb;border:1px solid #e6ecec;border-radius:12px;touch-action:pan-y}
+.candle-readout{border:1px solid #dcebe7;background:#f5faf8;border-radius:10px;padding:9px 11px;font-size:11px;line-height:1.6;min-height:38px;margin-top:7px;font-variant-numeric:tabular-nums}
+.candle-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:11px 0}
+.candle-facts>div{border:1px solid #e3e8e8;border-radius:10px;padding:9px;min-width:0}
+.candle-facts small{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}.candle-facts b{font-size:12px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.candle-scenarios{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:11px 0}
+.candle-scenarios>div{padding:10px;border-radius:10px;background:#f2f8f4;border:1px solid #d8e9de;font-size:11px;line-height:1.55}
+.candle-scenarios>div:last-child{background:#fbf3f3;border-color:#eed9d9}.candle-scenarios b{display:block;margin-bottom:4px;color:#157c50}.candle-scenarios>div:last-child b{color:#ad4245}
+.candle-note{color:var(--muted);font-size:10px;line-height:1.6}
+@media(max-width:350px){.candle-panel{padding:11px}.candle-scenarios{grid-template-columns:1fr}.candle-facts{gap:5px}.candle-facts>div{padding:7px}}
+
+/* Personal watchlist — 16 responsive quote tiles */
+.mm9-watch-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mm9-watch-head h3{margin:0}.mm9-watch-meta{font-size:11px;color:var(--muted);margin:5px 0}
+.mm9-watch-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:11px 0}
+.mm9-watch-controls input{flex:1 1 145px;min-width:0;max-width:100%;border:1px solid #dae2e2;border-radius:11px;padding:11px;font:inherit;font-size:13px}
+.mm9-watch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+.mm9-watch-tile{position:relative;min-width:0;border:1px solid #dce4e3;border-radius:15px;padding:12px 10px;background:#fff;cursor:pointer;text-align:left;min-height:158px;display:flex;flex-direction:column;gap:5px;transition:box-shadow .2s}
+.mm9-watch-tile:focus-visible{outline:3px solid #a5c8b6;outline-offset:2px}
+.mm9-watch-tile:hover{box-shadow:0 5px 16px rgba(17,52,70,.11)}
+.mm9-watch-name{font-weight:850;font-size:12px;padding-right:22px;overflow-wrap:anywhere;color:var(--navy)}
+.mm9-watch-fullname{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm9-watch-price{font-size:18px;font-weight:900;letter-spacing:-.4px;margin-top:7px;white-space:nowrap}
+.mm9-watch-move{font-size:12px;font-weight:850}.mm9-watch-mini{font-size:10px;color:#637781;line-height:1.5}
+.mm9-watch-quote-age{margin-top:auto;padding-top:6px;font-size:9px;color:#74818A}
+.mm9-watch-remove{position:absolute;right:8px;top:8px;border:1px solid #dce5e4;background:#fff;border-radius:50%;width:24px;height:24px;font-size:15px;line-height:20px;text-align:center;cursor:pointer;color:#6b7981}
+.mm9-watch-empty{border:1px dashed #cddbd6;padding:17px;border-radius:14px;color:var(--muted);font-size:12px;line-height:1.55;margin-top:10px}
+.mm9-market-notice{border-left:3px solid #c49736;padding-left:11px;margin:11px 0;color:#344b55;font-size:12px;line-height:1.5}
+.mm9-market-notice strong{color:var(--navy)}.mm9-market-notice small{display:block;color:var(--muted)}
+@media(max-width:620px){.mm9-watch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mm9-watch-tile{min-height:150px}.mm9-watch-price{font-size:17px}}
+
+/* Dedicated Radar watchlist view; six-item bottom navigation remains uncluttered. */
+.radar-view-switch{display:flex;gap:8px;background:#e9efee;border-radius:14px;padding:5px;margin:0 0 13px}
+.radar-view-switch button{flex:1;border:0;background:transparent;border-radius:10px;padding:11px 7px;color:#536873;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.radar-view-switch button.active{background:#12344a;color:#fff;box-shadow:0 2px 8px rgba(18,52,74,.12)}
+.radar-view-switch span{display:inline-block;margin-left:2px;font-size:10px;opacity:.82}
+.mm9-home-watch-shortcut{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 2px}
+.mm9-home-watch-shortcut button{font-size:11px;padding:9px 12px}
+.sessionbox{cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:91px;gap:3px}
+.sessionbox:focus-visible{outline:3px solid #65b49b;outline-offset:2px}
+.sessionbox .session-price{display:block;color:#14614f;font-style:normal;font-size:11px;font-weight:850;line-height:1.25;margin-top:4px;overflow-wrap:anywhere}
+.sessionbox .session-price.session-hint{color:#4c6573;font-size:10px;font-weight:700}
+.sessionbox span{line-height:1.35}
+@media(max-width:600px){.sessiongrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sessionbox{min-height:95px}.radar-view-switch button{font-size:12px}}
 </style>
-<meta name="mm9-version" content="5.3.1"/>
-<meta name="mm9-build" content="2026.11.08-r531-app-info"/>
+<meta name="mm9-version" content="5.3.4"/>
+<meta name="mm9-build" content="2026.12.07-r534-radar-watchlist-session-prices"/>
 </head>
 <body>
 <div id="breadthLayer" class="breadth-layer" role="dialog" aria-modal="true" aria-label="Nifty 50 constituent performance" hidden style="display:none" onclick="if(event.target===this)closeBreadthExplorer()">
@@ -409,6 +461,7 @@ main{padding:12px}
    <button onclick="selectQuickStock('TCS.NS')">TCS</button>
   </div>
   <div id="watchStatus" class="watch-status">Watching Indian Market · NSE stock lookup also available using the exchange ticker (.NS or .BO).</div>
+  <div class="mm9-home-watch-shortcut"><button class="btn soft" type="button" onclick="mm9AddCurrentAndOpenRadar()">＋ Add selected stock to Watchlist</button><button class="btn soft" type="button" onclick="mm9OpenRadarWatchlist()">My Watchlist ↗</button></div>
   <div id="breadthWatchNav" class="breadth-watch-nav"><span id="breadthWatchProgress">Selected stock 1 / 1</span><button type="button" onclick="stepBreadthWatch(-1)">← Previous</button><button type="button" onclick="stepBreadthWatch(1)">Next →</button><button type="button" onclick="clearBreadthWatch()">Clear list</button></div>
  </div>
  <div class="pulse-tabs" role="group" aria-label="Pulse timeframe">
@@ -441,6 +494,12 @@ main{padding:12px}
     </div>
     <div id="frameCaution" class="period-extra">Observed momentum only, not a prediction.</div>
   </div>
+   <div id="candlestickPanel" class="candle-panel" style="display:none" aria-live="polite">
+     <div class="candle-title"><div><h3 id="candleHeading">Candlestick Pattern & Next-Candle Scenarios</h3><div class="candle-time" id="candleTime">Completed candles only</div></div><span class="candle-state neutral" id="candleDirection">Awaiting data</span></div>
+     <div id="candleChartWrap"></div>
+     <div class="candle-readout" id="candleReadout" role="status">Touch or hover over a candle to see open, high, low and close.</div>
+     <div id="candleInterpretation"></div>
+   </div>
    <div class="card period-explainer" style="margin:0 0 12px"><h3>When was this reading updated?</h3>
     <div class="ss" id="frameNext">Each timeframe uses the last completed trading interval.</div>
     <div class="ss" id="frameLastBar" style="margin-top:6px">Last recorded candle: waiting for data.</div>
@@ -515,6 +574,11 @@ main{padding:12px}
 </section>
 
 <section id="radar" class="section">
+ <div class="radar-view-switch" role="tablist" aria-label="Radar views">
+   <button id="radarViewOverview" class="active" role="tab" aria-selected="true" aria-controls="radarOverviewPane" onclick="switchRadarView('overview')">Market Radar</button>
+   <button id="radarViewWatchlist" role="tab" aria-selected="false" aria-controls="radarWatchPane" onclick="switchRadarView('watchlist')">My Watchlist <span id="radarWatchBadge">0</span></button>
+ </div>
+ <div id="radarOverviewPane" role="tabpanel">
  <div class="card">
   <div class="smallcaps">Market Radar</div>
   <div class="radar">
@@ -526,19 +590,32 @@ main{padding:12px}
   </div>
  </div>
  <div class="card"><h3>What Changed?</h3><div id="changeBox" class="alert amber">Refresh the data to compare the latest reading with the previous saved refresh on this device.</div></div>
+ </div>
+ <div id="radarWatchPane" role="tabpanel" style="display:none">
+  <div class="card" id="mm9WatchlistPanel" style="margin:0 0 14px">
+   <div class="mm9-watch-head"><div><h3>My Stock Watchlist <span id="mm9WatchCount" style="font-size:12px;color:#72818A">0 / 16</span></h3><div class="mm9-watch-meta">Your selected NSE / BSE stocks · prices may be delayed</div></div><button class="btn soft" type="button" id="mm9WatchRefresh" onclick="mm9WatchRefresh(true)">Refresh prices ↻</button></div>
+   <div class="mm9-watch-controls"><input id="mm9WatchInput" list="stockOptions" placeholder="Search company or enter RELIANCE.NS" aria-label="Add stock to watchlist" onkeydown="if(event.key==='Enter')mm9WatchAddFromInput()"/><button class="btn primary" type="button" onclick="mm9WatchAddFromInput()">+ Add</button><button type="button" class="btn soft" onclick="mm9WatchAddCurrent()">Add current</button></div>
+   <div id="mm9WatchFeedback" class="ss" role="status" aria-live="polite">Add up to 16 stocks. Your choices are saved on this device.</div>
+   <div class="mm9-watch-grid" id="mm9WatchGrid"></div>
+ </div>
+
+ </div>
 </section>
 
 <section id="markets" class="section">
  <div class="card">
   <h3>Market Session Monitor</h3>
   <div class="sessiongrid">
-   <div class="sessionbox clickable" onclick="openDetail('indiaSession')"><b>India</b><span id="indiaSession">--</span></div>
-   <div class="sessionbox clickable" onclick="openDetail('gift')"><b>GIFT Nifty</b><span id="giftSession">--</span></div>
-    <div class="sessionbox clickable" onclick="openDetail('global')"><b>US Markets</b><span id="usSession">--</span></div>
-    <div class="sessionbox clickable" onclick="openDetail('sgx')"><b>Singapore · SGX</b><span id="sgxSession">--</span></div>
-    <div class="sessionbox clickable" onclick="openGoldDetail()"><b>Gold · India benchmark</b><span id="goldSession">Quote pending</span></div>
-    <div class="sessionbox clickable" onclick="openSilverDetail()"><b>Silver · India benchmark</b><span id="silverSession">Quote pending</span></div>
+   <div class="sessionbox clickable" onclick="openSessionMonitor('india')"><b>India</b><span id="indiaSession">--</span><em id="sessionPriceIndia" class="session-price">Nifty —</em></div>
+   <div class="sessionbox clickable" onclick="openSessionMonitor('cas')"><b>Closing Auction · CAS</b><span id="mm9CasState">From 3:30 PM</span><em class="session-price session-hint">Cash benchmarks ↗</em></div>
+   <div class="sessionbox clickable" onclick="openSessionMonitor('fno')"><b>NSE Index &amp; Stock F&amp;O</b><span id="mm9FoState">Until 3:45 PM*</span><em class="session-price session-hint">Spot reference ↗</em></div>
+   <div class="sessionbox clickable" onclick="openSessionMonitor('gift')"><b>GIFT Nifty</b><span id="giftSession">--</span><em id="sessionPriceGift" class="session-price">—</em></div>
+    <div class="sessionbox clickable" onclick="openSessionMonitor('us')"><b>US Markets</b><span id="usSession">--</span><em id="sessionPriceUS" class="session-price">Nasdaq —</em></div>
+    <div class="sessionbox clickable" onclick="openSessionMonitor('sgx')"><b>Singapore · SGX</b><span id="sgxSession">--</span><em id="sessionPriceSGX" class="session-price">STI —</em></div>
+    <div class="sessionbox clickable" onclick="openSessionMonitor('gold')"><b>Gold · India benchmark</b><span id="goldSession">Quote pending</span><em id="sessionPriceGold" class="session-price">24K —</em></div>
+    <div class="sessionbox clickable" onclick="openSessionMonitor('silver')"><b>Silver · India benchmark</b><span id="silverSession">Quote pending</span><em id="sessionPriceSilver" class="session-price">999 —</em></div>
   </div>
+  <div class="ss" style="margin-top:8px">Tap any session to compare available prices, daily change and quote timestamps. Auction and futures sessions use cash prices only as reference, not indicative auction prices or futures settlement prices.</div>
   <div class="ss" style="margin-top:8px">Indian cash equities, Singapore equities, US markets, GIFT Nifty and published Indian metal benchmark rates have their own daily update schedule; global financial markets follow different sessions. Market data availability is source-dependent; weekend and exchange holiday schedules may differ.</div>
  </div>
 
@@ -631,14 +708,23 @@ main{padding:12px}
  <div class="card app-info" id="appInfoCard" aria-labelledby="appInfoHeading">
   <div class="app-info-title"><div><h3 id="appInfoHeading">App Info</h3><div class="app-info-label">MoneyMantra 9 Market Intelligence</div></div><span class="badge" aria-label="Current loaded release">CURRENT APP</span></div>
   <div class="app-info-grid">
-   <div class="app-info-stat"><span>App version</span><strong id="mm9AppVersion">5.3.1</strong></div>
-   <div class="app-info-stat"><span>Release date</span><strong id="mm9AppRelease">08 Nov 2026</strong></div>
+   <div class="app-info-stat"><span>App version</span><strong id="mm9AppVersion">5.3.4</strong></div>
+   <div class="app-info-stat"><span>Release date</span><strong id="mm9AppRelease">07 Dec 2026</strong></div>
   </div>
-  <div class="app-info-release"><span>Release ID</span><b id="mm9ReleaseId">2026.11.08-r531-app-info</b></div>
+  <div class="app-info-release"><span>Release ID</span><b id="mm9ReleaseId">2026.12.07-r534-radar-watchlist-session-prices</b></div>
   <div class="app-info-actions"><button class="btn soft" type="button" id="mm9CheckVersionBtn" onclick="checkForAppUpdate()">Check for updates</button><button class="btn primary" type="button" id="mm9ReloadVersionBtn" onclick="reloadLatestApp()" hidden>Reload latest version</button></div>
   <p id="mm9VersionStatus" class="app-info-status" role="status" aria-live="polite">This is the version currently loaded on your device.</p>
  </div>
 
+ <div class="card" id="mm9Regulations">
+  <h3>Market Rules &amp; Closing Auction</h3>
+  <p class="ss">CAS means Closing Auction Session in the stock market. Revised NSE arrangements are effective 7 December 2026.</p>
+  <div class="mm9-market-notice"><strong>Regular shares trade until 3:30 PM</strong><small>Eligible shares then enter the closing auction, approximately 3:31–3:40 PM. The auction helps determine their official closing price.</small></div>
+  <div class="mm9-market-notice"><strong>F&amp;O normally trades until 3:45 PM</strong><small>Expiring derivative contracts stop trading at 3:30 PM on their expiry day. Expiry settlement uses the underlying VWAP over 3:00–3:30 PM, not the auction close.</small></div>
+  <div class="mm9-market-notice"><strong>Other recent implementation notices</strong><small>NSE's 3 December trading-system go-live notice and 5 December index-derivatives position-monitoring changes were issued ahead of the 7 December implementation.</small></div>
+  <div class="quick-stocks"><a class="btn soft" target="_blank" rel="noopener noreferrer" href="https://www.nseindia.in/static/products-services/closing-auction-session">NSE CAS rules ↗</a><a class="btn soft" target="_blank" rel="noopener noreferrer" href="https://nsearchives.nseindia.com/content/circulars/CMTR77754.pdf">NSE implementation ↗</a><a class="btn soft" target="_blank" rel="noopener noreferrer" href="https://nsearchives.nseindia.com/content/circulars/SURV77779.pdf">F&amp;O monitoring ↗</a></div>
+  <p class="ss">The app displays market context, not order-entry availability. Auction eligibility, indicative prices and settlement values must be verified with the exchange or your broker. Source data can be delayed.</p>
+ </div>
  <div class="card">
   <h3>Refresh & Alerts</h3>
   <div class="toggle">Current check: 15 seconds after each refresh<div id="autoSwitch" class="switch on" onclick="toggleAuto()"></div></div>
@@ -759,18 +845,27 @@ function istParts(at=new Date()){
  return {date:`${p.year}-${p.month}-${p.day}`,minute:Number(p.hour)*60+Number(p.minute),weekday:p.weekday};
 }
 function mm9SessionMinute(s){const [h,m]=String(s).split(':').map(Number);return h*60+m;}
+function mm9CasSchedule(s,date){return date>='2026-12-07'&&s?.type==='regular'?{auctionStart:'15:30',auctionEnd:'15:40',quoteFinalUntil:'16:00',foClose:'15:45',expiryClose:'15:30',postCloseStart:'15:50',postCloseEnd:'16:00'}:null;}
+function mm9CashPhase(at=new Date(),schedule=null){
+ const t=istParts(at),s=schedule||activeNseSession(at),cas=mm9CasSchedule(s,t.date);
+ if(!cas)return {phase:null,quotePoll:false,cas};
+ if(t.minute>=930&&t.minute<940)return {phase:'Closing Auction',quotePoll:true,cas};
+ if(t.minute>=940&&t.minute<960)return {phase:t.minute>=950?'Post-Close':'Finalising Close',quotePoll:true,cas};
+ return {phase:null,quotePoll:false,cas};
+}
 function localSessionInfo(at=new Date()){
  const p=istParts(at),special=MM9_FALLBACK_SPECIALS[p.date];
  const schedule=special||((p.date.startsWith('2026-')&&MM9_NSE_HOLIDAYS_2026.has(p.date))?{type:'holiday',name:'NSE trading holiday'}:
   ['Sat','Sun'].includes(p.weekday)?{type:'weekend-closed',name:'Weekend'}:{type:'regular',name:'Regular NSE cash market',preOpen:'09:00',open:'09:15',close:'15:30'});
- const state=!schedule.open?'Closed':p.minute>=mm9SessionMinute(schedule.open)&&p.minute<mm9SessionMinute(schedule.close)?'Open':schedule.preOpen&&p.minute>=mm9SessionMinute(schedule.preOpen)&&p.minute<mm9SessionMinute(schedule.open)?'Pre-Open':'Closed';
- return {ok:true,date:p.date,state,openNow:state==='Open',sessionType:schedule.type,sessionName:schedule.name,open:schedule.open||null,close:schedule.close||null,preOpen:schedule.preOpen||null,source:'Published session timetable',verified:!!special||(p.date.startsWith('2026-')&&MM9_NSE_HOLIDAYS_2026.has(p.date))};
+ const cas=mm9CasSchedule(schedule,p.date);
+ const state=!schedule.open?'Closed':p.minute>=mm9SessionMinute(schedule.open)&&p.minute<mm9SessionMinute(schedule.close)?'Open':cas&&p.minute>=930&&p.minute<940?'Auction':cas&&p.minute>=950&&p.minute<960?'Post-Close':cas&&p.minute>=940&&p.minute<950?'Finalising':schedule.preOpen&&p.minute>=mm9SessionMinute(schedule.preOpen)&&p.minute<mm9SessionMinute(schedule.open)?'Pre-Open':'Closed';
+ return {ok:true,date:p.date,state,openNow:state==='Open'||state==='Auction',quoteRefresh:['Open','Auction','Finalising','Post-Close'].includes(state),sessionType:schedule.type,sessionName:schedule.name,open:schedule.open||null,close:schedule.close||null,preOpen:schedule.preOpen||null,cas,source:'Published session timetable',verified:!!special||(p.date.startsWith('2026-')&&MM9_NSE_HOLIDAYS_2026.has(p.date))};
 }
 function activeNseSession(at=new Date()){
  const info=istParts(at);if(nseSession?.date===info.date&&Date.now()-nseSessionFetchedAt<110000&&Math.abs(Date.now()-at.getTime())<120000)return nseSession;
  return localSessionInfo(at);
 }
-function marketOpenNow(at=new Date()){return activeNseSession(at).state==='Open'}
+function marketOpenNow(at=new Date()){return ['Open','Auction','Finalising','Post-Close'].includes(activeNseSession(at).state)}
 function marketStatus(at=new Date()){return activeNseSession(at).state}
 function indiaSpecialSession(at=new Date()){const s=activeNseSession(at);return s.sessionType!=='regular'&&s.sessionType!=='holiday'&&s.sessionType!=='weekend-closed'?s:null;}
 function indianSessionAllowsLiveUpdate(){return marketOpenNow()}
@@ -784,7 +879,7 @@ async function refreshNseSession(force=false){
   try{
    const r=await fetch(`${API_BASE}/api/market-session`,{cache:'no-store',signal:controller.signal,headers:{Accept:'application/json'}});
    if(!r.ok)throw Error('Market schedule temporarily unavailable');
-   const j=await r.json();if(j?.ok&&['Open','Closed','Pre-Open'].includes(j.state)&&j.date===dateIST()){
+   const j=await r.json();if(j?.ok&&['Open','Closed','Pre-Open','Auction','Finalising','Post-Close'].includes(j.state)&&j.date===dateIST()){
      nseSession=j;nseSessionFetchedAt=Date.now();
      if(marketData?.nifty)render();
    }
@@ -1010,7 +1105,7 @@ function render(){
  document.getElementById('pulseState').textContent=Number.isFinite(marketData.nifty?.pct)?m.state:'DATA UNAVAILABLE';
  document.getElementById('confidence').textContent=Number.isFinite(marketData.nifty?.pct)?m.confidence+'%':'—';
  document.getElementById('volatility').textContent=m.vol;
- document.getElementById('marketState').textContent=marketStatus()==='Closed'?'Closed · snapshot retained':marketStatus();
+ document.getElementById('marketState').textContent=marketStatus()==='Closed'?'Closed · snapshot retained':marketStatus()==='Auction'?'Closing auction · selected shares':marketStatus()==='Finalising'?'Closing prices being finalised':marketStatus()==='Post-Close'?'Post-closing · official price':marketStatus();
  const age=dataAgeMinutes();
  const stale=document.getElementById('staleNote');
  if(isFinalCloseSnapshot()){
@@ -1020,7 +1115,12 @@ function render(){
    stale.style.display='block';
    stale.innerHTML=`<b>Data update notice:</b> the latest verified market reading is from ${marketData.timestamp}. The app checked again recently, but a newer public-source update was unavailable. Confidence is automatically reduced until fresher data is received.`;
  }else stale.style.display='none';
- document.getElementById('indiaSession').textContent=marketStatus();
+ mm9SessionPrices();
+ document.getElementById('indiaSession').textContent=marketStatus()==='Auction'?'Closing Auction':marketStatus()==='Finalising'?'Final price process':marketStatus()==='Post-Close'?'Post-closing':marketStatus();
+ const casStatus=document.getElementById('mm9CasState'),foStatus=document.getElementById('mm9FoState'),session=activeNseSession(),day=istParts();
+ const applicable=!!mm9CasSchedule({type:session.sessionType},day.date);
+ if(casStatus)casStatus.textContent=applicable?(day.minute>=930&&day.minute<940?'Active · to 3:40 PM':day.minute<930?'3:30–3:40 PM':'Session completed'):'Not scheduled';
+ if(foStatus)foStatus.textContent=applicable?(day.minute<555?'Before open':day.minute<945?'Regular contracts · to 3:45 PM':'Closed'):'Follow session calendar';
  document.getElementById('giftSession').textContent=giftSessionStatus();
  document.getElementById('usSession').textContent=usSessionStatus();
  document.getElementById('sgxSession').textContent=sgxSessionStatus();
@@ -1046,7 +1146,7 @@ function render(){
  if(es) es.textContent=`Calculated from ${marketData.mode||'available market data'} · ${marketData.timestamp||'timestamp unavailable'}`;
  document.getElementById('dataTime').textContent=(isFinalCloseSnapshot()?'Market close · ':'Data as of · ')+(marketData.timestamp||'timestamp unavailable');
  document.getElementById('heroSource').textContent=isFinalCloseSnapshot()?'FINAL CLOSE':(lastSuccessfulMode==='live'?'PUBLIC WEB REFRESH':freshnessLabel().toUpperCase());
- document.getElementById('marketPill').textContent='● '+(marketStatus()==='Open'&&indiaSpecialSession()?'OPEN · SPECIAL':marketStatus().toUpperCase());
+ document.getElementById('marketPill').textContent='● '+(marketStatus()==='Open'&&indiaSpecialSession()?'OPEN · SPECIAL':marketStatus()==='Auction'?'CAS AUCTION':marketStatus()==='Finalising'?'FINALISING':marketStatus()==='Post-Close'?'POST-CLOSE':marketStatus().toUpperCase());
  document.getElementById('radGift').textContent='GIFT '+icon(marketData.gift?.pct);
  document.getElementById('radPrice').textContent='PRICE '+icon(marketData.nifty?.pct);
  document.getElementById('radVix').textContent='VIX '+(!Number.isFinite(marketData.vix?.pct)?'◌':marketData.vix.pct>0?'🔴':marketData.vix.pct<0?'🟢':'🟡');
@@ -2458,11 +2558,16 @@ function openDetail(type,arg){
  if(type==='indiaSession'){
    const session=activeNseSession(),date=escText(session.date||dateIST()),source=escText(session.source||'Trading timetable');
    const hours=session.open?`${escText(session.open)}–${escText(session.close)} IST`:'No continuous session scheduled';
+   const cas=mm9CasSchedule({type:session.sessionType},session.date);
+   const casDetails=cas?`<div class="detailsection"><h4>Closing Auction & F&amp;O · from 7 Dec 2026</h4>
+   <div class="detailgrid">${detailCell('Cash trading','09:15–15:30')}${detailCell('CAS · eligible shares','15:31–15:40')}${detailCell('F&O regular contracts','Until 15:45')}${detailCell('F&O expiry contracts','Until 15:30')}${detailCell('Cash post-close','15:50–16:00')}${detailCell('Expiry VWAP period','15:00–15:30')}</div>
+   <p class="ss">During 15:30–15:31 the exchange transitions to the auction. The auction helps determine official cash closing prices for eligible securities; it is not the settlement-price basis for expiring F&amp;O contracts. Intraday quote providers may not publish the auction's indicative prices.</p>
+   <a target="_blank" rel="noopener noreferrer" href="https://www.nseindia.in/static/products-services/closing-auction-session">Read NSE closing auction guidance ↗</a></div>`:'';
    return showSheet('Indian Cash Market',marketStatus(),`<div class="detailsection"><h4>Indian equity trading calendar</h4>
      <div class="detailgrid">${detailCell('Date',date)}${detailCell('Session',escText(session.sessionName||'Regular equity session'))}${detailCell('Trading hours',hours)}${detailCell('Schedule source',source)}</div>
      <p class="ss">Exchange holidays, special weekends and shortened trading days can change market hours. The app follows the latest available schedule or exchange status. If a fresh exchange status is unavailable, its published schedule is used.</p>
-     <p class="ss">Market quotes are checked approximately every 15 seconds during active trading while the app is visible. Public providers may still publish delayed or unchanged prices. Read the quote timestamp before acting.</p>
-     <a href="https://www.nseindia.com/resources/exchange-communication-holidays" target="_blank" rel="noopener noreferrer">Official NSE hours and holidays ↗</a></div>`);
+     <p class="ss">Quotes are checked approximately every 15 seconds during continuous trading and the closing-price process, while the app is visible. Public providers may publish delayed or unchanged prices. Read the quote timestamp before acting.</p>
+     <a href="https://www.nseindia.com/resources/exchange-communication-holidays" target="_blank" rel="noopener noreferrer">Official NSE hours and holidays ↗</a></div>${casDetails}`);
  }
  if(type==='global'){
    const g=marketData.global||{};
@@ -2804,7 +2909,7 @@ function intervalRefreshKey(){
  const t=calendarIST();
  // Current quotes are covered by the existing 15-second refresh clock.
  if(selectedFrame==='current')return `${t.date}/current/${Math.floor(Date.now()/15000)}`;
- if(selectedFrame==='d1')return `${t.date}/daily/${t.min>=930?'close':'before-close'}`;
+ if(selectedFrame==='d1'){const session=activeNseSession();const close=mm9CasSchedule({type:session.sessionType},t.date)?960:session.close?mm9SessionMinute(session.close):930;return `${t.date}/daily/${t.min>=close?'close':'before-close'}`;}
  const period={m15:15,m30:30,h1:60}[selectedFrame];
  // Use market-open 09:15 anchored windows; hourly ends 10:15,11:15 etc.
  const bucket=Math.floor(Math.max(0,Math.min(t.min,930)-555)/period);
@@ -2869,6 +2974,71 @@ function dailyCloseFallback(){
  return {score,signal,pct,close,confidence:Math.min(70,55+available.length*6),coverage:`${1+available.length} quote signals · close-based fallback`,asOf,
   method:'Last available Indian closing quote compared with its previous session (not a completed-candle request)',complete:true,derivedFromQuote:true};
 }
+
+// Candles and scenarios are rendered only from verified, fully completed OHLC bars.
+// The next candle is NEVER drawn or forecast at a precise future market price.
+function candleNode(tag,attrs={},text){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(text!=null)el.textContent=String(text);return el;
+}
+function renderCandlestickView(){
+ const container=document.getElementById('candlestickPanel');if(!container)return;
+ const eligible=['m15','m30','h1'].includes(selectedFrame);
+ container.style.display=eligible?'':'none';if(!eligible)return;
+ const pack=latestPulsePack?.symbol===selectedPulseSymbol?latestPulsePack:null;
+ const insight=pack?.candleInsights?.[selectedFrame];
+ const readout=document.getElementById('candleReadout'),visual=document.getElementById('candleChartWrap'),interpret=document.getElementById('candleInterpretation');
+ visual.replaceChildren();interpret.replaceChildren();
+ const dir=document.getElementById('candleDirection'),time=document.getElementById('candleTime');
+ document.getElementById('candleHeading').textContent=`${{m15:'15-minute',m30:'30-minute',h1:'1-hour'}[selectedFrame]} Candlestick Patterns`;
+ if(!insight||!Array.isArray(insight.bars)||!insight.bars.length||!insight.analysis){
+  dir.textContent='Awaiting candles';dir.className='candle-state neutral';time.textContent='Actual completed OHLC candles are required';
+  readout.textContent='A verified set of completed candles has not been supplied for this symbol and timeframe.';
+  const p=document.createElement('p');p.className='candle-note';p.textContent='No predicted candle is displayed. Check the latest completed candle after the interval closes.';interpret.appendChild(p);return;
+ }
+ const bars=insight.bars.filter(b=>[b.open,b.high,b.low,b.close].every(v=>typeof v==='number'&&Number.isFinite(v))&&b.high>=Math.max(b.open,b.close)&&b.low<=Math.min(b.open,b.close)).slice(-14);
+ if(!bars.length){readout.textContent='Complete OHLC values are currently unavailable.';return;}
+ const a=insight.analysis;
+ dir.textContent=a.bias==='bullish'?'Bullish setup':a.bias==='bearish'?'Bearish setup':'Unconfirmed';dir.className='candle-state '+(a.bias==='bearish'?'bearish':a.bias==='neutral'?'neutral':'');
+ time.textContent=`${insight.date} · Last completed ${insight.minutes}-minute candle ${bars[bars.length-1].time} IST · May be delayed`;
+ const svg=candleNode('svg',{viewBox:'0 0 600 245',class:'candle-chart',role:'img','aria-label':`${insight.minutes}-minute completed candlestick chart for ${activeSymbolName()}`});
+ const hi=Math.max(...bars.map(x=>x.high)),lo=Math.min(...bars.map(x=>x.low)),pad=(hi-lo||Math.max(1,hi*.002))*.15,top=hi+pad,bottom=lo-pad,extent=top-bottom;
+ const X=48,Y=17,W=515,H=178,step=W/bars.length,scale=v=>Y+(top-v)/extent*H;
+ for(let k=0;k<=4;k++){const v=bottom+extent*(1-k/4),y=scale(v);svg.appendChild(candleNode('line',{x1:X,y1:y,x2:X+W,y2:y,stroke:'#e1e7e8','stroke-width':1}));svg.appendChild(candleNode('text',{x:4,y:y+4,fill:'#718087','font-size':12},v.toLocaleString('en-IN',{maximumFractionDigits:2})));}
+ function readBar(b){return `${b.time} IST · O ${fmtNum(b.open)} · H ${fmtNum(b.high)} · L ${fmtNum(b.low)} · C ${fmtNum(b.close)}`}
+ bars.forEach((b,i)=>{
+  const x=X+step*(i+.5),yHigh=scale(b.high),yLow=scale(b.low),yOpen=scale(b.open),yClose=scale(b.close),rise=b.close>=b.open,color=rise?'#18986b':'#d85559';
+  const group=candleNode('g',{'aria-label':readBar(b)});group.appendChild(candleNode('line',{x1:x,y1:yHigh,x2:x,y2:yLow,stroke:color,'stroke-width':2}));
+  group.appendChild(candleNode('rect',{x:x-Math.min(11,step*.31),y:Math.min(yOpen,yClose),width:Math.min(22,step*.62),height:Math.max(2,Math.abs(yClose-yOpen)),rx:1,fill:color}));
+  group.appendChild(candleNode('rect',{x:x-step*.46,y:Y,width:step*.92,height:H,fill:'transparent',tabindex:0,role:'button'}));
+  const preview=()=>{readout.textContent=readBar(b)+(i===bars.length-1?' · Latest completed candle':' · Tap to inspect this historical pattern');};
+  const select=()=>{preview();showCandleScenario(i);};
+  group.addEventListener('mouseenter',preview);group.addEventListener('pointerdown',select);group.addEventListener('focusin',preview);group.addEventListener('click',select);
+  group.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select()}});
+  svg.appendChild(group);
+  if(i===0||i===bars.length-1||i===Math.floor(bars.length/2))svg.appendChild(candleNode('text',{x:x,y:217,'text-anchor':'middle',fill:'#6a7a82','font-size':11},b.time));
+ });
+ visual.appendChild(svg);readout.textContent=readBar(bars[bars.length-1])+' · Latest completed candle';
+ function showCandleScenario(selectedIndex){
+   interpret.replaceChildren();
+   const historical=selectedIndex!==bars.length-1;
+   const a=historical?insight.evaluations?.[selectedIndex]:insight.analysis;
+   if(!a){const msg=document.createElement('p');msg.className='candle-note';msg.textContent='Not enough preceding candles to classify this historical bar.';interpret.appendChild(msg);return;}
+   dir.textContent=historical?'Historical candle':a.bias==='bullish'?'Bullish setup':a.bias==='bearish'?'Bearish setup':'Unconfirmed';
+   dir.className='candle-state '+(historical||a.bias==='neutral'?'neutral':a.bias==='bearish'?'bearish':'');
+   time.textContent=`${insight.date} · Selected ${insight.minutes}-minute candle ${bars[selectedIndex].time} IST · ${historical?'Historical interpretation':'Latest completed candle'} · Feed may be delayed`;
+   const heading=document.createElement('div');heading.style.cssText='font-size:14px;font-weight:850;color:var(--navy);margin-top:12px';heading.textContent=a.pattern;interpret.appendChild(heading);
+   const desc=document.createElement('p');desc.className='candle-note';desc.textContent=a.meaning;interpret.appendChild(desc);
+   const facts=document.createElement('div');facts.className='candle-facts';
+   [['Close',a.lastClose],['Upside trigger',a.high],['Downside trigger',a.low]].forEach(([label,value])=>{const box=document.createElement('div'),sm=document.createElement('small'),v=document.createElement('b');sm.textContent=label;v.textContent=fmtNum(value);box.append(sm,v);facts.appendChild(box)});interpret.appendChild(facts);
+   const scenarios=document.createElement('div');scenarios.className='candle-scenarios';
+   [['If next candle closes ABOVE',a.upside],['If next candle closes BELOW',a.downside]].forEach(([label,msg])=>{const box=document.createElement('div'),title=document.createElement('b'),txt=document.createElement('span');title.textContent=label;txt.textContent=msg;box.append(title,txt);scenarios.appendChild(box)});interpret.appendChild(scenarios);
+   const foot=document.createElement('p');foot.className='candle-note';foot.textContent=(historical?'Historical example: the information reflects what was known when that candle completed, not a forecast of the current session. ':'')+`Between the trigger levels, confirmation is pending. ${a.disclaimer} Compare with the Market Pulse, breadth, trend and volatility; patterns can fail.`;interpret.appendChild(foot);
+ }
+ showCandleScenario(bars.length-1);
+
+}
+
 function renderWatchPulse(){
  const stock=selectedPulseSymbol!=='^NSEI';
  const showFrame=stock||selectedFrame!=='current';
@@ -2924,6 +3094,7 @@ function renderWatchPulse(){
  }
   renderPulseJournal();
   renderTimeline();
+  renderCandlestickView();
 }
 const OBSERVATION_KEY='mm9_pulse_observations_v2';
 function storedObservations(){try{return JSON.parse(localStorage.getItem(OBSERVATION_KEY)||'{}')}catch(_){return {}}}
@@ -3159,12 +3330,124 @@ function reloadLatestApp(){
 }
 mm9DisplayRunningVersion();
 
+
+
+let mm9RadarMode='overview';
+function switchRadarView(view){
+ mm9RadarMode=view==='watchlist'?'watchlist':'overview';
+ const watch=mm9RadarMode==='watchlist';
+ document.getElementById('radarOverviewPane').style.display=watch?'none':'';
+ document.getElementById('radarWatchPane').style.display=watch?'':'none';
+ [['radarViewOverview',!watch],['radarViewWatchlist',watch]].forEach(([id,on])=>{
+  const button=document.getElementById(id);button.classList.toggle('active',on);button.setAttribute('aria-selected',String(on));
+ });
+ if(watch)mm9WatchRefresh(false);
+}
+function mm9OpenRadarWatchlist(){document.querySelector('.tab[data-tab="radar"]')?.click();switchRadarView('watchlist')}
+function mm9AddCurrentAndOpenRadar(){mm9WatchAddCurrent();mm9OpenRadarWatchlist()}
+function sessionNumber(n){return nullableQuoteNumber(n)!==null&&Number(n)>0?fmtNum(n):'—'}
+function sessionIndexTiles(list){return list.map(([label,q])=>{
+ const price=sessionNumber(q?.price),pct=nullableQuoteNumber(q?.pct);
+ const pctLabel=pct!==null?fmtPct(pct):'—';
+ return detailCell(escText(label),`${price}<small style="display:block;font-size:11px;margin-top:3px" class="${cls(pct)}">${pctLabel}</small>`,cls(pct));
+}).join('')}
+function mm9MarketStamp(q){
+ const value=q?.asOf||q?.timestamp||null;
+ const ep=nullableQuoteNumber(q?.epoch);
+ if(value&&typeof value==='string')return escText(value);
+ if(ep!==null&&ep>0)return mm9WatchTime(ep);
+ return 'Quote timestamp not supplied';
+}
+function mm9SessionPrices(){
+ const put=(id,text)=>{const x=document.getElementById(id);if(x)x.textContent=text};
+ put('sessionPriceIndia','Nifty '+sessionNumber(marketData.nifty?.price));
+ put('sessionPriceGift','GIFT '+sessionNumber(marketData.gift?.price));
+ put('sessionPriceUS','Nasdaq '+sessionNumber(marketData.global?.nasdaq?.price));
+ put('sessionPriceSGX','STI '+sessionNumber(marketData.global?.sgx?.price));
+ put('sessionPriceGold','24K '+(goldQuote?.kind==='india-daily-benchmark'?goldMoney(goldRateFor(GOLD_GRADES[4]),0)+'/g':'—'));
+ put('sessionPriceSilver','999 '+(silverQuote?.kind==='india-daily-benchmark'?goldMoney(silverQuote.priceInrPerGram,0)+'/g':'—'));
+}
+function openSessionMonitor(kind){
+ if(kind==='sgx')return openSGXDetail();
+ if(kind==='gold')return openGoldDetail();
+ if(kind==='silver')return openSilverDetail();
+ if(kind==='gift'){
+  const d=marketData.gift||{};
+  return showSheet('GIFT Nifty · NSE IX','Quote and session overview',
+    `<div class="detailgrid">${sessionIndexTiles([['GIFT Nifty',d]])}${detailCell('Trading status',escText(giftSessionStatus()))}${detailCell('Quote time',mm9MarketStamp(d))}${detailCell('Previous close',sessionNumber(d.prev))}${detailCell('Day high',sessionNumber(d.high))}${detailCell('Day low',sessionNumber(d.low))}</div>
+    <div class="detailsection"><h4>Source and trading context</h4><p class="ss">${escText(d.source||'NSE IX / latest available public quote')}. Session status and quote time can differ. This index is separate from Singapore's Straits Times Index.</p><a href="https://www.nseix.com/" target="_blank" rel="noopener noreferrer">NSE IX official website ↗</a></div>`);
+ }
+ if(kind==='us'){
+  const g=marketData.global||{};
+  const rows=[['Nasdaq Composite',g.nasdaq],['S&P 500',g.sp],['Nikkei 225',g.nikkei],['Singapore STI',g.sgx]];
+  const details=rows.map(([name,q])=>`<div class="detailrow"><span>${escText(name)} · quote time</span><b>${mm9MarketStamp(q)}</b></div>`).join('');
+  return showSheet('Global & US Markets','Separate exchanges, separate source timestamps',
+   `<div class="detailgrid">${sessionIndexTiles(rows)}${detailCell('US trading session',escText(usSessionStatus()))}</div>
+    <div class="detailsection"><h4>Source observation times</h4>${details}<p class="ss">US, Japan and Singapore have different trading calendars. An unchanged price can be the last available session's close; this screen does not imply all markets are trading simultaneously.</p></div>`);
+ }
+ if(['india','cas','fno'].includes(kind)){
+  const now=activeNseSession(),date=escText(now.date||dateIST());
+  const cas=mm9CasSchedule({type:now.sessionType},now.date);
+  const names={india:'Indian Cash Market',cas:'Closing Auction · CAS',fno:'NSE Index & Stock F&O'};
+  const context=kind==='cas'?'The figures below are cash-market benchmark references, NOT indicative auction prices. Actual CAS order and final closing prices depend on exchange publication.':kind==='fno'?'The figures below are cash-market references only. Separate NSE futures prices and expiry settlement values are not supplied by this screen.':'Latest verified Indian benchmark values, subject to source delay and the market calendar.';
+  const tradingHours=now.open?`${escText(now.open)}–${escText(now.close)} IST`:'No continuous session scheduled';
+  const casData=cas?`<div class="detailgrid">${detailCell('Continuous cash','09:15–15:30')}${detailCell('Closing auction','15:30–15:40')}${detailCell('F&O regular','Until 15:45')}${detailCell('Expiring F&O','Until 15:30')}${detailCell('Post-closing','15:50–16:00')}${detailCell('Expiry settlement VWAP','15:00–15:30')}</div>`:'<p class="ss">See the published schedule for this specific trading day. Special sessions may have different hours.</p>';
+  return showSheet(names[kind],kind==='india'?marketStatus():kind==='cas'?'Eligible cash-market closing auction':'Index and stock derivatives session',
+    `<div class="detailsection"><h4>Market prices · ${escText(marketData.timestamp||'Last available')}</h4>
+    <div class="detailgrid">${sessionIndexTiles([['Nifty 50',marketData.nifty],['Bank Nifty',marketData.bank],['Sensex',marketData.sensex],['India VIX',marketData.vix]])}</div>
+    <p class="ss">${context}</p></div>
+    <div class="detailsection"><h4>India trading session</h4><div class="detailgrid">${detailCell('Trading date',date)}${detailCell('Cash market',escText(marketStatus()))}${detailCell('Session hours',tradingHours)}${detailCell('Schedule',escText(now.source||'Latest available exchange calendar'))}</div></div>
+    <div class="detailsection"><h4>Closing auction and derivatives timings</h4>${casData}<div class="ss">These are normal CAS trading-day rules; check the exchange schedule for holidays and special sessions.</div><a href="https://www.nseindia.com/" target="_blank" rel="noopener noreferrer">Official NSE website ↗</a></div>`);
+ }
+}
+
+/* User watchlist: 16 symbols in this browser; stock quotes are independent of Pulse. */
+const MM9_WATCH_STORAGE='mm9-stock-watchlist-v1';const MM9_WATCH_QUOTES_STORE='mm9-stock-last-quotes-v1';
+const MM9_WATCH_LIMIT=16;
+let mm9WatchSymbols=[],mm9WatchQuotes={},mm9WatchLastRun=0,mm9WatchInFlight=false,mm9WatchTimer=null;
+function mm9WatchLoad(){try{const saved=JSON.parse(localStorage.getItem(MM9_WATCH_STORAGE)||'[]');if(Array.isArray(saved))mm9WatchSymbols=[...new Set(saved.filter(x=>typeof x==='string'&&/^[A-Z0-9&-]{1,20}\.(NS|BO)$/.test(x)))].slice(0,MM9_WATCH_LIMIT)}catch(_){mm9WatchSymbols=[]}}
+function mm9WatchSave(){try{localStorage.setItem(MM9_WATCH_STORAGE,JSON.stringify(mm9WatchSymbols))}catch(_){mm9WatchNotice('Your browser could not store the watchlist. Keep this tab open.')}}
+function mm9WatchNotice(msg){const e=document.getElementById('mm9WatchFeedback');if(e)e.textContent=msg}
+function mm9WatchResolve(raw){const q=String(raw||'').trim().toUpperCase();const match=STOCK_CHOICES.find(x=>x[0]===q||x[1].toUpperCase()===q||x[0].replace(/\.NS$/,'')===q);return match?match[0]:/^[A-Z0-9&-]{1,20}\.(NS|BO)$/.test(q)?q:null}
+function mm9WatchAddFromInput(){const e=document.getElementById('mm9WatchInput');const symbol=mm9WatchResolve(e?.value);if(!symbol){mm9WatchNotice('Choose a company from search or enter a valid ticker, e.g. INFY.NS.');return}if(mm9WatchAdd(symbol)&&e)e.value=''}
+function mm9WatchAddCurrent(){if(selectedPulseSymbol==='^NSEI'){mm9WatchNotice('First choose an individual stock under “Choose what to watch”.');return}mm9WatchAdd(selectedPulseSymbol)}
+function mm9WatchAdd(sym){const symbol=mm9WatchResolve(sym);if(!symbol)return false;if(mm9WatchSymbols.includes(symbol)){mm9WatchNotice(symbol+' is already in your watchlist.');return false}if(mm9WatchSymbols.length>=MM9_WATCH_LIMIT){mm9WatchNotice('Watchlist full: maximum 16 companies. Remove one to add another.');return false}mm9WatchSymbols.push(symbol);mm9WatchSave();mm9WatchRender();mm9WatchNotice(symbol+' added · '+mm9WatchSymbols.length+' of 16 stocks.');mm9WatchRefresh(true);return true}
+function mm9WatchRemove(sym){mm9WatchSymbols=mm9WatchSymbols.filter(x=>x!==sym);delete mm9WatchQuotes[sym];mm9WatchSave();mm9WatchRender();mm9WatchNotice(sym+' removed from your watchlist.')}
+function mm9WatchOpen(sym){document.querySelector('.tab[data-tab="home"]')?.click();setWatchSymbol(sym);document.querySelector('.watch-panel')?.scrollIntoView({behavior:'smooth',block:'start'})}
+function mm9WatchTime(epoch){const num=Number(epoch);if(!Number.isFinite(num)||num<=0)return 'Quote time unavailable';return new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(num*1000))+' IST'}
+function mm9WatchRender(){const grid=document.getElementById('mm9WatchGrid'),count=document.getElementById('mm9WatchCount');if(!grid)return;if(count)count.textContent=mm9WatchSymbols.length+' / 16';const badge=document.getElementById('radarWatchBadge');if(badge)badge.textContent=String(mm9WatchSymbols.length);grid.replaceChildren();if(!mm9WatchSymbols.length){const message=document.createElement('div');message.className='mm9-watch-empty';message.style.gridColumn='1/-1';message.textContent='Your watchlist is empty. Add a ticker above, or choose a company on Home and use “Add selected stock to Watchlist”. Tap a saved card to open its chart and Market Pulse.';grid.appendChild(message);return}
+ mm9WatchSymbols.forEach(sym=>{const quote=mm9WatchQuotes[sym];const b=document.createElement('div');b.tabIndex=0;b.setAttribute('role','button');b.className='mm9-watch-tile';b.title='View '+sym+' in Home';b.setAttribute('aria-label','View '+sym+' in Home');b.addEventListener('click',()=>mm9WatchOpen(sym));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mm9WatchOpen(sym)}});
+ const title=document.createElement('span');title.className='mm9-watch-name';title.textContent=sym.replace(/\.(NS|BO)$/,'');
+ const company=document.createElement('span');company.className='mm9-watch-fullname';company.textContent=STOCK_CHOICES.find(x=>x[0]===sym)?.[1]||quote?.name||sym;
+ const remove=document.createElement('button');remove.type='button';remove.className='mm9-watch-remove';remove.textContent='×';remove.title='Remove '+sym;remove.setAttribute('aria-label','Remove '+sym);remove.addEventListener('click',e=>{e.stopPropagation();mm9WatchRemove(sym)});
+ const price=document.createElement('span');price.className='mm9-watch-price';price.textContent=quote&&Number.isFinite(quote.price)?'₹'+fmtNum(quote.price):'—';
+ const movement=document.createElement('span');movement.className='mm9-watch-move '+cls(quote?.pct);movement.textContent=quote&&Number.isFinite(quote.pct)?(quote.pct>0?'▲ ':quote.pct<0?'▼ ':'● ')+fmtPct(quote.pct)+' · '+(quote.change==null?'—':(quote.change>=0?'+':'')+'₹'+fmtNum(quote.change)):'Quote unavailable';
+ const mini=document.createElement('span');mini.className='mm9-watch-mini';mini.textContent=quote?(quote.high==null?'H —':'H ₹'+fmtNum(quote.high))+'   ·   '+(quote.low==null?'L —':'L ₹'+fmtNum(quote.low)):'Awaiting verified price';
+ const prev=document.createElement('span');prev.className='mm9-watch-mini';prev.textContent='Prev close '+(quote?.prev==null?'—':'₹'+fmtNum(quote.prev));
+ const age=document.createElement('span');age.className='mm9-watch-quote-age';age.textContent=quote?'As of '+mm9WatchTime(quote.epoch):'No latest available quote';
+ b.append(title,company,price,movement,mini,prev,age);b.appendChild(remove);grid.appendChild(b);
+ });
+}
+async function mm9WatchRefresh(force=false){if(!API_BASE||!mm9WatchSymbols.length||mm9WatchInFlight)return;
+ const interval=marketOpenNow()?45000:300000;if(!force&&Date.now()-mm9WatchLastRun<interval)return;
+ mm9WatchInFlight=true;mm9WatchLastRun=Date.now();const refresh=document.getElementById('mm9WatchRefresh');if(refresh)refresh.disabled=true;
+ try{const c=new AbortController(),timer=setTimeout(()=>c.abort(),15000);let r;try{r=await fetch(`${API_BASE}/api/watchlist?symbols=${encodeURIComponent(mm9WatchSymbols.join(','))}`,{cache:'no-store',signal:c.signal})}finally{clearTimeout(timer)}
+  if(!r.ok)throw Error('Source unavailable');const data=await r.json();if(!data.ok||!Array.isArray(data.quotes))throw Error('No valid quote list');let received=0;
+  const selected=new Set(mm9WatchSymbols);data.quotes.forEach(q=>{if(!selected.has(q.symbol)||!Number.isFinite(q.price)||q.price<=0)return;mm9WatchQuotes[q.symbol]=q;received++});
+  try{localStorage.setItem(MM9_WATCH_QUOTES_STORE,JSON.stringify(mm9WatchQuotes))}catch(_){}
+  mm9WatchNotice(received?`${received} of ${mm9WatchSymbols.length} prices available · as of provider timestamps. Quotes may be delayed.`:'Prices not available yet. Saved tickers are retained.');
+ }catch(_){mm9WatchNotice('Price source unavailable. Your saved watchlist is retained; try Refresh prices later.')}
+ finally{mm9WatchInFlight=false;if(refresh)refresh.disabled=false;mm9WatchRender()}
+}
+function mm9WatchBegin(){mm9WatchLoad();try{const saved=JSON.parse(localStorage.getItem(MM9_WATCH_QUOTES_STORE)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved)){Object.entries(saved).forEach(([sym,q])=>{if(mm9WatchSymbols.includes(sym)&&Number.isFinite(q?.price)&&Number.isFinite(q?.epoch))mm9WatchQuotes[sym]=q})}}catch(_){}mm9WatchRender();mm9WatchRefresh(false);mm9WatchTimer=setInterval(()=>{if(document.visibilityState==='visible')mm9WatchRefresh(false)},15000)}
+
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(t.dataset.tab).classList.add('active');if(t.dataset.tab==='markets'){refreshGold(false);refreshSilver(false);refreshNiftyBreadth(false);refreshSectorSnapshot(false);posRefresh(false)}window.scrollTo({top:0,behavior:'smooth'});
 }));
 window.addEventListener('load',()=>{
  posState=posCacheLoad();renderPosPeek();
+ mm9WatchBegin();
  toggleBreadthWatchNav();
  try{const saved=JSON.parse(localStorage.getItem('mm9IndiaGoldBenchmark')||'null');if(saved?.data?.kind==='india-daily-benchmark'&&Date.now()-saved.at<7*86400000)goldQuote=saved.data;}catch(_){}
  renderGoldPeek();

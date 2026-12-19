@@ -910,11 +910,19 @@ function mm9NsePublishedSchedule(at=new Date(),env={}){
  if(['Sat','Sun'].includes(t.weekday))return {date:t.date,type:'weekend-closed',name:'Weekend',preOpen:null,open:null,close:null,source:'Regular trading calendar',verified:false};
  return {date:t.date,type:'regular',name:'Regular NSE equity session',preOpen:'09:00',open:'09:15',close:'15:30',source:'Regular trading timetable',verified:false};
 }
+function mm9CasConfig(schedule){
+ if(schedule?.date>='2026-12-07'&&schedule.type==='regular')return {cashContinuousClose:'15:30',auctionStart:'15:30',auctionOpen:'15:31',auctionEnd:'15:40',quoteFinalUntil:'16:00',foClose:'15:45',expiringFoClose:'15:30',postCloseStart:'15:50',postCloseEnd:'16:00',settlementVwapStart:'15:00',settlementVwapEnd:'15:30'};
+ return null;
+}
 function mm9NseDeriveStatus(schedule,at=new Date()){
  const min=mm9NseDateParts(at).minute;
  if(!schedule.open)return 'Closed';
  if(schedule.preOpen&&min>=mm9NseMinute(schedule.preOpen)&&min<mm9NseMinute(schedule.open))return 'Pre-Open';
  if(min>=mm9NseMinute(schedule.open)&&min<mm9NseMinute(schedule.close))return 'Open';
+ const cas=mm9CasConfig(schedule);
+ if(cas&&min>=930&&min<940)return 'Auction';
+ if(cas&&min>=950&&min<960)return 'Post-Close';
+ if(cas&&min>=940&&min<950)return 'Finalising';
  return 'Closed';
 }
 function mm9NseReadTradeDate(raw){
@@ -936,12 +944,13 @@ function mm9NseParseMarketStatus(obj,today){
 let mm9SessionInFlight=null;
 async function mm9SessionRecord(request,ctx,env,at=new Date(),useProvider=true){
  const schedule=mm9NsePublishedSchedule(at,env),calculated=mm9NseDeriveStatus(schedule,at);
- const responseBase={ok:true,market:'NSE cash equities',date:schedule.date,state:calculated,openNow:calculated==='Open',
+ const cas=mm9CasConfig(schedule);
+ const responseBase={ok:true,market:'NSE cash equities',date:schedule.date,state:calculated,openNow:['Open','Auction'].includes(calculated),quoteRefresh:['Open','Auction','Finalising','Post-Close'].includes(calculated),cas,
    sessionType:schedule.type,sessionName:schedule.name,preOpen:schedule.preOpen,open:schedule.open,close:schedule.close,
    verified:schedule.verified,source:schedule.source,checkedAt:new Date().toISOString(),timeZone:'Asia/Kolkata'};
  // Historical evaluations always use only that date's published schedule.
  if(!useProvider||Math.abs(Date.now()-at.getTime())>90000)return responseBase;
- const key=new Request(new URL(request.url).origin+'/api/market-session?v=r530');
+ const key=new Request(new URL(request.url).origin+'/api/market-session?v=r533-cas');
  const saved=await caches.default.match(key);
  if(saved){try{return await saved.json()}catch(_){}}
  if(!mm9SessionInFlight){
@@ -952,7 +961,7 @@ async function mm9SessionRecord(request,ctx,env,at=new Date(),useProvider=true){
     const r=await fetch('https://www.nseindia.com/api/marketStatus',{signal:controller.signal,
       headers:{accept:'application/json',referer:'https://www.nseindia.com/', 'user-agent':'Mozilla/5.0'},cf:{cacheTtl:25,cacheEverything:true}});
     if(r.ok){const raw=await r.json();const state=mm9NseParseMarketStatus(raw,schedule.date);
-      if(state){result={...responseBase,state,openNow:state==='Open',source:'NSE exchange market status',verified:true,observedAt:new Date().toISOString()}}}
+      if(state&& !['Auction','Finalising','Post-Close'].includes(calculated)){result={...responseBase,state,openNow:state==='Open',quoteRefresh:state==='Open',source:'NSE exchange market status',verified:true,observedAt:new Date().toISOString()}}}
    }catch(_){}finally{clearTimeout(timer)}
    const record=json(result,200,{'cache-control':'public,max-age=45,s-maxage=45'});
    if(ctx?.waitUntil)ctx.waitUntil(caches.default.put(key,record.clone()));
@@ -964,7 +973,7 @@ async function mm9SessionRecord(request,ctx,env,at=new Date(),useProvider=true){
 
 // R5.3.0: Both frontend and Worker use the same session record. Do not infer session from weekday alone.
 function exchangeOpenForCache(group,at=new Date(),env={}) {
- if(group==='india')return mm9NseDeriveStatus(mm9NsePublishedSchedule(at,env),at)==='Open';
+ if(group==='india')return ['Open','Auction','Finalising','Post-Close'].includes(mm9NseDeriveStatus(mm9NsePublishedSchedule(at,env),at));
  const x=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(at).map(p=>[p.type,p.value]));
  return !['Sat','Sun'].includes(x.weekday)&&Number(x.hour)*60+Number(x.minute)>=240&&Number(x.hour)*60+Number(x.minute)<=1200;
 }
@@ -981,9 +990,9 @@ async function fastQuoteBatch(request,ctx,env){
   const u=new URL(request.url),group=u.searchParams.get('group');
   if(!Object.hasOwn(QUOTE_GROUPS,group)) return json({ok:false,error:'Use group=india or global'},400,{'cache-control':'no-store'});
   const session=group==='india'?await mm9SessionRecord(request,ctx,env):null;
-  const active=group==='india'?session.openNow:exchangeOpenForCache(group);
+  const active=group==='india'?(session.quoteRefresh??session.openNow):exchangeOpenForCache(group);
   const ttl=active?14:90; // Live polling around 15s; long-lived close snapshots off-session.
-  const key=new Request(u.origin+'/api/live-quotes?group='+group+'&v=r530-'+(active?'open':'closed'));
+  const key=new Request(u.origin+'/api/live-quotes?group='+group+'&v=r533-'+(active?'open':'closed'));
   const hit=await caches.default.match(key);if(hit)return hit;
   const entries=await Promise.all(QUOTE_GROUPS[group].map(async k=>{
     try{
@@ -1080,7 +1089,9 @@ function chartFiveMinuteBars(r){
   if(!Number.isFinite(at)||close===null)continue;
   const t=pulseParts(at);
   if(t.mins<555||t.mins>=930||((t.mins-555)%5))continue;
-  bars.push({date:t.date,mins:t.mins,time:t.time,epoch:Number(timestamps[i]),open:open??close,close,high:num(q.high?.[i]),low:num(q.low?.[i]),volume:num(q.volume?.[i])});
+  const high=num(q.high?.[i]),low=num(q.low?.[i]);
+  const ohlcValid=open!==null&&high!==null&&low!==null&&high>=Math.max(open,close)&&low<=Math.min(open,close)&&high>=low;
+  bars.push({date:t.date,mins:t.mins,time:t.time,epoch:Number(timestamps[i]),open:open??close,close,high,low,volume:num(q.volume?.[i]),ohlcValid});
  }
  return bars;
 }
@@ -1175,6 +1186,67 @@ function intradayPriceSeries(five,daily){
  return {sessionDate,previousClose,points,source:'Public 5-minute price bars · delayed when provider is delayed',lastBar:points[points.length-1].time};
 }
 
+
+// Candlestick scenarios are conditional interpretations of *verified completed* OHLC bars.
+// Never extrapolate candles, invent a probability, or analyse the currently-forming bar.
+function candlePatternAnalysis(bars,minutes){
+ if(!Array.isArray(bars)||bars.length<1)return null;
+ const last=bars[bars.length-1],prev=bars[bars.length-2]||null;
+ const range=last.high-last.low;
+ if(!Number.isFinite(range)||range<=0)return null;
+ const body=Math.abs(last.close-last.open),up=last.high-Math.max(last.close,last.open),down=Math.min(last.close,last.open)-last.low;
+ const isUp=last.close>last.open,isDown=last.close<last.open;
+ const three=bars.slice(-4,-1),context=three.length>=3?three[three.length-1].close-three[0].close:0;
+ const earlierDown=three.length>=3&&context<0,earlierUp=three.length>=3&&context>0;
+ const lastBodyHigh=Math.max(last.open,last.close),lastBodyLow=Math.min(last.open,last.close);
+ let pattern='Mixed candle',bias='neutral',meaning='The latest completed candle does not form a clear reversal or continuation pattern.',two=false;
+ if(prev&&prev.close<prev.open&&isUp&&lastBodyHigh>=Math.max(prev.open,prev.close)&&lastBodyLow<=Math.min(prev.open,prev.close)&&body>0){
+  pattern='Bullish engulfing';bias='bullish';two=true;meaning='The latest green body covers the prior red body, suggesting buyers regained short-term control.';
+ }else if(prev&&prev.close>prev.open&&isDown&&lastBodyHigh>=Math.max(prev.open,prev.close)&&lastBodyLow<=Math.min(prev.open,prev.close)&&body>0){
+  pattern='Bearish engulfing';bias='bearish';two=true;meaning='The latest red body covers the prior green body, suggesting sellers regained short-term control.';
+ }else if(body/range<=0.12){
+  pattern='Doji / indecision';meaning='Opening and closing prices were close; the next completed candle may establish direction.';
+ }else if(down>=Math.max(body*2,range*.45)&&up<=range*.22&&body/range<=.4){
+  pattern=earlierDown?'Hammer-type reversal setup':'Long lower-wick rejection';bias=earlierDown?'bullish':'neutral';meaning=earlierDown?'A long lower wick following weakness suggests possible demand, pending upside confirmation.':'Prices recovered from the low, but a reversal is not established without prior downtrend and confirmation.';
+ }else if(up>=Math.max(body*2,range*.45)&&down<=range*.22&&body/range<=.4){
+  pattern=earlierUp?'Shooting-star-type reversal setup':'Long upper-wick rejection';bias=earlierUp?'bearish':'neutral';meaning=earlierUp?'A long upper wick after strength suggests possible rejection, pending downside confirmation.':'Higher prices were rejected, but a reversal is not established without trend context and confirmation.';
+ }else if(prev&&last.high<prev.high&&last.low>prev.low){
+  pattern='Inside bar / consolidation';meaning='The latest candle stayed inside the preceding candle range; watch for a confirmed range break.';
+ }else if(isUp&&body/range>=.65&&up/range<=.17){
+  pattern='Strong bullish candle';bias='bullish';meaning='The candle closed near its high with a large green body, showing near-term buying pressure.';
+ }else if(isDown&&body/range>=.65&&down/range<=.17){
+  pattern='Strong bearish candle';bias='bearish';meaning='The candle closed near its low with a large red body, showing near-term selling pressure.';
+ }else{
+  pattern=isUp?'Small bullish candle':isDown?'Small bearish candle':'Balanced candle';
+  bias=isUp?'bullish':isDown?'bearish':'neutral';
+  meaning='The completed candle shows the observed price balance, but is not a standalone prediction.';
+ }
+ const relevant=two&&prev?[prev,last]:[last];
+ const triggerHigh=Math.max(...relevant.map(x=>x.high)),triggerLow=Math.min(...relevant.map(x=>x.low));
+ const digits=triggerHigh>=10000?2:triggerHigh>=100?2:3;
+ const rounded=n=>Number(n.toFixed(digits));
+ return {pattern,bias,meaning,requiredConfirmation:'Next fully completed candle must close beyond the relevant level.',
+  high:rounded(triggerHigh),low:rounded(triggerLow),lastClose:rounded(last.close),
+  upside:`A next completed ${minutes}-minute close above ${rounded(triggerHigh)} could favour upward continuation; check volume and the broader trend.`,
+  downside:`A next completed ${minutes}-minute close below ${rounded(triggerLow)} could favour downward movement; check volatility and broader-market context.`,
+  neutral:`While price stays between ${rounded(triggerLow)} and ${rounded(triggerHigh)}, the setup remains unconfirmed.`,
+  count:relevant.length,asOf:`${last.date} ${last.time} IST`,sessionDate:last.date,
+  disclaimer:'Conditional technical scenarios, not guaranteed predictions or buy/sell instructions.'};
+}
+function candleInsightForFrame(sourceBars,minutes,asOfMs){
+ // Reject bars lacking true OHLC. Existing Pulse can still use the quote-based candles separately.
+ const verified=sourceBars.filter(b=>b.ohlcValid);
+ const completed=completedPulseBars(verified,minutes,asOfMs);
+ if(!completed.length)return null;
+ const latestDate=completed[completed.length-1].date;
+ const session=completed.filter(b=>b.date===latestDate).slice(-14);
+ const pattern=candlePatternAnalysis(session,minutes);
+ if(!pattern)return null;
+ return {date:latestDate,minutes,bars:session.map(b=>({date:b.date,time:b.time,open:b.open,high:b.high,low:b.low,close:b.close,volume:b.volume})),analysis:pattern,
+  evaluations:session.map((bar,i)=>candlePatternAnalysis(session.slice(0,i+1),minutes)),
+  source:'Verified completed public 5-minute OHLC bars, grouped into larger intervals; feed may be delayed'};
+}
+
 async function buildPulsePayload(symbol){
  const stockMode=symbol!=='^NSEI';
  const symbols=stockMode?[symbol,'^NSEI']:[symbol,'^NSEBANK','^BSESN'];
@@ -1194,6 +1266,11 @@ async function buildPulsePayload(symbol){
   if(datum.daily)o.d1=dailyObservations(datum.daily,now).latest;
   observations[datum.key]=o;
  }
+ const candleInsights={m15:null,m30:null,h1:null};
+ if(primary.five){
+  const bars=chartFiveMinuteBars(primary.five);
+  for(const [name,minutes] of Object.entries(PULSE_FRAMES))candleInsights[name]=candleInsightForFrame(bars,minutes,now);
+ }
  const p=observations[symbol];const peers=stockMode?[observations['^NSEI']]:data.slice(1).map(d=>observations[d.key]);
  const periods={};
  for(const frame of ['m15','m30','h1','d1'])periods[frame]=pulseScore(p[frame],peers.map(x=>x?.[frame]),stockMode,frame);
@@ -1202,7 +1279,7 @@ async function buildPulsePayload(symbol){
  const session=pulseParts((quote.epoch||0)*1000);
  const history=primary.daily?dailyObservations(primary.daily,now).history:[];
  const intraday=intradayPriceSeries(primary.five,primary.daily);
- return {ok:true,symbol,name:stockMode?(PULSE_SYMBOLS[symbol]||latestRaw.meta?.longName||latestRaw.meta?.shortName||symbol):'Nifty 50 Market',kind:stockMode?'stock':'market',quote,quoteDate:session.date,quoteTime:session.time,periods,history,intraday,source:'Public chart feed (may be delayed)',generatedAt:new Date().toISOString(),notes:'Timeframe readings use completed bars only; daily reading uses completed trading days. Scores describe past momentum, not forecast success.'};
+ return {ok:true,candleInsights,symbol,name:stockMode?(PULSE_SYMBOLS[symbol]||latestRaw.meta?.longName||latestRaw.meta?.shortName||symbol):'Nifty 50 Market',kind:stockMode?'stock':'market',quote,quoteDate:session.date,quoteTime:session.time,periods,history,intraday,source:'Public chart feed (may be delayed)',generatedAt:new Date().toISOString(),notes:'Timeframe readings use completed bars only; daily reading uses completed trading days. Scores describe past momentum, not forecast success.'};
 }
 
 
@@ -1644,6 +1721,37 @@ async function mm9PositionsEndpoint(request,env,ctx){
  ctx?.waitUntil?.(cache.put(key,response.clone()));return response;
 }
 
+
+// Up to 16 public delayed stock quotes per request. No trading or order-placement functions.
+const MM9_MAX_WATCH=16;
+async function mm9WatchlistQuotes(request,ctx,env){
+ const url=new URL(request.url),tokens=(url.searchParams.get('symbols')||'').split(',').map(s=>s.trim().toUpperCase()).filter(Boolean);
+ const unique=[...new Set(tokens)];
+ if(!unique.length||unique.length>MM9_MAX_WATCH||tokens.length>MM9_MAX_WATCH||unique.some(x=>!/^[A-Z0-9&-]{1,20}\.(NS|BO)$/.test(x)))return json({ok:false,error:'Choose 1 to 16 valid NSE or BSE symbols'},400,{'cache-control':'no-store'});
+ const session=await mm9SessionRecord(request,ctx,env);
+ const ttl=session.quoteRefresh?14:180;
+ const key=new Request(url.origin+'/api/watchlist?v=r533&symbols='+encodeURIComponent([...unique].sort().join(','))+'&active='+(session.quoteRefresh?'1':'0'));
+ const cache=await caches.default, saved=await cache.match(key);if(saved)return saved;
+ const output=await Promise.all(unique.map(async symbol=>{
+  try{
+   const result=await fetchYahooChart(symbol,'5m','1d'),q=normalizeChart(result,false),meta=result.meta||{};
+   let price=q.price,epoch=q.epoch;
+   if(!(Number.isFinite(price)&&price>0)){
+     const closes=result.indicators?.quote?.[0]?.close||[],times=result.timestamp||[];
+     for(let i=closes.length-1;i>=0;i--){const close=num(closes[i]),time=num(times[i]);if(close!==null&&close>0&&time){price=close;epoch=time;break}}
+   }
+   if(!Number.isFinite(price)||price<=0||!Number.isFinite(epoch))throw Error('Quote temporarily unavailable');
+   const prev=q.prev, pct=q.pct!==null?q.pct:(prev&&prev>0?(price-prev)/prev*100:null);
+   const rawVolume=num(meta.regularMarketVolume);
+   return {symbol,ok:true,name:String(meta.longName||meta.shortName||symbol).slice(0,85),price,change:prev===null?null:+(price-prev).toFixed(2),pct,
+       prev,open:q.open??num(meta.regularMarketOpen),high:q.high??num(meta.regularMarketDayHigh),low:q.low??num(meta.regularMarketDayLow),volume:rawVolume,epoch,source:'Public chart source · may be delayed'};
+  }catch(_){return {symbol,ok:false,error:'Price not available right now'}};
+ }));
+ const body={ok:true,quotes:output,available:output.filter(x=>x.ok).length,count:unique.length,checkedAt:new Date().toISOString(),source:'Public delayed quote sources',cacheSeconds:ttl};
+ const resp=json(body,200,{'cache-control':`public,max-age=${ttl},s-maxage=${ttl}`});
+ if(body.available)ctx.waitUntil(cache.put(key,resp.clone()));return resp;
+}
+
 export default {
   // Optional daily Cron at 07:15 IST; requires SYMBOLS_KV binding for durable cross-client storage.
   async scheduled(controller,env,ctx){
@@ -1683,6 +1791,7 @@ export default {
       return cityGoldEndpoint(request,env,ctx);
     }
     if (url.pathname === "/api/market-session" && request.method === "GET") return json(await mm9SessionRecord(request,ctx,env),200,{"cache-control":"public, max-age=30"});
+    if (url.pathname === "/api/watchlist" && request.method === "GET")return mm9WatchlistQuotes(request,ctx,env);
     if (url.pathname === "/api/live-quotes" && request.method === "GET") {
       return fastQuoteBatch(request,ctx,env);
     }
@@ -1701,7 +1810,7 @@ export default {
       if (!symbol) return json({ok:false,error:"Use a valid NSE ticker ending .NS, BSE ticker ending .BO, or the Indian Market option."},400,{"cache-control":"no-store"});
       try {
         const cache = caches.default;
-        const cacheKey = new Request(`${url.origin}/api/pulse?symbol=${encodeURIComponent(symbol)}&v=r5`);
+        const cacheKey = new Request(`${url.origin}/api/pulse?symbol=${encodeURIComponent(symbol)}&v=r532`);
         const cached = await cache.match(cacheKey);
         if (cached) return cached;
         const payload = await buildPulsePayload(symbol);
