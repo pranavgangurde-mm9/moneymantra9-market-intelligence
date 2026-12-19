@@ -1724,13 +1724,14 @@ async function mm9PositionsEndpoint(request,env,ctx){
 
 // Up to 16 public delayed stock quotes per request. No trading or order-placement functions.
 const MM9_MAX_WATCH=16;
+const MM9_VERSION="5.3.5";
 async function mm9WatchlistQuotes(request,ctx,env){
  const url=new URL(request.url),tokens=(url.searchParams.get('symbols')||'').split(',').map(s=>s.trim().toUpperCase()).filter(Boolean);
  const unique=[...new Set(tokens)];
  if(!unique.length||unique.length>MM9_MAX_WATCH||tokens.length>MM9_MAX_WATCH||unique.some(x=>!/^[A-Z0-9&-]{1,20}\.(NS|BO)$/.test(x)))return json({ok:false,error:'Choose 1 to 16 valid NSE or BSE symbols'},400,{'cache-control':'no-store'});
  const session=await mm9SessionRecord(request,ctx,env);
  const ttl=session.quoteRefresh?14:180;
- const key=new Request(url.origin+'/api/watchlist?v=r533&symbols='+encodeURIComponent([...unique].sort().join(','))+'&active='+(session.quoteRefresh?'1':'0'));
+ const key=new Request(url.origin+'/api/watchlist?v=r535&symbols='+encodeURIComponent([...unique].sort().join(','))+'&active='+(session.quoteRefresh?'1':'0'));
  const cache=await caches.default, saved=await cache.match(key);if(saved)return saved;
  const output=await Promise.all(unique.map(async symbol=>{
   try{
@@ -1740,10 +1741,14 @@ async function mm9WatchlistQuotes(request,ctx,env){
      const closes=result.indicators?.quote?.[0]?.close||[],times=result.timestamp||[];
      for(let i=closes.length-1;i>=0;i--){const close=num(closes[i]),time=num(times[i]);if(close!==null&&close>0&&time){price=close;epoch=time;break}}
    }
-   if(!Number.isFinite(price)||price<=0||!Number.isFinite(epoch))throw Error('Quote temporarily unavailable');
-   const prev=q.prev, pct=q.pct!==null?q.pct:(prev&&prev>0?(price-prev)/prev*100:null);
+   if(!Number.isFinite(price)||price<=0||!Number.isFinite(epoch)||epoch<=0)throw Error('Quote temporarily unavailable');
+   // Calculate change and percent from the same displayed prices, rounded to paise.
+   const prev=q.prev>0&&Math.round(q.prev*100)>0?q.prev:null;
+   const diff=prev===null?null:Math.round(price*100)-Math.round(prev*100);
+   const change=diff===null?null:diff/100;
+   const pct=diff===null?num(meta.regularMarketChangePercent):diff/Math.round(prev*100)*100;
    const rawVolume=num(meta.regularMarketVolume);
-   return {symbol,ok:true,name:String(meta.longName||meta.shortName||symbol).slice(0,85),price,change:prev===null?null:+(price-prev).toFixed(2),pct,
+   return {symbol,ok:true,name:String(meta.longName||meta.shortName||symbol).slice(0,85),price,change,pct,
        prev,open:q.open??num(meta.regularMarketOpen),high:q.high??num(meta.regularMarketDayHigh),low:q.low??num(meta.regularMarketDayLow),volume:rawVolume,epoch,source:'Public chart source · may be delayed'};
   }catch(_){return {symbol,ok:false,error:'Price not available right now'}};
  }));
@@ -1772,6 +1777,8 @@ export default {
       return json({
         ok: true,
         service: "MoneyMantra 9 Market Data + Finance AI Proxy",
+        version: MM9_VERSION,
+        watchlistLimit: MM9_MAX_WATCH,
         aiConfigured: Boolean(env.AI),
         now: new Date().toISOString()
       }, 200, { "cache-control": "no-store" });
@@ -1791,7 +1798,7 @@ export default {
       return cityGoldEndpoint(request,env,ctx);
     }
     if (url.pathname === "/api/market-session" && request.method === "GET") return json(await mm9SessionRecord(request,ctx,env),200,{"cache-control":"public, max-age=30"});
-    if (url.pathname === "/api/watchlist" && request.method === "GET")return mm9WatchlistQuotes(request,ctx,env);
+    if ((url.pathname === "/api/watchlist" || url.pathname === "/api/watchlist/") && request.method === "GET")return mm9WatchlistQuotes(request,ctx,env);
     if (url.pathname === "/api/live-quotes" && request.method === "GET") {
       return fastQuoteBatch(request,ctx,env);
     }

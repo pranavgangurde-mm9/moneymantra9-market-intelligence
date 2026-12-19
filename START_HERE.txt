@@ -1,0 +1,82 @@
+MoneyMantra 9 Market Intelligence
+Version 5.3.5  |  19 December 2026
+
+Update your existing app
+------------------------
+Save a copy of your existing Worker code before replacing it. If your
+website has custom edits beyond 5.3.4, keep those files as a backup too.
+
+1. Cloudflare
+
+   Open your existing mm9-market-proxy Worker and choose Edit code.
+   Open worker/src/index.js from this package in a text editor. Copy the
+   complete contents into the existing Worker editor and deploy.
+   Keep the existing Worker URL, AI binding, settings, secrets and schedules.
+   No extra account, key or binding is needed for these watchlist changes.
+
+   Open the following address and check that version reads 5.3.5 and
+   watchlistLimit reads 16.
+
+   https://mm9-market-proxy.pranav-gangurde1.workers.dev/health
+
+   You can also check two stocks here.
+
+   https://mm9-market-proxy.pranav-gangurde1.workers.dev/api/watchlist?symbols=RELIANCE.NS,INFY.NS
+
+   Look for the two quotes and each price and epoch. The available count
+   tells you how many prices the source supplied. It can be lower than the
+   requested count when a source is delayed or unavailable.
+
+2. GitHub Pages
+
+   The GitHub folder contains the complete website. If you already use
+   version 5.3.4, only index.html and sw.js have changed. Replace those
+   two files in the same place as your existing index.html and sw.js.
+   This keeps any customised policies and your own config.js intact.
+
+   For a fresh installation, put all 16 files INSIDE the GitHub folder
+   at the root of your Pages publishing directory. Keep index.html at
+   that level. The Worker folder and this guide stay outside the site.
+
+   The included config.js points to the Worker address shown above.
+   If you use another Worker URL, retain your current API_BASE setting.
+
+   Commit to the branch used by Pages and wait for deployment to finish.
+   Open the existing website. In More > App Info, look for 5.3.5 and
+   release ID 2026.12.19-r535-watchlist. If an older version appears,
+   tap Check for updates and then Reload latest version, or close and
+   reopen the app. Preserve browser site data to keep your stock choices.
+
+Using the new cards
+-------------------
+Open Radar > My Watchlist. Add up to 16 stocks by name or ticker, or
+choose one on Home and use Add current. Tap a card to open it on Home.
+Tap the small x on a card to remove it.
+
+Green with an up arrow means higher. Red with a down arrow means lower.
+Amber with a dash means unchanged. Grey means the app is waiting for a
+comparison, has a saved price only, or could not get the latest price.
+The counts at the top use the same colours as the cards.
+
+Choose "vs previous close" for the daily move. This is the default.
+Choose "vs last quote" for movement between two quotes observed by the
+app for the same stock on the same trading date in India. This can differ
+from the daily direction. The setting is saved on this device. A repeated
+timestamp does not count as a new quote. When you first open this view,
+the app may need another quote before it can show a move.
+
+Tap Details to see company names, previous close and day high and low.
+In last-quote mode you can see the comparison price here too.
+
+The check time above the grid is when the app checked for data. Each card
+displays the time of that stock's quote in IST. With auto-refresh enabled,
+the app checks about every 15 seconds during an active session while the
+watchlist is visible, every 45 seconds in other visible app views during
+the session and every five minutes when closed. Checks pause in a hidden
+browser tab. Tap Refresh prices for a manual check. Quotes may be delayed.
+
+The update retains the saved stock list in the same browser on the same
+site. Payment collection remains inactive.
+
+If you need to undo the update, restore the previous two website files
+and the previous Worker source from your backup.

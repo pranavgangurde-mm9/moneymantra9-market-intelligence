@@ -1,0 +1,25 @@
+MoneyMantra 9 Market Intelligence 5.3.5
+Local verification with simulated quotes
+
+The release passed 42 watchlist behaviour checks in WebKit and 19 Worker
+checks in Node. The Worker was also tested with the app using the output
+from a simulated market data provider.
+
+The compact and expanded layouts were checked at widths of 320, 360, 390,
+430, 529, 530, 650, 700, 768, 1024 and 1280 pixels with 16 stocks. The
+tested layouts had no horizontal overflow within the watchlist.
+
+On the 390-pixel test screen the compact cards measured 93 pixels tall,
+compared with 172 to 187 pixels in 5.3.4 using the same data. Actual size
+can vary with text settings, long symbols and large prices.
+
+Checks included positive, negative and unchanged moves, saved quotes,
+late and missing updates, duplicate timestamps, weekend readings,
+trading date changes, automatic checks, keyboard focus during updates,
+adding and removing stocks, opening Home, the 16-stock limit and App Info.
+
+The app, Worker and service worker passed JavaScript syntax checks.
+The website contains no sample watchlist prices from the tests.
+
+Actual exchange data delivery, provider delays, account-specific bindings
+and deployment to the live site were outside the local tests.

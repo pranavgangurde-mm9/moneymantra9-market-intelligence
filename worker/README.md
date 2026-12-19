@@ -1,23 +1,26 @@
-# MoneyMantra 9 Market Data Proxy
+# MoneyMantra 9 Market Intelligence Worker 5.3.5
 
-This Cloudflare Worker exists to remove browser CORS/local-file restrictions from the frontend.
+Use the full contents of `src/index.js` in the existing Cloudflare Worker.
+The existing Worker address and environment settings can stay in place.
+The website is in the separate GitHub folder. See START_HERE.txt in the
+complete release for upload instructions.
 
-Endpoints:
-- GET /health
-- GET /api/market
+## Check the deployment
 
-The /api/market endpoint fetches:
-- Nifty 50
-- Bank Nifty
-- Sensex
-- India VIX
-- Nasdaq Composite
-- S&P 500
-- Nikkei 225
+- `GET /health` reports the version, watchlist limit and whether AI is configured.
+- `GET /api/watchlist?symbols=RELIANCE.NS,INFY.NS` returns prices for the requested stocks when available.
+- `GET /api/market-session` reports the cash market session used for quote checks.
 
-It returns one batched JSON response and caches it for 10 seconds.
+The watchlist supports up to 16 NSE or BSE symbols in one request. Encode
+an ampersand in a ticker as %26. Each quote includes a success flag.
+The timestamp is in Unix seconds. The daily rupee change and percentage
+use the same previous close when available. The website handles the
+comparison with the preceding quote for that browser.
 
-GIFT Nifty:
-The frontend currently keeps a separately timestamped last-verified GIFT quote.
-Session timing is calculated from official NSE IX trading hours.
-A licensed/direct GIFT quote feed can be added later without changing the UI.
+## Deployment settings
+
+Preserve existing bindings and secrets. The bundled Wrangler configuration
+is a project reference. Account-specific settings, secrets and KV namespace
+IDs are external to this archive. If you use Wrangler, merge your deployed
+configuration before publishing. For an existing dashboard deployment,
+replacing the Worker source is sufficient.
