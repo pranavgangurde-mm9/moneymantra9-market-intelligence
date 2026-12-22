@@ -1,5 +1,5 @@
 /* MoneyMantra 9 Market Intelligence: website navigation reliability hotfix */
-const CACHE_NAME = 'mm9-static-assets-20261219-r535-watchlist';
+const CACHE_NAME = 'mm9-static-assets-20261222-r536-watchlist-ranks';
 const STATIC_ASSETS = ['./brand-logo.png','./icon-192.png','./icon-512.png','./manifest.json'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {

@@ -388,37 +388,62 @@ main{padding:12px}
 .mm9-watch-controls input{flex:1;min-width:0;width:100%;border:1px solid #ccd8d7;border-radius:9px;padding:9px 10px;font:inherit;font-size:13px;color:var(--ink)}
 .mm9-watch-controls input::placeholder{color:#647680;font-size:12px}
 .mm9-watch-compare{gap:2px;background:#edf2f3;border-radius:9px;padding:3px}
-.mm9-watch-compare button,#mm9WatchDetails{background:transparent;border:0;color:#445e6c;font-size:11px;font-weight:750;border-radius:7px;padding:7px 10px;min-height:29px}
-.mm9-watch-compare button[aria-pressed="true"]{background:#fff;box-shadow:0 1px 4px #10344b25;color:var(--navy)}
+.mm9-watch-compare button,#mm9WatchDetails,#mm9WatchOrder{background:transparent;border:0;color:#445e6c;font-size:11px;font-weight:750;border-radius:7px;padding:7px 9px;min-height:29px;white-space:nowrap}
+.mm9-watch-compare button[aria-pressed="true"]{background:var(--navy);color:#fff}
+#mm9WatchOrder{min-width:0;cursor:pointer;background:#f4f7f8;border:1px solid #d9e3e6;padding:6px}
+.mm9-watch-note{font-size:11px;font-weight:750;color:var(--navy);margin-top:8px}
+.mm9-watch-note:empty{display:none}
 #mm9WatchDetails{display:flex;gap:5px;align-items:center;padding:7px;color:var(--navy)}
 #mm9WatchDetails::after{content:'';width:5px;height:5px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;margin:-3px 2px 0 1px}
 #mm9WatchDetails[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:3px}
 #mm9WatchFeedback,.mm9-watch-meta{font-size:10.5px;line-height:1.4;color:#536974}
 #mm9WatchFeedback{margin:7px 0 0}
-.mm9-watch-meta{margin:7px 0 0}
+.mm9-watch-meta{margin:3px 0 0}
 #mm9WatchFeedback:empty,.mm9-watch-meta:empty{display:none}
 .mm9-watch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
 .mm9-watch-tile{
  --tint:#f4f7f8;--edge:#d6e0e4;--tone:#536772;--lamp:#889aa4;
  border-radius:12px;border:1px solid var(--edge);background:var(--tint);min-width:0;
- position:relative;display:grid;transition:box-shadow .2s,background-color .25s,border-color .25s;
+ position:relative;display:grid;container-type:inline-size;transition:box-shadow .2s,background-color .25s,border-color .25s;
 }
 .mm9-watch-tile[data-signal="up"]{--tint:#e6f7ef;--edge:#a4dcc0;--tone:#076544;--lamp:#0aab66}
 .mm9-watch-tile[data-signal="down"]{--tint:#ffedec;--edge:#f3bcb9;--tone:#a62932;--lamp:#e53d4d}
 .mm9-watch-tile[data-signal="flat"]{--tint:#fff6df;--edge:#ebd299;--tone:#885200;--lamp:#e59b09}
 .mm9-watch-open{
- border:0;text-align:left;background:transparent;border-radius:inherit;padding:9px 10px 8px;display:flex;
+ border:0;text-align:left;background:transparent;border-radius:inherit;padding:8px 9px 7px;display:flex;
  flex-direction:column;min-width:0;gap:3px;font-variant-numeric:tabular-nums;line-height:1.2;color:var(--ink);
 }
-#mm9WatchlistPanel :is(button,input):focus-visible{outline:3px solid #277aa5;outline-offset:1px}
+#mm9WatchlistPanel :is(button,input,select):focus-visible{outline:3px solid #277aa5;outline-offset:1px}
 @media (hover:hover){.mm9-watch-tile:hover{box-shadow:0 3px 10px #10344b18;border-color:var(--lamp)}
  .mm9-watch-remove:hover{background:#ffffffc7;color:#9c1e2f}}
-.mm9-watch-name{width:100%;display:flex;align-items:center;gap:7px;padding-right:19px;color:var(--navy);font-weight:850;font-size:12px;overflow-wrap:anywhere;min-height:15px}
-.mm9-watch-lamp{display:block;flex:none;width:9px;height:9px;border-radius:50%;background-color:var(--lamp);box-shadow:0 0 0 3px var(--edge);margin-left:2px}
-.mm9-watch-price{font-size:18px;font-weight:800;letter-spacing:-.5px;max-width:100%;overflow-wrap:anywhere}
-.mm9-watch-move{min-height:1.2em;color:var(--tone);font-size:11.5px;font-weight:800;display:flex;align-items:center;flex-wrap:wrap;gap:1px 6px;max-width:100%;overflow-wrap:anywhere}
-.mm9-watch-delta{font-weight:650}
+.mm9-watch-name,.mm9-price-line{width:100%;display:flex;align-items:center;gap:6px}
+.mm9-watch-name{padding-right:19px;color:var(--navy);font-size:12px;font-weight:850;min-height:17px}
+.mm9-watch-symbol{overflow-wrap:anywhere;min-width:0}
+.mm9-watch-rank{flex:none;font-size:10px;font-weight:850;color:var(--navy);background:#ffffffc9;padding:2px 4px;border-radius:5px}
+.mm9-watch-tile[data-rank="1"] .mm9-watch-rank{color:#fff;background:var(--navy)}
+.mm9-price-line{justify-content:space-between;flex-wrap:wrap;gap:3px}
+.mm9-watch-price{font-size:17px;font-weight:850;letter-spacing:-.45px;max-width:100%;overflow-wrap:anywhere}
+.mm9-lights{flex:none;display:flex;align-items:center;gap:4px;background:#203648;border-radius:15px;padding:4px 5px;box-shadow:inset 0 1px 2px #0d2339}
+.mm9-light{width:8px;height:8px;display:block;border-radius:50%;background:#59707f}
+.mm9-watch-tile[data-signal="down"] .mm9-light.down{background:#ff5363;box-shadow:0 0 5px #ff5363}
+.mm9-watch-tile[data-signal="flat"] .mm9-light.flat{background:#ffcc33;box-shadow:0 0 5px #ffcc33}
+.mm9-watch-tile[data-signal="up"] .mm9-light.up{background:#38f296;box-shadow:0 0 5px #38f296}
+.mm9-watch-move{min-height:1.28em;line-height:1.28;font-size:11px;display:flex;width:100%;align-items:baseline;flex-wrap:wrap;gap:1px 4px;overflow-wrap:anywhere;color:#465967;font-weight:650;border-radius:4px}
+.mm9-watch-move.selected{font-weight:850}
+.mm9-watch-move[data-move="up"]{color:#046640}
+.mm9-watch-move[data-move="down"]{color:#a31f2b}
+.mm9-watch-move[data-move="flat"]{color:#7b5006}
+.mm9-watch-label{font-size:10px;min-width:23px;color:#405762;font-weight:650}
+.selected .mm9-watch-label{font-weight:850;color:#12354b}
+.mm9-watch-delta{font-size:10.5px;margin-left:auto}
+.mm9-watch-delta:empty{display:none}
 .mm9-watch-quote-age{margin-top:auto;padding-top:2px;font-size:10px;line-height:1.25;color:#465e68}
+@media (prefers-reduced-motion:no-preference){
+ .mm9-tick.new-price[data-move="up"]{animation:mm9-rise 1.2s ease-out}
+ .mm9-tick.new-price[data-move="down"]{animation:mm9-fall 1.2s ease-out}
+}
+@keyframes mm9-rise{from{background-color:#91efc5}to{background-color:transparent}}
+@keyframes mm9-fall{from{background-color:#ffb5b9}to{background-color:transparent}}
 .mm9-watch-remove{position:absolute;right:0;top:0;color:#536770;height:32px;width:29px;line-height:1;font-size:17px;background:transparent;border:0;border-radius:10px;padding:0}
 .mm9-watch-extra{display:none;width:100%;border-top:1px solid var(--edge);padding-top:5px;margin-top:2px;font-size:10.5px;color:#3a5665;line-height:1.45;overflow-wrap:anywhere}
 .mm9-watch-grid.show-details .mm9-watch-extra{display:block}
@@ -430,14 +455,22 @@ main{padding:12px}
  .app.mm9-watching .tabs{width:min(812px,calc(100% - 40px))}
  .mm9-watch-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
  .mm9-watch-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 13px;margin-top:9px}
- .mm9-watch-controls{margin:0;flex:1;min-width:min(100%,304px)}
+ .mm9-watch-controls{margin:0;flex:1}
  .mm9-watch-options{flex:auto}
+ .mm9-watch-controls{min-width:min(100%,285px)}
 }
 @media (max-width:529px){
  .app.mm9-watching main{padding:8px}
  #mm9WatchlistPanel{padding:10px}
  .mm9-watch-controls input{font-size:16px;padding:7px 8px}
  #mm9WatchlistPanel .btn{padding:7px 9px}
+}
+@media (max-width:380px){
+ .mm9-watch-options{gap:3px}
+ .mm9-watch-compare button,#mm9WatchOrder,#mm9WatchDetails{padding:6px 5px;font-size:10.5px}
+ .mm9-watch-move{column-gap:3px;font-size:10.5px}
+ .mm9-watch-delta{font-size:10px}
+ .mm9-watch-label{min-width:21px}
 }
 @media (max-width:359px){
  .mm9-watch-open{padding:8px 7px 7px}
@@ -447,15 +480,33 @@ main{padding:12px}
  .mm9-watch-name,.mm9-watch-move{font-size:10.5px}
  .mm9-watch-quote-age{font-size:9.5px}
  #mm9WatchlistPanel{padding:8px}
- .mm9-watch-compare button,#mm9WatchDetails{font-size:10.5px;padding:6px}
+ .mm9-watch-compare button,#mm9WatchDetails,#mm9WatchOrder{font-size:10px;padding:5px 4px}
+ .mm9-lights{padding:4px;gap:3px}
+ .mm9-light{width:7px;height:7px}
+ .mm9-watch-delta{font-size:9.5px}
  #mm9WatchlistPanel .btn{padding:7px}
  .mm9-watch-controls input::placeholder{font-size:11px}
 }
 @media (max-width:299px){.mm9-watch-grid{grid-template-columns:minmax(0,1fr)}.mm9-watch-controls{flex-wrap:wrap}.mm9-watch-controls input{flex-basis:100%}}
 @media (min-width:700px) and (max-width:739px), (min-width:360px) and (max-width:375px){
- .mm9-watch-move{font-size:11px;column-gap:4px}
+ .mm9-watch-move{font-size:10.5px;column-gap:3px}
 }
 @media (prefers-reduced-motion:reduce){.mm9-watch-tile{transition:none}}
+
+@container (max-width:174px){
+ .mm9-watch-price.long-price{font-size:15px}
+ .mm9-watch-price.long-price + .mm9-lights{padding:4px;gap:3px}
+}
+@container (max-width:157px){
+ .mm9-watch-open{padding-left:6px;padding-right:6px}
+ .mm9-watch-price.long-price{font-size:14px}
+ .mm9-watch-price{font-size:16px}
+ .mm9-lights{padding:4px;gap:3px}
+ .mm9-light{width:7px;height:7px}
+ .mm9-watch-move{column-gap:3px;font-size:10.5px}
+ .mm9-watch-delta{font-size:10px}
+ .mm9-watch-label{min-width:21px}
+}
 
 .mm9-market-notice{border-left:3px solid #c49736;padding-left:11px;margin:11px 0;color:#344b55;font-size:12px;line-height:1.5}
 .mm9-market-notice strong{color:var(--navy)}.mm9-market-notice small{display:block;color:var(--muted)}
@@ -474,8 +525,8 @@ main{padding:12px}
 .sessionbox span{line-height:1.35}
 @media(max-width:600px){.sessiongrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sessionbox{min-height:95px}.radar-view-switch button{font-size:12px}}
 </style>
-<meta name="mm9-version" content="5.3.5"/>
-<meta name="mm9-build" content="2026.12.19-r535-watchlist"/>
+<meta name="mm9-version" content="5.3.6"/>
+<meta name="mm9-build" content="2026.12.22-r536-watchlist-ranks"/>
 </head>
 <body>
 <div id="breadthLayer" class="breadth-layer" role="dialog" aria-modal="true" aria-label="Nifty 50 constituent performance" hidden style="display:none" onclick="if(event.target===this)closeBreadthExplorer()">
@@ -683,16 +734,22 @@ main{padding:12px}
      <button type="button" class="btn soft" onclick="mm9WatchAddCurrent()" title="Add the stock selected on Home">Add current</button>
     </div>
     <div class="mm9-watch-options">
-     <div class="mm9-watch-compare" role="group" aria-label="Compare price with">
-      <button type="button" id="mm9VsClose" aria-pressed="true" onclick="mm9WatchCompare('close')">vs previous close</button>
-      <button type="button" id="mm9VsQuote" aria-pressed="false" onclick="mm9WatchCompare('quote')">vs last quote</button>
+     <div class="mm9-watch-compare" role="group" aria-label="Direction lights and percentage rank">
+      <button type="button" id="mm9VsClose" aria-pressed="true" onclick="mm9WatchCompare('close')" title="Compare with the previous close">Day %</button>
+      <button type="button" id="mm9VsQuote" aria-pressed="false" onclick="mm9WatchCompare('quote')" title="Compare with the preceding quote">Last move %</button>
      </div>
+     <select id="mm9WatchOrder" aria-label="Watchlist order" onchange="mm9WatchSort(this.value)">
+       <option value="best">Best first</option>
+       <option value="worst">Lowest first</option>
+       <option value="saved">My order</option>
+     </select>
      <button type="button" id="mm9WatchDetails" aria-expanded="false" aria-controls="mm9WatchGrid" onclick="mm9WatchToggleDetails()">Details</button>
     </div>
    </div>
+   <div class="mm9-watch-note" id="mm9WatchBasis"></div>
    <div class="mm9-watch-meta" id="mm9WatchNote"></div>
    <div id="mm9WatchFeedback" role="status" aria-live="polite"></div>
-   <div class="mm9-watch-grid" id="mm9WatchGrid"></div>
+   <div class="mm9-watch-grid" id="mm9WatchGrid" aria-label="Selected stocks"></div>
 
  </div>
 
@@ -805,10 +862,10 @@ main{padding:12px}
  <div class="card app-info" id="appInfoCard" aria-labelledby="appInfoHeading">
   <div class="app-info-title"><div><h3 id="appInfoHeading">App Info</h3><div class="app-info-label">MoneyMantra 9 Market Intelligence</div></div><span class="badge" aria-label="Current loaded release">CURRENT APP</span></div>
   <div class="app-info-grid">
-   <div class="app-info-stat"><span>App version</span><strong id="mm9AppVersion">5.3.5</strong></div>
-   <div class="app-info-stat"><span>Release date</span><strong id="mm9AppRelease">19 Dec 2026</strong></div>
+   <div class="app-info-stat"><span>App version</span><strong id="mm9AppVersion">5.3.6</strong></div>
+   <div class="app-info-stat"><span>Release date</span><strong id="mm9AppRelease">22 Dec 2026</strong></div>
   </div>
-  <div class="app-info-release"><span>Release ID</span><b id="mm9ReleaseId">2026.12.19-r535-watchlist</b></div>
+  <div class="app-info-release"><span>Release ID</span><b id="mm9ReleaseId">2026.12.22-r536-watchlist-ranks</b></div>
   <div class="app-info-actions"><button class="btn soft" type="button" id="mm9CheckVersionBtn" onclick="checkForAppUpdate()">Check for updates</button><button class="btn primary" type="button" id="mm9ReloadVersionBtn" onclick="reloadLatestApp()" hidden>Reload latest version</button></div>
   <p id="mm9VersionStatus" class="app-info-status" role="status" aria-live="polite">This is the version currently loaded on your device.</p>
  </div>
@@ -3505,6 +3562,8 @@ const MM9_WATCH_STORAGE='mm9-stock-watchlist-v1';
 const MM9_WATCH_QUOTES_STORE='mm9-stock-last-quotes-v1';
 const MM9_WATCH_MODE_STORE='mm9-stock-compare-v1';
 const MM9_WATCH_LIMIT=16;
+const MM9_WATCH_ORDER_STORE='mm9-watch-order-v1';
+let mm9WatchOrderMode='best';
 const MM9_WATCH_SYMBOL=/^[A-Z0-9&-]{1,20}\.(NS|BO)$/;
 const mm9Money=new Intl.NumberFormat('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const mm9WatchClock=new Intl.DateTimeFormat('en-GB',{timeZone:IST,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
@@ -3524,6 +3583,8 @@ function mm9WatchLoad(){
   const list=JSON.parse(localStorage.getItem(MM9_WATCH_STORAGE)||'[]');
   if(Array.isArray(list))mm9WatchSymbols=[...new Set(list.filter(x=>typeof x==='string'&&MM9_WATCH_SYMBOL.test(x)))].slice(0,MM9_WATCH_LIMIT);
   if(localStorage.getItem(MM9_WATCH_MODE_STORE)==='quote')mm9WatchMode='quote';
+  const order=localStorage.getItem(MM9_WATCH_ORDER_STORE);
+  if(['best','worst','saved'].includes(order))mm9WatchOrderMode=order;
   const saved=JSON.parse(localStorage.getItem(MM9_WATCH_QUOTES_STORE)||'{}');
   for(const sym of mm9WatchSymbols){
    const q=saved?.[sym];
@@ -3610,7 +3671,7 @@ function mm9WatchAccept(q,requested,seen){
  const sym=q?.symbol;
  if(!requested.has(sym)||!mm9WatchSymbols.includes(sym)||seen.has(sym)||!mm9WatchValid(q))return;
  const old=mm9WatchQuotes[sym];
- if(old&&q.epoch<old.epoch)return;
+ if(q.epoch>Date.now()/1000+300||old&&q.epoch<old.epoch)return;
  if(old&&q.epoch>old.epoch&&mm9WatchDay(q.epoch)===mm9WatchDay(old.epoch)){
   mm9WatchPrior.set(sym,{price:old.price,epoch:old.epoch});
  }else if(!old||mm9WatchDay(q.epoch)!==mm9WatchDay(old.epoch)){
@@ -3619,12 +3680,11 @@ function mm9WatchAccept(q,requested,seen){
  mm9WatchQuotes[sym]=q;
  seen.add(sym);
 }
-function mm9WatchMovement(sym,q,active){
+function mm9WatchMovement(sym,q,session,tick){
  const none=message=>({state:'none',message});
- if(!q)return none(mm9WatchInFlight?'Checking…':'No price yet');
- if(!mm9WatchCurrent.has(sym))return none('Saved price');
- if(active&&mm9WatchDay(q.epoch)!==mm9WatchDay(Date.now()/1000))return none('Last session');
- const tick=mm9WatchMode==='quote';
+ if(!q)return none(tick?'—':mm9WatchInFlight?'Checking…':'No price yet');
+ if(!mm9WatchCurrent.has(sym))return none(tick?'—':'Saved price');
+ if(mm9WatchDay(q.epoch)!==session)return none(tick?'—':'Last session');
  const base=tick?mm9WatchPrior.get(sym)?.price:q.prev;
  let change=null,pct=null;
  if(mm9WatchPositive(base)&&mm9WatchPaise(base)>0){
@@ -3640,7 +3700,7 @@ function mm9WatchMovement(sym,q,active){
   }
  }
  const delta=change??pct;
- if(delta===null)return none(tick?'Awaiting next quote':'No comparison');
+ if(delta===null)return none(tick?'Waiting':'No comparison');
  return {state:delta>0?'up':delta<0?'down':'flat',change,pct};
 }
 function mm9WatchSpan(parent,name,value){
@@ -3650,17 +3710,67 @@ function mm9WatchSpan(parent,name,value){
  parent.append(el);
  return el;
 }
+function mm9WatchSort(value){
+ mm9WatchOrderMode=['best','worst','saved'].includes(value)?value:'best';
+ try{localStorage.setItem(MM9_WATCH_ORDER_STORE,mm9WatchOrderMode)}catch(_){}
+ mm9WatchRender();
+}
+// Compare signed percentage returns. Only rank prices from the same IST date.
+// Equal returns share a position. Saved order is never changed by a sort.
+function mm9WatchRows(active){
+ const today=mm9WatchDay(Date.now()/1000);
+ let session=active?today:0;
+ for(const sym of mm9WatchCurrent){
+  const q=mm9WatchQuotes[sym];
+  if(q&&mm9WatchDay(q.epoch)<=today)session=Math.max(session,mm9WatchDay(q.epoch));
+ }
+ const rows=mm9WatchSymbols.map((sym,index)=>{
+  const q=mm9WatchQuotes[sym];
+  const day=mm9WatchMovement(sym,q,session,false);
+  const tick=mm9WatchMovement(sym,q,session,true);
+  const move=mm9WatchMode==='quote'?tick:day;
+  const score=Number.isFinite(move.pct)?move.pct:null;
+  return {sym,index,day,tick,move,score,rank:null};
+ });
+ const ranked=rows.filter(r=>r.score!==null).sort((a,b)=>b.score-a.score||a.index-b.index);
+ let rank=0;
+ ranked.forEach((row,i)=>{
+  if(i===0||row.score!==ranked[i-1].score)rank=i+1;
+  row.rank=rank;
+  // Show more precision when close returns would look identical at two decimals.
+  let digits=2;
+  while(digits<4&&ranked.some(other=>other.score!==row.score&&other.score.toFixed(digits)===row.score.toFixed(digits)))digits++;
+  if(row.score!==0&&Math.abs(row.score)<.005)digits=4;
+  row.move.digits=digits;
+ });
+ if(mm9WatchOrderMode!=='saved'){
+  const direction=mm9WatchOrderMode==='worst'?-1:1;
+  rows.sort((a,b)=>{
+   if(a.rank===null||b.rank===null)return Number(a.rank===null)-Number(b.rank===null)||a.index-b.index;
+   return direction*(a.rank-b.rank)||a.index-b.index;
+  });
+ }
+ return {rows,ranked};
+}
 function mm9WatchCreate(sym){
  const tile=document.createElement('article');
  tile.className='mm9-watch-tile';tile.dataset.symbol=sym;
  const open=document.createElement('button');open.type='button';open.className='mm9-watch-open';
  open.addEventListener('click',()=>mm9WatchOpen(sym));
  const name=mm9WatchSpan(open,'mm9-watch-name');
- mm9WatchSpan(name,'mm9-watch-lamp').setAttribute('aria-hidden','true');
- name.append(sym.replace(/\.NS$/,''));
- mm9WatchSpan(open,'mm9-watch-price');
- const move=mm9WatchSpan(open,'mm9-watch-move');
- mm9WatchSpan(move,'mm9-watch-pct');mm9WatchSpan(move,'mm9-watch-delta');
+ mm9WatchSpan(name,'mm9-watch-rank');
+ mm9WatchSpan(name,'mm9-watch-symbol',sym.replace(/\.NS$/,''));
+ const priceLine=mm9WatchSpan(open,'mm9-price-line');
+ mm9WatchSpan(priceLine,'mm9-watch-price');
+ const lights=mm9WatchSpan(priceLine,'mm9-lights');
+ lights.setAttribute('aria-hidden','true');
+ for(const value of ['down','flat','up'])mm9WatchSpan(lights,'mm9-light '+value);
+ for(const [key,label] of [['day','Day'],['tick','Last']]){
+  const row=mm9WatchSpan(open,'mm9-watch-move mm9-'+key);
+  mm9WatchSpan(row,'mm9-watch-label',label);
+  mm9WatchSpan(row,'mm9-watch-pct');
+  mm9WatchSpan(row,'mm9-watch-delta');
+ }
  mm9WatchSpan(open,'mm9-watch-extra');
  mm9WatchSpan(open,'mm9-watch-quote-age');
  const remove=document.createElement('button');remove.type='button';remove.className='mm9-watch-remove';
@@ -3672,36 +3782,63 @@ function mm9WatchCreate(sym){
  });
  tile.append(open,remove);return tile;
 }
-function mm9WatchPaint(tile,active){
- const sym=tile.dataset.symbol,q=mm9WatchQuotes[sym],move=mm9WatchMovement(sym,q,active);
- const open=tile.querySelector('.mm9-watch-open'),company=STOCK_CHOICES.find(x=>x[0]===sym)?.[1]||q?.name||sym;
- const arrow={up:'▲',down:'▼',flat:'▬',none:''}[move.state];
- const sign={up:'+',down:'−',flat:'',none:''}[move.state];
- const desc={up:'Up',down:'Down',flat:'Unchanged',none:''}[move.state];
- const pct=Number.isFinite(move.pct)?(move.pct!==0&&Math.abs(move.pct)<.005?'<0.01':Math.abs(move.pct).toFixed(2))+'%':'';
+const mm9WatchDirection={up:'Up',down:'Down',flat:'Unchanged',none:'No comparison'};
+function mm9WatchFormat(move){
+ if(move.message)return {primary:move.message,secondary:'',label:move.message};
+ const arrow={up:'▲',down:'▼',flat:'▬'}[move.state];
+ const sign={up:'+',down:'−',flat:''}[move.state];
+ const abs=Math.abs(move.pct);
+ const digits=move.digits||2;
+ const pct=Number.isFinite(move.pct)?(abs!==0&&Number(abs.toFixed(digits))===0?'<'+(10**(-digits)).toFixed(digits):sign+abs.toFixed(digits))+'%':'';
  const amount=Number.isFinite(move.change)?sign+'₹'+mm9Money.format(Math.abs(move.change)):'';
- const primary=move.message||arrow+' '+(pct?(pct.startsWith('<')?'':sign)+pct:amount);
- const secondary=pct?amount:'';
+ return {primary:arrow+' '+(pct||amount),secondary:pct?amount:'',label:[mm9WatchDirection[move.state],pct,amount].filter(Boolean).join(' ')};
+}
+function mm9WatchPaint(tile,row){
+ const {sym,day,tick,move,rank}=row,q=mm9WatchQuotes[sym];
+ const open=tile.querySelector('.mm9-watch-open'),company=STOCK_CHOICES.find(x=>x[0]===sym)?.[1]||q?.name||sym;
  const price=mm9WatchINR(q?.price),age=q?mm9WatchCardTime(q.epoch):'';
- const ref=mm9WatchMode==='quote'?'last quote':'previous close';
+ const basis=mm9WatchMode==='quote'?'last quote':'previous close';
  tile.dataset.signal=move.state;
+ tile.dataset.rank=rank??'';
+ const tag=open.querySelector('.mm9-watch-rank');
+ tag.textContent=rank===null?'—':'#'+rank;
+ tag.title=rank===null?'Unranked':'Rank '+rank+' by percentage change vs '+basis;
  open.title=company+' · '+sym+' · View on Home';
- open.querySelector('.mm9-watch-price').textContent=price;
- open.querySelector('.mm9-watch-pct').textContent=primary;
- open.querySelector('.mm9-watch-delta').textContent=secondary;
+ const figure=open.querySelector('.mm9-watch-price');
+ figure.textContent=price;
+ figure.classList.toggle('long-price',price.length>10);
+ open.querySelector('.mm9-lights').title=move.message||mm9WatchDirection[move.state]+' vs '+basis;
+ const labels=[];
+ for(const [key,reading] of [['day',day],['tick',tick]]){
+  const band=open.querySelector('.mm9-'+key);
+  const {primary,secondary,label}=mm9WatchFormat(reading);
+  band.dataset.move=reading.state;
+  band.classList.toggle('selected',reading===move);
+  band.querySelector('.mm9-watch-pct').textContent=primary;
+  band.querySelector('.mm9-watch-delta').textContent=secondary;
+  labels.push((key==='day'?'Since previous close, ':'Since prior quote, ')+label);
+ }
+ // Emphasise a new up/down price briefly, even when the day colour has not changed.
+ const oldEpoch=Number(tile.dataset.epoch);
+ if(q&&oldEpoch&&q.epoch>oldEpoch&&['up','down'].includes(tick.state)&&!document.hidden){
+  tile.querySelector('.mm9-tick').classList.add('new-price');
+  clearTimeout(tile.flashTimer);
+  tile.flashTimer=setTimeout(()=>tile.querySelector('.mm9-tick').classList.remove('new-price'),1250);
+ }
+ if(q)tile.dataset.epoch=q.epoch;
  open.querySelector('.mm9-watch-quote-age').textContent=age;
  const extra=open.querySelector('.mm9-watch-extra');
  extra.replaceChildren();
  mm9WatchSpan(extra,'mm9-watch-fullname',company);
- const stats=[['Prev close',q?.prev],['High',q?.high],['Low',q?.low]];
- if(mm9WatchMode==='quote')stats.unshift(['Last quote',mm9WatchPrior.get(sym)?.price]);
+ const prior=mm9WatchPrior.get(sym);
+ const stats=[['Prev close',q?.prev],['Last quote',prior?.price],['High',q?.high],['Low',q?.low]];
  for(const [label,value] of stats){
-  const row=mm9WatchSpan(extra,'mm9-watch-stat',label);
-  mm9WatchSpan(row,'',mm9WatchINR(value));
+  const line=mm9WatchSpan(extra,'mm9-watch-stat',label);
+  mm9WatchSpan(line,'',mm9WatchINR(value));
  }
+ if(prior)mm9WatchSpan(extra,'mm9-watch-stat','Prior time '+mm9WatchClock.format(prior.epoch*1000)+' IST');
  const details=stats.map(([label,n])=>label+' '+mm9WatchINR(n)).join(', ');
- const comparison=move.message||[desc,pct,amount,'vs '+ref].filter(Boolean).join(' ');
- open.setAttribute('aria-label',[sym,company,price,comparison,age,details,'View on Home'].filter(Boolean).join(', '));
+ open.setAttribute('aria-label',[sym,company,rank?'Rank '+rank+' vs '+basis:'Unranked',price,...labels,age,details,'View on Home'].filter(Boolean).join(', '));
 }
 function mm9WatchTotals(counts){
  const row=document.getElementById('mm9WatchTotals');
@@ -3723,9 +3860,11 @@ function mm9WatchRender(){
  document.getElementById('mm9VsClose').setAttribute('aria-pressed',String(mm9WatchMode==='close'));
  document.getElementById('mm9VsQuote').setAttribute('aria-pressed',String(mm9WatchMode==='quote'));
  document.getElementById('mm9WatchRefresh').disabled=mm9WatchInFlight||!count;
+ document.getElementById('mm9WatchOrder').value=mm9WatchOrderMode;
  const note=document.getElementById('mm9WatchNote');
  if(!count){
   note.textContent='';
+  document.getElementById('mm9WatchBasis').textContent='';
   mm9WatchTotals({up:0,down:0,flat:0,none:0});
   grid.replaceChildren();
   const empty=document.createElement('div');empty.className='mm9-watch-empty';
@@ -3736,19 +3875,27 @@ function mm9WatchRender(){
  const meta=mm9WatchFailed?'Refresh failed':mm9WatchChecked?'Checked '+mm9WatchClock.format(mm9WatchChecked)+' IST':'Checking prices…';
  const cadence=!autoRefresh?'Auto-refresh paused':active?'15s checks':'5 min checks';
  note.textContent=meta+' · '+cadence+' · Quotes may be delayed';
- // Keep each button alive across automatic updates so focus and touch targets stay put.
+ // Reorder only when needed. Do not rebuild buttons or change the saved list.
+ const gridFocus=grid.contains(document.activeElement)?document.activeElement:null;
  const existing=new Map(),counts={up:0,down:0,flat:0,none:0};
  for(const tile of Array.from(grid.children)){
   if(!mm9WatchSymbols.includes(tile.dataset.symbol))tile.remove();
   else existing.set(tile.dataset.symbol,tile);
  }
- for(const sym of mm9WatchSymbols){
-  const tile=existing.get(sym)||mm9WatchCreate(sym);
-  if(!tile.isConnected)grid.append(tile);
-  mm9WatchPaint(tile,active);
-  counts[tile.dataset.signal]++;
+ const {rows,ranked}=mm9WatchRows(active);
+ for(const [index,row] of rows.entries()){
+  const tile=existing.get(row.sym)||mm9WatchCreate(row.sym);
+  if(grid.children[index]!==tile)grid.insertBefore(tile,grid.children[index]||null);
+  mm9WatchPaint(tile,row);
+  counts[row.move.state]++;
  }
+ if(gridFocus?.isConnected&&document.activeElement!==gridFocus)gridFocus.focus({preventScroll:true});
  mm9WatchTotals(counts);
+ const tick=mm9WatchMode==='quote';
+ const meaning=tick?'Lights & rank vs prior quote':'Lights & rank vs previous close';
+ const coverage=ranked.length+' of '+count+' ranked';
+ const hint=tick&&!ranked.length&&rows.some(r=>r.tick.message==='Waiting')?'Waiting for a second quote':coverage;
+ document.getElementById('mm9WatchBasis').textContent=meaning+' · '+hint;
 }
 function mm9WatchInterval(){
  if(!marketOpenNow())return 300000;

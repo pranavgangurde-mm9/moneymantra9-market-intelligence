@@ -1,25 +1,24 @@
-MoneyMantra 9 Market Intelligence 5.3.5
-Local verification with simulated quotes
+MoneyMantra 9 Market Intelligence 5.3.6
+Local verification with simulated market data
 
-The release passed 42 watchlist behaviour checks in WebKit and 19 Worker
-checks in Node. The Worker was also tested with the app using the output
-from a simulated market data provider.
+65 Watchlist checks passed in WebKit. They cover ranking by percentage,
+gains and losses, unchanged prices, ties, close percentages, a changing
+leader, opposite daily and latest moves, and the three sort options.
+The checks also cover missing quotes, older quotes, duplicate timestamps,
+session changes, saved lists, the 16-stock limit, adding and removing
+stocks, opening Home, keyboard focus, automatic checks and App Info.
 
-The compact and expanded layouts were checked at widths of 320, 360, 390,
-430, 529, 530, 650, 700, 768, 1024 and 1280 pixels with 16 stocks. The
-tested layouts had no horizontal overflow within the watchlist.
+Both compact and expanded views were checked with 16 stocks at widths of
+320, 360, 390, 430, 529, 530, 650, 700, 768, 1024 and 1280 pixels.
+The Watchlist had no horizontal overflow at those widths. At 390 pixels,
+compact cards were 109 pixels tall in the test. Long names, large prices
+and text settings can change card height.
 
-On the 390-pixel test screen the compact cards measured 93 pixels tall,
-compared with 172 to 187 pixels in 5.3.4 using the same data. Actual size
-can vary with text settings, long symbols and large prices.
+19 checks passed for the bundled Worker in Node. The app displayed test
+responses from both the bundled 5.3.5 Worker and the older Worker shipped
+with 5.3.4. The tests covered successful and missing quotes together
+and a stock moving up for the day and down on the most recent update.
 
-Checks included positive, negative and unchanged moves, saved quotes,
-late and missing updates, duplicate timestamps, weekend readings,
-trading date changes, automatic checks, keyboard focus during updates,
-adding and removing stocks, opening Home, the 16-stock limit and App Info.
-
-The app, Worker and service worker passed JavaScript syntax checks.
-The website contains no sample watchlist prices from the tests.
-
-Actual exchange data delivery, provider delays, account-specific bindings
-and deployment to the live site were outside the local tests.
+The app, service worker and Worker passed JavaScript syntax checks.
+No simulated quotes were added to the release. These local tests do not
+verify live market data, actual provider latency or Cloudflare settings.
