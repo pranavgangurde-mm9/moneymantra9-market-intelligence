@@ -1,5 +1,5 @@
 MoneyMantra 9 Market Intelligence
-App 5.3.6  |  22 December 2026
+App 5.3.7  |  22 December 2026
 
 Open Radar > My Watchlist
 -------------------------
@@ -34,22 +34,34 @@ Tap Details for the company name, previous close, prior quote and daily
 high and low. Check each card's IST timestamp to see when its price was
 reported. The time above the grid is when the app checked for prices.
 
-With auto-refresh enabled, the visible Watchlist checks about every 15
-seconds in an active session. Checks run about every 45 seconds in other
-visible app views during that session and every five minutes when closed.
-Background checks pause while the browser tab is hidden. Quotes may be
-delayed. Refresh prices requests a check but cannot force a new trade.
+Choose how often to refresh
+---------------------------
+Tap 5s or 15s next to the refresh arrow at the top of My Watchlist.
+The default is 15 seconds. Your selection is saved in this browser.
+Tap the arrow for a manual check. Enable auto-refresh under More if paused.
+
+The selected speed applies while My Watchlist is visible during an active
+session. Each check requests all selected stocks in one batch. During
+that session, other visible app views check the list every 45 seconds.
+When the market is closed the app checks every five minutes. Checks pause
+when the browser tab is hidden. A slow request finishes before another
+one starts. Selecting 5s can triple Watchlist requests and data usage.
+
+The check time can change even if the price source repeats a quote.
+The individual card shows when that price was reported. The app waits for
+another quote time before treating a price as a new move. Price data may
+be delayed.
 
 Check your version
 ------------------
-In More > App Info, look for 5.3.6 and 2026.12.22-r536-watchlist-ranks.
+In More > App Info, look for 5.3.7 and 2026.12.22-r537-watchlist-refresh.
 If you see an earlier version, tap Check for updates and then Reload latest
 version. Use the same browser and site and keep your site data so your
 watchlist stays saved.
 
 Restore the website from a backup
 ---------------------------------
-For an existing 5.3.4 or 5.3.5 site, replace index.html and sw.js in the
+For an existing 5.3.4, 5.3.5 or 5.3.6 site, replace index.html and sw.js in the
 folder that GitHub Pages publishes. In this project that is the root of
 main. The two-file GitHub Update archive contains these files directly.
 
@@ -63,15 +75,21 @@ and wait for GitHub Pages to finish deploying.
 
 Cloudflare
 ----------
-The ranking runs in the app. The bundled Worker stays at 5.3.5 and needs
-no change if your existing watchlist endpoint is working. The full source
-is in worker/src/index.js. For recovery, keep your deployed Worker URL,
-bindings, secrets and schedules. See worker/README.md for details.
-Cloudflare account settings and browser watchlists are stored separately
-from the source files.
+Use the bundled Worker 5.3.7 to support five-second checks. An older
+Worker may serve the same result for 14 seconds. The app and the Worker
+have separate deployments. Updating the website alone changes the timer.
 
-The included config.js uses the following Worker.
-https://mm9-market-proxy.pranav-gangurde1.workers.dev
+If the Worker needs updating, save its existing code first. In Cloudflare
+open Workers & Pages, select mm9-market-proxy, then choose Edit code.
+Replace the editor contents with the complete code in worker/src/index.js
+and deploy. Retain your URL, bindings, secrets and schedules. Check for any
+custom changes in your production code before replacing it. The website
+configuration, private Worker settings and saved personal watchlists are
+separate. See worker/README.md for deployment details.
 
-Check the quote service here.
-https://mm9-market-proxy.pranav-gangurde1.workers.dev/api/watchlist?symbols=RELIANCE.NS,INFY.NS
+Check the Worker version here. Look for 5.3.7.
+https://mm9-market-proxy.pranav-gangurde1.workers.dev/health
+
+Check the shorter cache here. During an active session, cacheSeconds
+should be 2. It is 14 for standard requests and 180 when closed.
+https://mm9-market-proxy.pranav-gangurde1.workers.dev/api/watchlist?symbols=RELIANCE.NS,INFY.NS&interval=5

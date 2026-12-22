@@ -508,6 +508,21 @@ main{padding:12px}
  .mm9-watch-label{min-width:21px}
 }
 
+.mm9-watch-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
+.mm9-watch-speed button{min-width:34px;padding:5px 7px;min-height:29px}
+#mm9WatchRefresh{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+#mm9WatchRefresh span:first-child{font-size:16px;line-height:1}
+@media(max-width:460px),(min-width:530px) and (max-width:549px){
+ #mm9WatchRefresh .mm9-refresh-text{display:none}
+ #mm9WatchlistPanel #mm9WatchRefresh{width:35px;height:35px;padding:0}
+ #mm9WatchRefresh span:first-child{font-size:19px}
+}
+@media(max-width:359px){
+ .mm9-watch-actions,.mm9-watch-head{gap:3px}
+ #mm9WatchlistPanel .mm9-watch-speed button{min-width:29px;padding:5px}
+ #mm9WatchCount{padding:3px 4px}
+}
+
 .mm9-market-notice{border-left:3px solid #c49736;padding-left:11px;margin:11px 0;color:#344b55;font-size:12px;line-height:1.5}
 .mm9-market-notice strong{color:var(--navy)}.mm9-market-notice small{display:block;color:var(--muted)}
 
@@ -525,8 +540,8 @@ main{padding:12px}
 .sessionbox span{line-height:1.35}
 @media(max-width:600px){.sessiongrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sessionbox{min-height:95px}.radar-view-switch button{font-size:12px}}
 </style>
-<meta name="mm9-version" content="5.3.6"/>
-<meta name="mm9-build" content="2026.12.22-r536-watchlist-ranks"/>
+<meta name="mm9-version" content="5.3.7"/>
+<meta name="mm9-build" content="2026.12.22-r537-watchlist-refresh"/>
 </head>
 <body>
 <div id="breadthLayer" class="breadth-layer" role="dialog" aria-modal="true" aria-label="Nifty 50 constituent performance" hidden style="display:none" onclick="if(event.target===this)closeBreadthExplorer()">
@@ -725,7 +740,13 @@ main{padding:12px}
      <span id="mm9WatchCount">0 / 16</span>
      <span id="mm9WatchTotals" role="img" aria-label="Watchlist moves"></span>
     </div>
-    <button class="btn soft" type="button" id="mm9WatchRefresh" onclick="mm9WatchRefresh(true)">↻ Refresh prices</button>
+    <div class="mm9-watch-actions">
+     <div class="mm9-watch-compare mm9-watch-speed" role="group" aria-label="Watchlist auto-refresh during an active session">
+      <button type="button" id="mm9Speed5" aria-label="Refresh every 5 seconds" title="Check every 5 seconds while watching" aria-pressed="false" onclick="mm9WatchSetSpeed(5)">5s</button>
+      <button type="button" id="mm9Speed15" aria-label="Refresh every 15 seconds" title="Check every 15 seconds while watching" aria-pressed="true" onclick="mm9WatchSetSpeed(15)">15s</button>
+     </div>
+     <button class="btn soft" type="button" id="mm9WatchRefresh" onclick="mm9WatchRefresh(true)" aria-label="Refresh prices now" title="Refresh prices now"><span aria-hidden="true">↻</span><span class="mm9-refresh-text"> Refresh prices</span></button>
+    </div>
    </div>
    <div class="mm9-watch-toolbar">
     <div class="mm9-watch-controls">
@@ -862,10 +883,10 @@ main{padding:12px}
  <div class="card app-info" id="appInfoCard" aria-labelledby="appInfoHeading">
   <div class="app-info-title"><div><h3 id="appInfoHeading">App Info</h3><div class="app-info-label">MoneyMantra 9 Market Intelligence</div></div><span class="badge" aria-label="Current loaded release">CURRENT APP</span></div>
   <div class="app-info-grid">
-   <div class="app-info-stat"><span>App version</span><strong id="mm9AppVersion">5.3.6</strong></div>
+   <div class="app-info-stat"><span>App version</span><strong id="mm9AppVersion">5.3.7</strong></div>
    <div class="app-info-stat"><span>Release date</span><strong id="mm9AppRelease">22 Dec 2026</strong></div>
   </div>
-  <div class="app-info-release"><span>Release ID</span><b id="mm9ReleaseId">2026.12.22-r536-watchlist-ranks</b></div>
+  <div class="app-info-release"><span>Release ID</span><b id="mm9ReleaseId">2026.12.22-r537-watchlist-refresh</b></div>
   <div class="app-info-actions"><button class="btn soft" type="button" id="mm9CheckVersionBtn" onclick="checkForAppUpdate()">Check for updates</button><button class="btn primary" type="button" id="mm9ReloadVersionBtn" onclick="reloadLatestApp()" hidden>Reload latest version</button></div>
   <p id="mm9VersionStatus" class="app-info-status" role="status" aria-live="polite">This is the version currently loaded on your device.</p>
  </div>
@@ -3562,6 +3583,8 @@ const MM9_WATCH_STORAGE='mm9-stock-watchlist-v1';
 const MM9_WATCH_QUOTES_STORE='mm9-stock-last-quotes-v1';
 const MM9_WATCH_MODE_STORE='mm9-stock-compare-v1';
 const MM9_WATCH_LIMIT=16;
+const MM9_WATCH_SPEED_STORE='mm9-watch-seconds-v1';
+let mm9WatchSeconds=15;
 const MM9_WATCH_ORDER_STORE='mm9-watch-order-v1';
 let mm9WatchOrderMode='best';
 const MM9_WATCH_SYMBOL=/^[A-Z0-9&-]{1,20}\.(NS|BO)$/;
@@ -3583,6 +3606,7 @@ function mm9WatchLoad(){
   const list=JSON.parse(localStorage.getItem(MM9_WATCH_STORAGE)||'[]');
   if(Array.isArray(list))mm9WatchSymbols=[...new Set(list.filter(x=>typeof x==='string'&&MM9_WATCH_SYMBOL.test(x)))].slice(0,MM9_WATCH_LIMIT);
   if(localStorage.getItem(MM9_WATCH_MODE_STORE)==='quote')mm9WatchMode='quote';
+  mm9WatchSeconds=localStorage.getItem(MM9_WATCH_SPEED_STORE)==='5'?5:15;
   const order=localStorage.getItem(MM9_WATCH_ORDER_STORE);
   if(['best','worst','saved'].includes(order))mm9WatchOrderMode=order;
   const saved=JSON.parse(localStorage.getItem(MM9_WATCH_QUOTES_STORE)||'{}');
@@ -3659,6 +3683,12 @@ function mm9WatchCompare(mode){
  mm9WatchMode=mode==='quote'?'quote':'close';
  try{localStorage.setItem(MM9_WATCH_MODE_STORE,mm9WatchMode)}catch(_){}
  mm9WatchRender();
+}
+function mm9WatchSetSpeed(seconds){
+ mm9WatchSeconds=seconds===5?5:15;
+ try{localStorage.setItem(MM9_WATCH_SPEED_STORE,String(mm9WatchSeconds))}catch(_){}
+ mm9WatchRender();
+ mm9WatchRefresh(false);
 }
 function mm9WatchToggleDetails(){
  const expanded=document.getElementById('mm9WatchGrid').classList.toggle('show-details');
@@ -3861,6 +3891,7 @@ function mm9WatchRender(){
  document.getElementById('mm9VsQuote').setAttribute('aria-pressed',String(mm9WatchMode==='quote'));
  document.getElementById('mm9WatchRefresh').disabled=mm9WatchInFlight||!count;
  document.getElementById('mm9WatchOrder').value=mm9WatchOrderMode;
+ for(const speed of [5,15])document.getElementById('mm9Speed'+speed).setAttribute('aria-pressed',String(mm9WatchSeconds===speed));
  const note=document.getElementById('mm9WatchNote');
  if(!count){
   note.textContent='';
@@ -3872,8 +3903,9 @@ function mm9WatchRender(){
   grid.append(empty);return;
  }
  const active=marketOpenNow();
+ note.dataset.active=String(active);
  const meta=mm9WatchFailed?'Refresh failed':mm9WatchChecked?'Checked '+mm9WatchClock.format(mm9WatchChecked)+' IST':'Checking prices…';
- const cadence=!autoRefresh?'Auto-refresh paused':active?'15s checks':'5 min checks';
+ const cadence=!autoRefresh?'Auto-refresh paused':active?mm9WatchSeconds+'s checks':'5 min checks';
  note.textContent=meta+' · '+cadence+' · Quotes may be delayed';
  // Reorder only when needed. Do not rebuild buttons or change the saved list.
  const gridFocus=grid.contains(document.activeElement)?document.activeElement:null;
@@ -3899,14 +3931,13 @@ function mm9WatchRender(){
 }
 function mm9WatchInterval(){
  if(!marketOpenNow())return 300000;
- return document.querySelector('.app').classList.contains('mm9-watching')?15000:45000;
+ return document.querySelector('.app').classList.contains('mm9-watching')?mm9WatchSeconds*1000:45000;
 }
 async function mm9WatchRefresh(force=false){
  if(!API_BASE||!mm9WatchSymbols.length||mm9WatchInFlight)return;
- if(!force&&mm9WatchLastRun){
-  const age=Date.now()-mm9WatchLastRun;
-  if(!autoRefresh||document.hidden||age<14900||age<mm9WatchInterval()-100)return;
- }
+ const interval=mm9WatchInterval();
+ const elapsed=Date.now()-mm9WatchLastRun;
+ if(!force&&(!autoRefresh||document.hidden||(mm9WatchLastRun&&elapsed>=0&&elapsed<interval)))return;
  const requested=new Set(mm9WatchSymbols),seen=new Set();
  mm9WatchInFlight=true;
  mm9WatchLastRun=Date.now();
@@ -3916,7 +3947,9 @@ async function mm9WatchRefresh(force=false){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
  try{
   const symbols=encodeURIComponent(Array.from(requested).join(','));
-  const r=await fetch(API_BASE+'/api/watchlist?symbols='+symbols,{cache:'no-store',signal:controller.signal});
+  const fast=interval===5000&&!document.hidden&&autoRefresh;
+  const requestUrl=API_BASE+'/api/watchlist?symbols='+symbols+(fast?'&interval=5':'');
+  const r=await fetch(requestUrl,{cache:'no-store',signal:controller.signal});
   if(!r.ok)throw Error('Source unavailable');
   const data=await r.json();
   if(!data.ok||!Array.isArray(data.quotes))throw Error('Missing quotes');
@@ -3943,13 +3976,22 @@ function mm9WatchBegin(){
  mm9WatchLoad();
  mm9WatchRefresh(false);
  mm9WatchRender();
- // Recheck the schedule when the app resumes or the exchange changes state.
- mm9WatchTimer=setInterval(()=>{
-  if(!document.hidden&&autoRefresh&&mm9WatchSymbols.length)mm9WatchRefresh(false);
- },1000);
- document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden&&autoRefresh)mm9WatchRefresh(false);
- });
+ // Align to request starts, including a manual check between scheduled checks.
+ // Re-evaluate the session locally so a special opening or early close takes effect.
+ function tick(){
+  clearTimeout(mm9WatchTimer);
+  if(document.hidden)return;
+  let delay=1000;
+  if(autoRefresh&&mm9WatchSymbols.length&&!mm9WatchInFlight){
+   if(document.querySelector('.app.mm9-watching')&&document.getElementById('mm9WatchNote').dataset.active!==String(marketOpenNow()))mm9WatchRender();
+   mm9WatchRefresh(false);
+   const remaining=mm9WatchLastRun+mm9WatchInterval()-Date.now();
+   if(remaining>0)delay=Math.min(1000,remaining);
+  }
+  mm9WatchTimer=setTimeout(tick,delay);
+ }
+ document.addEventListener('visibilitychange',tick);
+ tick();
 }
 
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{

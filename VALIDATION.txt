@@ -1,12 +1,19 @@
-MoneyMantra 9 Market Intelligence 5.3.6
+MoneyMantra 9 Market Intelligence 5.3.7
 Local verification with simulated market data
 
-65 Watchlist checks passed in WebKit. They cover ranking by percentage,
+82 Watchlist checks passed in WebKit. They cover ranking by percentage,
 gains and losses, unchanged prices, ties, close percentages, a changing
 leader, opposite daily and latest moves, and the three sort options.
 The checks also cover missing quotes, older quotes, duplicate timestamps,
 session changes, saved lists, the 16-stock limit, adding and removing
 stocks, opening Home, keyboard focus, automatic checks and App Info.
+
+The default was 15 seconds. With 5s selected and 16 stocks visible, the
+browser made one batch request at each of 5.001, 10.002 and 15.006 seconds
+in a timed run with simulated responses. Other tests covered saved speeds,
+the return to 15s, hidden and paused states, manual checks, a slow request,
+switching to other views and the closed-market interval. The Worker tests
+checked separate cache entries and the shorter cache duration in fast mode.
 
 Both compact and expanded views were checked with 16 stocks at widths of
 320, 360, 390, 430, 529, 530, 650, 700, 768, 1024 and 1280 pixels.
@@ -14,8 +21,8 @@ The Watchlist had no horizontal overflow at those widths. At 390 pixels,
 compact cards were 109 pixels tall in the test. Long names, large prices
 and text settings can change card height.
 
-19 checks passed for the bundled Worker in Node. The app displayed test
-responses from both the bundled 5.3.5 Worker and the older Worker shipped
+27 checks passed for the bundled Worker in Node. The app displayed test
+responses from both the bundled 5.3.7 Worker and the older Worker shipped
 with 5.3.4. The tests covered successful and missing quotes together
 and a stock moving up for the day and down on the most recent update.
 

@@ -138,7 +138,7 @@ function num(v) {
   return Number.isFinite(n) ? n : null;
 }
 
-async function fetchYahooChart(symbol, interval = "5m", range = "1d") {
+async function fetchYahooChart(symbol, interval = "5m", range = "1d", cacheSeconds = 10) {
   const target =
     `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}` +
     `?interval=${encodeURIComponent(interval)}&range=${encodeURIComponent(range)}&includePrePost=false`;
@@ -153,7 +153,7 @@ async function fetchYahooChart(symbol, interval = "5m", range = "1d") {
         "accept": "application/json,text/plain,*/*",
         "user-agent": "Mozilla/5.0 (compatible; MM9-Market-Intelligence/2.0)"
       },
-      cf: { cacheTtl: 10, cacheEverything: true }
+      cf: { cacheTtl: cacheSeconds, cacheEverything: true }
     });
     if (!r.ok) throw new Error(`Yahoo ${symbol}: HTTP ${r.status}`);
     j = await r.json();
@@ -1724,18 +1724,20 @@ async function mm9PositionsEndpoint(request,env,ctx){
 
 // Up to 16 public delayed stock quotes per request. No trading or order-placement functions.
 const MM9_MAX_WATCH=16;
-const MM9_VERSION="5.3.5";
+const MM9_VERSION="5.3.7";
 async function mm9WatchlistQuotes(request,ctx,env){
  const url=new URL(request.url),tokens=(url.searchParams.get('symbols')||'').split(',').map(s=>s.trim().toUpperCase()).filter(Boolean);
  const unique=[...new Set(tokens)];
  if(!unique.length||unique.length>MM9_MAX_WATCH||tokens.length>MM9_MAX_WATCH||unique.some(x=>!/^[A-Z0-9&-]{1,20}\.(NS|BO)$/.test(x)))return json({ok:false,error:'Choose 1 to 16 valid NSE or BSE symbols'},400,{'cache-control':'no-store'});
  const session=await mm9SessionRecord(request,ctx,env);
- const ttl=session.quoteRefresh?14:180;
- const key=new Request(url.origin+'/api/watchlist?v=r535&symbols='+encodeURIComponent([...unique].sort().join(','))+'&active='+(session.quoteRefresh?'1':'0'));
+ // Only an explicit five-second request during an active session uses short caches.
+ const fast=session.quoteRefresh&&url.searchParams.get('interval')==='5';
+ const ttl=session.quoteRefresh?(fast?2:14):180;
+ const key=new Request(url.origin+'/api/watchlist?v=r537&symbols='+encodeURIComponent([...unique].sort().join(','))+'&ttl='+ttl);
  const cache=await caches.default, saved=await cache.match(key);if(saved)return saved;
  const output=await Promise.all(unique.map(async symbol=>{
   try{
-   const result=await fetchYahooChart(symbol,'5m','1d'),q=normalizeChart(result,false),meta=result.meta||{};
+   const result=await fetchYahooChart(symbol,'5m','1d',fast?2:10),q=normalizeChart(result,false),meta=result.meta||{};
    let price=q.price,epoch=q.epoch;
    if(!(Number.isFinite(price)&&price>0)){
      const closes=result.indicators?.quote?.[0]?.close||[],times=result.timestamp||[];
