@@ -1,5 +1,133 @@
-MoneyMantra 9 Market Intelligence
-App 5.3.7  |  22 December 2026
+MONEYMANTRA 9   /   MARKET INTELLIGENCE
+Finance AI   •   Website 5.3.9   •   Worker 5.3.9   •   26 December 2026
+=========================================================================
+
+This package contains the complete public website and Worker source.
+It has not been published. Use a computer to update the two services.
+Save a copy of your current website and Worker code first. If you have
+made custom edits since 5.3.8, keep those changes when merging.
+
+1   Update the existing Cloudflare Worker
+-----------------------------------------
+• Open https://dash.cloudflare.com/ and select the correct account.
+  Go to Workers & Pages > mm9-market-proxy > Edit code.
+• Open worker/src/index.js in a plain text editor. Copy the ENTIRE file.
+  If using the separate Worker TXT download, it contains the same code.
+• Select all the existing code in the Cloudflare editor, replace it with
+  the copied code and choose Deploy. Keep the existing Worker name, URL,
+  settings, bindings, schedules and secrets.
+• Confirm that the Workers AI binding is named AI. If missing, open the
+  Worker's Bindings area, add Workers AI, use AI for the variable name
+  and save the change. No model key belongs in the public website.
+• Open https://mm9-market-proxy.pranav-gangurde1.workers.dev/health
+  Look for version 5.3.9 and aiConfigured true. These show which code
+  and binding are present. Test an online answer in step 3 as well.
+
+2   Update the existing GitHub Pages website
+--------------------------------------------
+• Open https://github.com/pranavgangurde-mm9/moneymantra9-market-intelligence
+  and select main. Choose Add file > Upload files.
+• At the same level as your existing index.html, upload these extracted
+  website files from the GitHub folder in this release
+      index.html
+      sw.js
+      ipo-calendar.json   (only if missing or older than 25 Dec 2026)
+  The smaller GitHub Update archive contains the same three files.
+  Use either set. Do not upload the ZIP, the enclosing folder, or Worker
+  code as the website. Preserve your existing config.js and other files.
+• Commit the changes and wait for the Pages deployment under Actions.
+  If you also maintain a second published copy under /GitHub/, update
+  its website files too. Keep any newer IPO calendar you already have.
+• Reopen the published website. Select More > App Info and verify
+  5.3.9 and 2026.12.26-r539-finance-ai. If the old version appears,
+  use Check for updates and Reload latest version when offered.
+  Keep your browser's site data to preserve the saved Watchlist.
+
+3   Check Finance AI
+--------------------
+Open the AI tab. Use these examples to test each part of the upgrade.
+
+• App guide   Ask “How do I add a company to my watchlist?” Tap Open
+  My Watchlist. The app should switch to Radar > My Watchlist.
+• Calculate   Choose Monthly SIP. For ₹5,000 a month at 12% for 10
+  years, the illustration is about ₹11,61,695. Ask “What if it is 15
+  years?” without repeating the other figures. Try Show formula.
+  Assumes payments at the start of each month and 12% divided by 12.
+  Different compounding or payment dates change the estimate.
+• My data   Select a company on Home, wait for a price and return to AI.
+  Ask “What are 10 shares of my selected stock worth now?” Check the
+  quote date and time. For gains or losses, include your cost per share.
+  Ask “Which stocks in my watchlist are doing best today?” after loading
+  the Watchlist. Day % and Last move % compare different periods.
+• Learn   Ask “Compare term insurance and health insurance with an
+  example.” This tests an online model response. Ask “Can you explain
+  that in simpler words?” Tap New chat to clear the conversation.
+
+If App guide works but online answers keep failing, check the Worker
+version, AI binding and Cloudflare usage limits. Retry a general question.
+A message about an unverified current rate or rule means the assistant
+could not obtain a usable source. Confirm it with the relevant authority.
+Market data may be delayed. The IPO section uses a separate calendar.
+Open Markets > IPO calendar > Refresh to check the latest published file.
+
+How the assistant handles questions
+------------------------------------
+The guide, stock calculations, common finance examples and readings
+already loaded in the app can work without a model request. The app has
+to load first. Online requests can include up to eight recent messages
+and relevant screen readings. Keep personal identifiers and sensitive
+account details out of chat. New chat clears the active conversation
+and calculation inputs on this device. It does not erase provider logs.
+
+The estimates cover monthly SIP, target SIP, reducing and flat loans,
+fixed deposits, lump sums, simple interest, SWP, CAGR, inflation, share
+profit or loss, percentages and simple arithmetic. Include units, rates
+and durations. If the input is incomplete, supply the missing figure with
+its unit, such as 12% or 10 years. Check all assumptions in the answer.
+Verify complex calculations and current rules before relying on them.
+
+Complete restore
+----------------
+For a complete site restore, copy all 17 files INSIDE GitHub/ to the
+publishing root. Keep index.html next to sw.js, config.js and manifest.json.
+Confirm config.js points to your Worker. Deploy the Worker separately as
+in step 1. Private Cloudflare settings and browser data remain external.
+The optional IPO updater, Worker, screenshots and these notes stay separate.
+
+How to use the IPO calendar
+---------------------------
+• Choose Open or Upcoming, or keep All. Open offers appear first in order
+  of closing date. Upcoming offers follow in order of opening date.
+• Search by company name or symbol and choose Mainboard or SME.
+• Expand an offer for its bid amount, issue terms, important dates and
+  links. Use Save dates to download an .ics file and import its events
+  into your calendar. Imported events do not follow later date changes.
+• Minimum amounts are shares per lot × minimum lots × upper or fixed price.
+  The SME individual examples use two lots. Allotment is not guaranteed.
+• The calendar uses normal Indian subscription windows. Check the exchange
+  and your broker for holiday, extension, category and cut-off changes.
+  Scheduled listings are separate once subscriptions have closed. After
+  listing day those offers leave the calendar.
+• On 25 December 2026 the starting list has zero open and five scheduled
+  equity offers from 28 to 30 December. Unscheduled names are excluded.
+  Source links and the check date are visible inside the app. Published
+  post-close dates are tentative.
+
+Keeping the calendar current
+----------------------------
+The app changes an offer's status by Indian date and time. Refresh retrieves
+the latest published calendar file. The button cannot discover new offers
+without a newer file. The app also checks when the calendar first opens,
+then about every three hours while visible, and at the next Indian date.
+If a check fails, the most recent usable list remains with a warning.
+
+Choose one way to add new offers.
+• Manual. Edit ipo-calendar.json in the website root. Follow the included
+  format, verify the issue terms and change checked to the date verified.
+  Use dates such as 2026-12-28. Keep the same names for fields. Never put
+  pending amounts in as zero. Use null for unknown amounts and optional dates.
+• Optional daily update. See DAILY_REFRESH.txt. It is off until installed.
+  It writes only the calendar file and does not need Cloudflare.
 
 Open Radar > My Watchlist
 -------------------------
@@ -52,44 +180,15 @@ The individual card shows when that price was reported. The app waits for
 another quote time before treating a price as a new move. Price data may
 be delayed.
 
-Check your version
-------------------
-In More > App Info, look for 5.3.7 and 2026.12.22-r537-watchlist-refresh.
-If you see an earlier version, tap Check for updates and then Reload latest
-version. Use the same browser and site and keep your site data so your
-watchlist stays saved.
-
-Restore the website from a backup
----------------------------------
-For an existing 5.3.4, 5.3.5 or 5.3.6 site, replace index.html and sw.js in the
-folder that GitHub Pages publishes. In this project that is the root of
-main. The two-file GitHub Update archive contains these files directly.
-
-The Full Release archive includes the complete website in GitHub/, the
-Cloudflare Worker project in worker/ and two guides. For a fresh website,
-copy all 16 files INSIDE GitHub/ to the publishing root. Check that
-index.html sits at the root next to config.js, sw.js and manifest.json.
-Uploading just the folder creates a separate /GitHub/ address and can
-leave the main address on an earlier version. Commit the website files
-and wait for GitHub Pages to finish deploying.
-
-Cloudflare
-----------
-Use the bundled Worker 5.3.7 to support five-second checks. An older
-Worker may serve the same result for 14 seconds. The app and the Worker
-have separate deployments. Updating the website alone changes the timer.
-
-If the Worker needs updating, save its existing code first. In Cloudflare
-open Workers & Pages, select mm9-market-proxy, then choose Edit code.
-Replace the editor contents with the complete code in worker/src/index.js
-and deploy. Retain your URL, bindings, secrets and schedules. Check for any
-custom changes in your production code before replacing it. The website
-configuration, private Worker settings and saved personal watchlists are
-separate. See worker/README.md for deployment details.
-
-Check the Worker version here. Look for 5.3.7.
-https://mm9-market-proxy.pranav-gangurde1.workers.dev/health
-
-Check the shorter cache here. During an active session, cacheSeconds
-should be 2. It is 14 for standard requests and 180 when closed.
+Worker timing check
+-------------------
+During an active session a 5-second Watchlist request should show
+cacheSeconds 2. Standard checks use 14 seconds. Closed sessions use 180.
 https://mm9-market-proxy.pranav-gangurde1.workers.dev/api/watchlist?symbols=RELIANCE.NS,INFY.NS&interval=5
+
+Recovery
+--------
+If an update breaks your site, restore the previous website files from
+your saved copy, including the matching sw.js. Redeploy the saved Worker
+code in the same Worker. Preserve any newer calendar data, configuration,
+secrets and the existing AI binding. Recheck both versions.

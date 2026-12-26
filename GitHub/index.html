@@ -540,8 +540,121 @@ main{padding:12px}
 .sessionbox span{line-height:1.35}
 @media(max-width:600px){.sessiongrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sessionbox{min-height:95px}.radar-view-switch button{font-size:12px}}
 </style>
-<meta name="mm9-version" content="5.3.7"/>
-<meta name="mm9-build" content="2026.12.22-r537-watchlist-refresh"/>
+<meta name="mm9-version" content="5.3.9"/>
+<meta name="mm9-build" content="2026.12.26-r539-finance-ai"/>
+<style>
+.app.mm9-ipo{max-width:850px}
+.app.mm9-ipo .tabs{width:min(850px,100%)}
+.app.mm9-ipo .refreshbar,#ipoOverview[hidden],#ipoPanel [hidden],#ipoPanel[hidden]{display:none}
+#ipoSwitch svg,#ipoPanel svg{vertical-align:-3px;margin-right:6px}
+#ipoPanel{--softtext:#4f6673;--accent:#056b53;color:var(--navy);font-size:13px;font-variant-numeric:tabular-nums;line-height:1.4;overflow-wrap:anywhere}
+#ipoPanel :is(button,select,input,summary,a):focus-visible{outline:3px solid #bd8515;outline-offset:2px}
+.ipo-head{background:linear-gradient(115deg,#0f3048,#105559);border-radius:17px;color:white;padding:17px 16px 13px}
+.ipo-row,.ipo-dateline,.ipo-tools,.ipo-links,.ipo-title,.ipo-date,.ipo-calc,.ipo-price,.ipo-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ipo-kicker{color:#a4e9d4;font-weight:800;font-size:10px;letter-spacing:1.3px}
+.ipo-head h2{margin:2px 0 0;font-size:23px;line-height:1.2;letter-spacing:-.7px}
+#ipoRefresh{color:white;border:1px solid #ffffff59;background:#ffffff0a;padding:8px 10px;border-radius:9px;font-size:12px;font-weight:650}
+#ipoRefresh:disabled{opacity:.75}
+.ipo-dateline{margin:9px 0 13px;color:#d9edec;flex-wrap:wrap;font-size:11px;gap:3px}
+#ipoAlert{font-size:12px;color:#fff1b8;margin:-3px 0 12px}
+#ipoFilters{display:flex;gap:5px}
+#ipoFilters button{flex:1 1 auto;background:#ffffff0f;color:#fff;border-radius:9px;border:1px solid #ffffff35;min-height:37px;padding:6px 4px;font-weight:700;font-size:12px;white-space:nowrap}
+#ipoFilters button[aria-pressed=true]{background:#fff;color:#103e50}
+#ipoFilters span{margin-left:2px;color:#a2efd9}
+#ipoFilters [aria-pressed=true] span{color:var(--accent)}
+.ipo-tools{margin:12px 0 0}
+.ipo-tools label,.ipo-tools select{display:flex;align-items:center;background:white;border:1px solid #d5e1de;border-radius:10px;height:41px;padding:0 9px;color:var(--navy);font-weight:600;font-size:12px}
+.ipo-tools label{flex:1;min-width:0;color:#597581}
+.ipo-tools label svg{flex:none}
+#ipoQuery{border:0;color:var(--navy);font:inherit;font-weight:500;padding:3px 0;min-width:0;flex:1;background:none}
+#ipoSummary,.ipo-foot{color:var(--softtext);font-size:12px;line-height:1.55}
+#ipoSummary{margin:9px 1px 6px}
+.ipo-date{justify-content:flex-start;font-size:13px;gap:9px;margin:13px 0 9px}
+.ipo-date:after{content:"";flex:1;background:#d5e1df;height:1px}
+.ipo-date span{color:var(--softtext);font-size:11px;font-weight:600}
+.ipo-list{display:grid;gap:10px;align-items:start;grid-template-columns:minmax(0,1fr)}
+.ipo-offer{min-width:0;border:1px solid #dae5e1;background:white;border-radius:14px;box-shadow:0 3px 10px #17384407;scroll-margin-top:96px}
+.ipo-offer[open]{border-color:#86bcae}
+.ipo-offer summary{list-style:none;cursor:pointer;padding:13px;border-radius:14px}
+.ipo-offer summary::-webkit-details-marker{display:none}
+.ipo-title{align-items:flex-start;font-size:15px;font-weight:800;letter-spacing:-.25px;line-height:1.3}
+.ipo-tag{flex:none;background:#e8f1fa;color:#205780;font-weight:750;font-size:10.5px;border-radius:6px;padding:4px 7px;letter-spacing:0}
+.ipo-tag.sme{background:#fff3d9;color:#855409}
+.ipo-symbol{display:block;color:var(--softtext);font-size:11px;font-weight:600;margin:3px 0 10px}
+.ipo-price{padding:10px 0;border-top:1px solid #e4edeb;font-size:13px;align-items:flex-start}
+.ipo-price>span{flex:1;min-width:0}
+.ipo-price>span:nth-child(2){text-align:center;flex:.77}
+.ipo-price>span:last-child{text-align:right}
+.ipo-price small,.ipo-facts dt,.ipo-calc small{color:var(--softtext);display:block;font-size:11px;font-weight:500;margin-bottom:2px}
+.ipo-actions{font-size:11.5px;font-weight:650;flex-wrap:wrap}
+.ipo-actions>span:last-child{color:var(--accent)}
+.ipo-actions i{display:inline-block;height:7px;width:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:0 3px 2px 6px}
+.ipo-offer[open] .ipo-actions i{transform:rotate(225deg);margin-bottom:-1px}
+.ipo-state{color:#285e86}
+.ipo-state.open{color:var(--accent)}
+.ipo-state.wait{color:#79531c}
+.ipo-body{margin:0 13px;padding:12px 0 14px;border-top:1px solid var(--line)}
+.ipo-calc{background:#e9f6f1;border-radius:10px;padding:10px 12px;color:#0b5846;flex-wrap:wrap;font-weight:650}
+.ipo-calc strong{font-size:16px}
+.ipo-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+.ipo-facts dd{margin:0;font-size:12px;font-weight:700}
+.ipo-facts .wide{grid-column:1/-1}
+.ipo-timeline{padding:10px 12px;background:#f4f7f7;border-radius:10px}
+.ipo-timeline h4{font-size:12px;margin:0 0 7px}
+.ipo-timeline .ipo-row{font-size:12px;line-height:1.7;flex-wrap:wrap;gap:0 4px}
+.ipo-note{font-size:11px;margin:8px 0 0;color:var(--softtext)}
+.ipo-links{justify-content:flex-start;gap:6px 16px;flex-wrap:wrap;margin-top:9px}
+.ipo-links a,.ipo-links button{color:#006451;font-weight:750;text-underline-offset:3px;font-size:12px;padding:6px 0}
+.ipo-links button{background:none;border:none;text-decoration:underline}
+.ipo-foot{margin-top:16px;padding:0 2px 8px}
+.ipo-empty{background:#fff;border:1px dashed #bed3ce;padding:16px;border-radius:12px;margin-top:10px}
+.ipo-wait{margin:18px 0}
+.ipo-wait>summary{font-weight:750;cursor:pointer;padding:8px 0}
+@media(min-width:700px){.app.mm9-ipo .tabs{width:min(850px,calc(100% - 40px))}.ipo-list{grid-template-columns:repeat(2,minmax(0,1fr))}.ipo-head{padding:20px}#ipoFilters{max-width:420px}.ipo-tools select{width:165px}}
+@media(max-width:359px){.app.mm9-ipo main{padding:8px}.ipo-head,.ipo-offer summary{padding:11px}.ipo-price{font-size:12px}.ipo-price small{font-size:10px}#ipoFilters button{font-size:11px}.ipo-kicker{letter-spacing:.5px}.ipo-tools label,.ipo-tools select{padding:0 5px;font-size:11px}.ipo-title{font-size:14px}.ipo-head h2{font-size:21px}}
+</style>
+<style>
+.app.fa-show{max-width:828px}
+.app.fa-show .refreshbar{display:none}
+.app.fa-show .tabs{width:min(828px,100%)}
+#ai{--fa-dim:#496573;--fa-accent:#006a58;--fa-line:#d7e4e2;font-size:13px;color:var(--navy)}
+.fa-wrap,#faTopics{border:1px solid var(--fa-line);background:white;overflow:hidden;border-radius:17px;box-shadow:0 5px 20px #12344708;min-width:0}
+.fa-head{background:linear-gradient(110deg,#10334a,#105756);display:flex;align-items:center;justify-content:space-between;color:white;padding:14px 16px;gap:8px}
+.fa-brand{font-size:9px;font-weight:850;letter-spacing:1.7px;color:#acede1}
+.fa-head h2{font-size:22px;margin:3px 0 0;color:white;line-height:1.15;letter-spacing:-.5px}
+#faReset{color:white;border:1px solid #ffffff5c;background:#ffffff0a;border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700}
+#ai .chat{border:0;border-radius:0;height:clamp(244px,40vh,460px);height:clamp(244px,40svh,460px);padding:13px;gap:12px;background:#f3f7f6;overscroll-behavior:contain;overflow-anchor:none;scrollbar-width:thin}
+#ai .msg{flex:none;min-width:0;max-width:94%;padding:12px 13px;font-size:13px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#ai .msg.bot{border:1px solid #dae7e4;border-radius:3px 14px 14px;color:#1e3c4d}
+#ai .msg.user{border-radius:14px 3px 14px 14px;background:#123d54}
+.fa-label{display:block;font-size:10px;text-transform:uppercase;font-weight:800;letter-spacing:.75px;color:#006955;margin:0 0 5px}
+.fa-cta{display:flex;gap:5px 9px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.fa-cta :is(button,a){background:#e6f4ee;color:#005e4e;border:0;border-radius:8px;font-size:12px;padding:7px 9px;font-weight:700;overflow-wrap:anywhere;text-align:left;max-width:100%}
+.fa-cta a{background:none;padding-left:0}
+.fa-input{padding:10px 11px;border-top:1px solid var(--fa-line)}
+#ai .chatrow{margin:0;gap:7px;align-items:stretch}
+#q{display:block;flex:1;min-width:0;width:1px;min-height:43px;max-height:105px;resize:none;padding:10px 9px;border:1px solid #c4d7d3;border-radius:11px;color:var(--ink);font:inherit;font-size:16px;line-height:21px;background:white}
+#q::placeholder{font-size:13px;color:#536974}
+#askBtn{font-weight:800;border:0;color:#fff;min-width:64px;background:#006b59;border-radius:11px}
+#askBtn:disabled{opacity:.75}
+.fa-status{font-size:11px;line-height:1.4;margin:7px 1px 0;color:var(--fa-dim)}
+#faTopics{margin-top:12px;padding:9px}
+.fa-topic-tabs{display:flex;background:#ecf2f1;border-radius:10px;padding:3px;gap:1px}
+.fa-topic-tabs button{flex:1;white-space:nowrap;font-weight:750;background:none;color:var(--fa-dim);font-size:12px;border-radius:8px;padding:10px 4px;border:0}
+.fa-topic-tabs button[aria-pressed=true]{background:var(--navy);color:white}
+#faExamples{display:flex;flex-wrap:wrap;margin:10px 0 1px;gap:6px}
+#faExamples button{color:var(--navy);background:white;padding:8px 10px;font-size:12px;font-weight:650;line-height:1.3;border:1px solid #d4e2e0;border-radius:9px;text-align:left}
+#faExamples button:hover,.fa-cta button:hover{background:#edf7f2}
+#faExamples .fa-tip{color:var(--fa-dim);flex-basis:100%;font-size:11px;line-height:1.45;margin:0 1px 2px}
+.fa-foot{margin:10px 3px 0;font-size:11px;color:var(--fa-dim);line-height:1.5}
+#ai :is(button,textarea,a):focus-visible{outline:3px solid #b78420;outline-offset:1px}
+@media(min-width:700px){.app.fa-show .tabs{width:min(828px,calc(100% - 40px))}#ai .chat{height:clamp(330px,47vh,570px);padding:18px}#ai .msg{font-size:14px;max-width:88%}#faTopics{padding:12px}.fa-topic-tabs{max-width:460px}#ai .chatrow{gap:10px}}
+@media(max-width:365px){.app.fa-show main{padding:8px}.fa-topic-tabs button{font-size:11px;padding:9px 2px}#faTopics{padding:6px}#ai .chat{padding:9px}.fa-head{padding:12px}.fa-input{padding:9px 8px}#ai .msg{font-size:12.5px;padding:10px}.fa-cta button{font-size:11px}}
+#ai .chat:has(> .msg:only-child){height:auto;min-height:0}
+#ai .chat:has(> .msg:only-child) .msg{max-width:100%}
+#ai .chat:has(> .msg:only-child) .msg.bot{width:100%}
+#ai #faExamples button:active{background:#def0e7}
+</style>
 </head>
 <body>
 <div id="breadthLayer" class="breadth-layer" role="dialog" aria-modal="true" aria-label="Nifty 50 constituent performance" hidden style="display:none" onclick="if(event.target===this)closeBreadthExplorer()">
@@ -778,6 +891,34 @@ main{padding:12px}
 </section>
 
 <section id="markets" class="section">
+ <div class="radar-view-switch" id="ipoSwitch" role="group" aria-label="Markets view">
+  <button type="button" id="ipoOverviewBtn" class="active" aria-pressed="true" aria-controls="ipoOverview">Market overview</button>
+  <button type="button" id="ipoCalendarBtn" aria-pressed="false" aria-controls="ipoPanel"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="15" height="15"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15h2M14 15h2"/></svg>IPO calendar</button>
+ </div>
+ <div id="ipoPanel" hidden aria-labelledby="ipoTitle">
+  <div class="ipo-head">
+   <div class="ipo-row"><div><div class="ipo-kicker">INDIA &nbsp; / &nbsp; PUBLIC OFFERS</div><h2 id="ipoTitle">IPO calendar</h2></div>
+    <button id="ipoRefresh" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>Refresh</button></div>
+   <div class="ipo-dateline"><span id="ipoToday"></span><span id="ipoChecked"></span></div>
+   <div id="ipoAlert" role="status" hidden></div>
+   <div id="ipoFilters" role="group" aria-label="Subscription period">
+    <button type="button" aria-pressed="true" data-stage="all">All <span></span></button>
+    <button type="button" aria-pressed="false" data-stage="open">Open <span></span></button>
+    <button type="button" aria-pressed="false" data-stage="upcoming">Upcoming <span></span></button>
+   </div>
+  </div>
+  <div class="ipo-tools">
+   <label><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg><input id="ipoQuery" type="search" autocomplete="off" aria-label="Find company or symbol" placeholder="Company or symbol"></label>
+   <select id="ipoBoard" aria-label="IPO segment"><option value="">All segments</option><option>Mainboard</option><option>SME</option></select>
+  </div>
+  <div id="ipoSummary" role="status"></div>
+  <div id="ipoResults"></div>
+  <div class="ipo-foot">Status follows scheduled dates in India. We use 10 am on opening day and 4 pm for SME or 5 pm for retail mainboard bids on closing day (IST). Check your broker’s cut-off and any changes before applying.
+    <div class="ipo-links"><a href="https://www.nseindia.in/market-data/all-upcoming-issues-ipo" rel="noopener noreferrer" target="_blank">NSE issues ↗</a><a href="https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx?id=1&amp;Type=p" rel="noopener noreferrer" target="_blank">BSE issues ↗</a><a href="https://zerodha.com/ipo/" rel="noopener noreferrer" target="_blank">Zerodha ↗</a></div>
+  </div>
+ </div>
+ <div id="ipoOverview">
+
  <div class="card">
   <h3>Market Session Monitor</h3>
   <div class="sessiongrid">
@@ -841,22 +982,31 @@ main{padding:12px}
   <input id="sectorFilter" class="sector-filter" placeholder="Find a sector (IT, Auto, Pharma…)" aria-label="Filter Indian sectors" oninput="filterSectorRows()"/><div class="ss" style="margin-bottom:8px">12 monitored Indian benchmarks · sector and thematic indices may share stocks. Tap a name, then a constituent to watch on Home.</div><div id="sectorList"></div>
   <div class="ss" style="margin-top:8px" id="sectorStamp">Source timestamp will appear here.</div><div class="ss" style="margin-top:5px">These are 12 NSE sector and thematic benchmarks, not 12 non-overlapping groups of companies. A stock may belong to more than one index. Infrastructure and Energy are thematic indices; Banking, PSU Bank and Financial Services may share stocks.</div>
  </div>
+ </div>
 </section>
 
-<section id="ai" class="section">
- <div class="card">
-  <h3>MoneyMantra 9 Finance AI</h3>
-  <div class="ss" id="aiStatus" style="margin-bottom:9px">Concise Finance AI: answers in up to 3 simple sentences. Current market questions use the latest proxy data; web search is used only when fresh external information is needed.</div>
-  <div style="display:flex;gap:7px;justify-content:flex-end;margin:-2px 0 8px"><button class="btn soft" onclick="startNewFinanceChat()">New chat / Clear</button></div>
-  <div id="chat" class="chat"><div class="msg bot">Ask me about markets, mutual funds, SIPs, insurance, personal finance, risk, asset allocation, financial concepts or the current market. I can explain the latest available market values and general finance topics.</div></div>
-  <div class="chatrow"><input id="q" placeholder="Ask any finance question..." onkeydown="if(event.key==='Enter')askAI()"/><button id="askBtn" class="btn primary" onclick="askAI()">Ask</button></div>
+<section id="ai" class="section" aria-labelledby="faTitle">
+ <div class="fa-wrap">
+  <div class="fa-head">
+   <div><div class="fa-brand">MONEYMANTRA 9</div><h2 id="faTitle">Finance AI</h2></div>
+   <button type="button" id="faReset" onclick="startNewFinanceChat()" aria-label="New chat and clear previous conversation">＋ New chat</button>
+  </div>
+  <div id="chat" class="chat" role="log" aria-label="Questions and answers" aria-live="polite" aria-relevant="additions text"></div>
+  <div class="fa-input">
+   <form class="chatrow" id="faForm">
+    <textarea rows="1" id="q" maxlength="2000" required placeholder="Ask a question or follow up…" aria-label="Ask Finance AI"></textarea>
+    <button id="askBtn" type="submit">Ask</button>
+   </form>
+   <div class="fa-status" id="aiStatus" role="status"></div>
+  </div>
  </div>
- <div class="card"><h3>Quick Questions</h3><div style="display:flex;flex-wrap:wrap;gap:7px">
-   <button class="btn soft" onclick="quick('Why did Nifty move today?')">Today’s Nifty</button>
-   <button class="btn soft" onclick="quick('Explain India VIX in simple terms and relate it to today\'s reading.')">Explain VIX</button>
-   <button class="btn soft" onclick="quick('What is the difference between SIP and lump-sum investing?')">SIP vs lump sum</button>
-   <button class="btn soft" onclick="quick('How should a beginner think about emergency funds, insurance and investing?')">Finance basics</button>
- </div></div>
+ <div id="faTopics" aria-label="Suggestions">
+  <div class="fa-topic-tabs" role="group" aria-label="Choose examples">
+   <button type="button" data-bank="guide">App guide</button><button type="button" data-bank="math">Calculate</button><button type="button" data-bank="data">My data</button><button type="button" data-bank="finance">Learn</button>
+  </div>
+  <div id="faExamples"></div>
+ </div>
+ <div class="fa-foot">For learning and estimates. Verify dated prices and rules before acting. Leave out passwords, OTPs and account details. Online questions may include recent chat and relevant app readings.</div>
 </section>
 
 <section id="investor" class="section">
@@ -883,10 +1033,10 @@ main{padding:12px}
  <div class="card app-info" id="appInfoCard" aria-labelledby="appInfoHeading">
   <div class="app-info-title"><div><h3 id="appInfoHeading">App Info</h3><div class="app-info-label">MoneyMantra 9 Market Intelligence</div></div><span class="badge" aria-label="Current loaded release">CURRENT APP</span></div>
   <div class="app-info-grid">
-   <div class="app-info-stat"><span>App version</span><strong id="mm9AppVersion">5.3.7</strong></div>
-   <div class="app-info-stat"><span>Release date</span><strong id="mm9AppRelease">22 Dec 2026</strong></div>
+   <div class="app-info-stat"><span>App version</span><strong id="mm9AppVersion">5.3.9</strong></div>
+   <div class="app-info-stat"><span>Release date</span><strong id="mm9AppRelease">26 Dec 2026</strong></div>
   </div>
-  <div class="app-info-release"><span>Release ID</span><b id="mm9ReleaseId">2026.12.22-r537-watchlist-refresh</b></div>
+  <div class="app-info-release"><span>Release ID</span><b id="mm9ReleaseId">2026.12.26-r539-finance-ai</b></div>
   <div class="app-info-actions"><button class="btn soft" type="button" id="mm9CheckVersionBtn" onclick="checkForAppUpdate()">Check for updates</button><button class="btn primary" type="button" id="mm9ReloadVersionBtn" onclick="reloadLatestApp()" hidden>Reload latest version</button></div>
   <p id="mm9VersionStatus" class="app-info-status" role="status" aria-live="polite">This is the version currently loaded on your device.</p>
  </div>
@@ -1957,7 +2107,7 @@ async function refreshAll(manual=false){
    ['nifty','bank','sensex','vix'].forEach(k=>{
      if(got[k]){
        const q=got[k].__proxyNormalized?normalizedFromProxy(got[k].__proxyNormalized):quoteFromChart(got[k]);
-       marketData[k]={price:q.price,pct:q.pct,source:got[k].__proxyNormalized?'Market data source':'Public web quote',prev:q.prev,open:q.open,high:q.high,low:q.low};
+       marketData[k]={price:q.price,pct:q.pct,epoch:q.epoch,source:got[k].__proxyNormalized?'Market data source':'Public web quote',prev:q.prev,open:q.open,high:q.high,low:q.low};
        if(q.epoch){
          latestIndianEpoch=Math.max(latestIndianEpoch||0,Number(q.epoch));
          marketData.asOfEpoch=Number(q.epoch)*1000;
@@ -2770,42 +2920,566 @@ function openDetail(type,arg){
  }
 }
 
-function quick(x){document.getElementById('q').value=x;askAI()}
-let financeChatHistory=[],chatGeneration=0;
+// Shared routines are used on the device and by the chat endpoint.
+function mm9Assistant(){
+const guides={
+ tour:['Using the app','Home',['Choose a company or keep Market (Nifty) on Home. Select a timeframe for the chart.','Open Radar for your Watchlist. Use Markets for IPOs, gold, silver, sectors and market sessions.','Use AI for explanations and calculations. Open Investor for reports, or More for refresh settings and App Info.']],
+ stock:['Stock search','Home → Choose what to watch',['Enter a company or ticker, such as RELIANCE.NS. Choose a matching suggestion and tap Watch.','Review Selected stock and the quote time. Choose a timeframe or scroll to the charts.','Tap Add selected stock to Watchlist to save it, or Market (Nifty) to return to the index.']],
+ watch:['My Watchlist','Radar → My Watchlist',['Enter a company or ticker and tap + Add. Add current uses the stock selected on Home. You can save up to 16 stocks here.','Choose Day % for the change from the previous close, or Last move % for the change between two quotes. Select Best first to rank by percentage.','Tap Details for more numbers. Tap a stock for its Home chart or × to remove it.']],
+ lights:['Watchlist colours','Radar → My Watchlist',['Select Day % or Last move %. The traffic light follows that comparison.','Green means up, red means down and amber means unchanged. Grey means a comparable reading is missing or saved.','Last move % needs two distinct quote times on the same trading date. A new check can return the same price.']],
+ speed:['Watchlist refresh','Radar → My Watchlist',['Select 5s or 15s at the top. The default is 15s. Keep My Watchlist visible during the active session.','If checks are paused, open More → Refresh & Alerts and turn on Current check. Return to My Watchlist and tap Refresh prices.','Check the quote time on the card. The source can repeat a quote. Outside the active session the app checks less often.']],
+ radar:['Market Radar','Radar → Market Radar',['Tap a signal around the circle for the supporting readings.','Read What Changed? to compare the current reading with the previous check. Use Markets for the list of sectors.']],
+ candle:['Candlesticks','Home → Choose what to watch',['Select a stock or Market (Nifty). Choose 15 Min, 30 Min or 1 Hour.','Scroll to Candlestick Pattern & Next-Candle Scenarios. Tap a completed candle to inspect it.','Use Check latest completed candle for a newer reading. The scenarios describe possibilities, not a guaranteed next move.']],
+ history:['20 trading sessions','Home → 20 Trading Sessions',['Select a stock or Market (Nifty) at the top of Home.','Scroll below the intraday chart. Tap or hover over the daily line for the close and move versus the previous trading close.','Choose Export 20-day history (CSV) to download the available sessions.']],
+ chart:['Intraday chart','Home → Intraday Chart',['Choose your company or Market (Nifty) and tap Watch if you entered a ticker.','Scroll to the intraday line. Tap or hover to see the price and percentage at a point.','For longer trends, continue down to 20 Trading Sessions.']],
+ pulse:['Timeframes','Home → Choose what to watch',['Select Current for the latest check, or choose 15 Min, 30 Min, 1 Hour or Daily.','For an interval, check the time of the last completed candle. Daily uses completed trading days.','The score describes momentum in the available data. It is not a probability of profit.']],
+ ipo:['IPO calendar','Markets → IPO calendar',['Choose Open or Upcoming. Filter by Mainboard or SME, or enter a company name.','Tap Details for the price, lot size, minimum bid, issue dates and source links. Save dates downloads calendar events.','Check Data as of and tap Refresh for the latest published file. Confirm dates with the exchange or broker. Applications are placed through your broker or bank.']],
+ gold:['Gold Watch','Markets → Market overview → Gold Watch',['Tap View 5 rates to compare 18K, 20K, 22K, 23K and 24K prices per gram. Check the publication date.','Choose Jewellery estimate to adjust the local premium. For retail rates select a city and tap Check city.','A calculated purity value can differ from a jeweller’s quote. Check charges and taxes before comparing.']],
+ silver:['Silver rates','Markets → Market overview → Silver Watch',['Tap the silver card. Read the India 999 benchmark and publication date.','Compare the price per gram with the price per kilogram. A shop may add charges.']],
+ session:['Session monitor','Markets → Market overview → Market Session Monitor',['Tap India, GIFT Nifty, US, Singapore or another session tile.','Check the trading window and the time alongside each available quote. A session can be open while a quote is delayed.']],
+ breadth:['Nifty 50 Breadth','Markets → Market overview → Nifty 50 Breadth',['Tap Advances or Declines and choose a sort order to compare the percentage moves.','Tap a company to inspect it on Home. You can also select several to review in sequence.','For ongoing monitoring, use Add selected stock to Watchlist on Home.']],
+ sector:['Sectors','Markets → Market overview → Indian Sector Pulse',['Enter a sector such as IT, Auto or Infrastructure in Find a sector. Tap its row.','Open a sub-sector where available and choose a listed company to see it on Home.','Sector indices can overlap. Their counts do not represent unique companies across the whole market.']],
+ position:['F&O positioning','Markets → Market overview → F&O Participant Positioning',['Tap Explore, then select FII, DII, PRO or Retail.','Check the report date and compare the long, short and net positions with the prior report where available.','These are end-of-day positions. Use the NSE reports link and the participant open interest CSV only if an update is missing.']],
+ report:['Market report','Investor → Market Report Generator',['To include a stock, select the company on Home first. Open Investor and scroll to the report generator.','Choose Current Brief or Closing Report. Review the session date and stock details.','Use Copy report or Share on WhatsApp. Choose the recipient and confirm the message in WhatsApp.']],
+ investor:['Investor Mode','Investor → Investor Mode',['Compare SIP Investor, Lump-Sum Investor and Retirement / Withdrawal.','Check the market date on Home. For an illustration ask AI for a SIP, lump sum or withdrawal calculation.']],
+ alerts:['Refresh settings','More → Refresh & Alerts',['Check the Current check switch. Turn it on to resume automatic checks.','Open Radar → My Watchlist to select its separate 5s or 15s interval. Check each quote’s own timestamp.']],
+ version:['App Info','More → App Info',['Check App version and Release ID. Tap Check for updates on the published website.','If offered, tap Reload latest version. Keep your browser site data so your saved Watchlist stays on this device.']],
+ rules:['Closing auction','More → Market Rules & Closing Auction',['Review the session notes and the NSE CAS rules link.','Open Markets → Market overview → Closing Auction · CAS for the session details. Confirm order eligibility with your broker.']],
+ source:['Data sources','More → Data Source Centre',['Check Market data connection and the exchange links.','Compare the quote time with the app check time. Recheck your connection and tap Refresh if a quote is missing.']],
+ support:['Help and policies','More → Product, Pricing & Support',['Open the relevant pricing, contact or policy link.','For a problem, include the app version, screen name and the time you saw it. Keep passwords and account details private.']],
+ ai:['Finance AI','AI',['Type a finance question or choose a suggestion. For calculations include the amount, annual rate and duration.','Ask a follow-up like “What if it is 15 years?” to change the last example.','Use New chat to clear this conversation and the calculation inputs.']],
+ calc:['Calculations','AI → Calculate',['Choose a sample or type the calculation here. For example, “SIP ₹5,000 per month at 12% for 10 years”.','For a target, try “Monthly SIP to reach ₹20 lakh in 8 years at 10%”. For a loan, include the principal, annual rate and term.','Change one value with a follow-up, or select New chat to start over.']]
+};
+const matchers=[
+ ['speed',/5\s*(?:s|sec|seconds?)\b|15\s*(?:s|sec|seconds?)\b|(?:refresh|update|stuck|unavailable|paused|slow).*watch\s*list|watch\s*list.*(?:refresh|update|stuck|unavailable|slow)/],
+ ['lights',/traffic|green|red light|grey|gray|colou?r|last move/],
+ ['watch',/watch\s*list|best first|day %|add (?:a |my )?(?:stock|company)|remove (?:a |my )?stock/],
+ ['report',/whats\s*app|(?:market|closing|copy|share|generate|current) (?:a )?(?:market )?report|current brief|report generator/],
+ ['ipo',/\bipos?\b|initial public offer|allotment|listing date/],['silver',/silver|chandi/],['gold',/gold|jewel|jwel|karat|sona|(?:18|20|22|23|24)\s*k\b/],
+ ['breadth',/breadth|advance|decline/],['sector',/sector|infrastructure|industry|industries/],['position',/f\s*&\s*o|participant|positions?|positioning|\bfii\b|\bdii\b|\bpro\b|retail traders?|open interest|futures report/],
+ ['rules',/closing auction|\bcas\b/],['history',/histor|20[- ]?(?:trad|day|session)|export|csv/],['candle',/candle|15 min|30 min|1 hour|prediction/],
+ ['chart',/intraday|chart|graph|trend line/],['pulse',/pulse|time\s*frame|period update|momentum/],['version',/version|app info|update (?:my |the )?app|release id/],
+ ['alerts',/refresh|alerts?|notifications?/],['source',/source|data connection|quote.*(?:unavailable|missing)|missing (?:quote|price)|stale|delay|missing data/],
+ ['session',/session|singapore|gift nifty|sgx|market (?:open|tim|clos)|trading hours|global market|us market/],
+ ['stock',/ticker|stock|company|choose what to watch|search|watch|index|indices|nifty|sensex|vix/],['radar',/radar|what changed/],
+ ['calc',/calculat|emi|cagr|sip|swp|compound interest/],['investor',/investor|retirement/],['report',/report/],['support',/support|pricing|contact|refund|policy|policies|payment/],['ai',/chat|finance ai|ask ai|ai (?:assistant|agent|help)|use (?:the )?ai\b/],
+ ['tour',/\bapp\b|tool|feature|getting started|start here|beginner|tour|money\s*mantra|mm9|help|guide/]
+];
+function guide(id){
+ const [name,path,steps]=guides[id];
+ return {kind:'guide',topic:id,route:id,answer:[path,...steps.map((s,i)=>(i+1)+'. '+s)].join('\n')};
+}
+function findGuide(q,prior){
+ const nav=/\b(where|navigate|navigation|menu|locate|guide me|tutorial|which (?:tab|button|section)|show me how|walk me|step[- ]by[- ]step|steps to|how (?:do i|can i|to|do we|can we|should i use|does one use)|open the|take me|in (?:the |this |your )?(?:app|tool)|how does (?:the |this )?app)\b/.test(q)||/^(?:find|open|show|help|guide|access|use|add|remove|delete|compare|track|set|enable|disable|change|sort|install|turn on|turn off|download|share|export|view)\b/.test(q);
+ const id=matchers.find(([k,r])=>r.test(q))?.[0];
+ const prev=guides[prior]?prior:'';
+ if(/^(?:help|menu|app guide|what can you do|how does this work|what features.*|show me (?:all )?(?:features|tools)|how (?:to|do i) (?:use|get started with) (?:it|this|the app|this app|moneymantra.*))\??$/.test(q)&&!(/\bit\b/.test(q)&&prev))return 'tour';
+ if(prev&&/^(?:(?:and|then) )?(?:how|where|open|show|what next|next step|take me|steps|more|explain)/.test(q)&&(!id||id==='tour')&&/\b(it|that|there|this|them|those|next|steps|more|do i find)\b/.test(q))return prev;
+ if(prev==='watch'&&/remove|delete|sort|rank|compare|add another/.test(q)&&!id)return 'watch';
+ if(prev==='watch'&&id==='alerts'&&/refresh|updat/.test(q))return 'speed';
+ if((!id||id==='tour')&&/^(?:how (?:can i|do i|to) (?:get started|start)(?: with (?:the |this )?app)?|what does (?:this|the) app do|(?:explain|describe|tell me about) (?:the |this )?app(?: to me)?|how to use(?: this)?|how it works|features|getting started|start here)\b/.test(q)&&!/invest|stock|market|sip|emi|insurance|mutual fund|retire|saving|budget/.test(q))return 'tour';
+ if(!id)return null;
+ if(/(?:nav|rbi|sebi|amfi|irdai|annual|credit|audit|income tax|taxation|earnings|balance sheet|research|financial statement)\b/.test(q)&&id==='report')return null;
+ if(id==='tour'&&/install|download|android|iphone|home screen/.test(q))return null;
+ if(id==='tour'&&/(?:app|tool).*(?:not working|crash|stuck|offline|stale|not loading)/.test(q))return 'source';
+ if(id==='support'&&/insurance|loan|tax|refund of|health|term plan|emi|deposit|dividend/.test(q)&&!/this app|in the app/.test(q))return null;
+ if(id==='tour'&&!/app\b|money\s*mantra|mm9|tool|feature|getting started|tour/.test(q))return null;
+ if(/(?:can i|how to|how do i|where to) (buy|sell|trade|invest|apply|make money|choose|decide)/.test(q)&&!/(?:in (?:this |the )?app|ipo|where.*(button|tab))/.test(q))return null;
+ if(id==='calc'&&!/where|app|tool|calculator|find|use the ai|show calculators|open calc/.test(q))return null;
+ if(['watch','lights','speed','alerts','radar','version','source','tour','support','report','ai'].includes(id)&&/not (?:working|showing|updating|refreshing)|how .*work|what (?:is|does|do)|why|unavailable|stuck|can.t|help/.test(q)&&!/\b(?:fund|insurance|tax|gold|price of)\b/.test(q))return id;
+ if(/^(my watchlist|ipo calendar|market radar|market report|app info|market session monitor|watchlist|sectors|candlesticks|data sources|how to start|finance ai|calculators?)\??$/.test(q))return id;
+ if(!nav&&!/\b(?:help me|guide me|tell me how|how can you|how do you|how does one|where.s|instructions|how i can|steps? (?:for|of)|how to use|find the|i want to (?:add|find|see|open|use|export))\b/.test(q))return null;
+ if(/how (?:do i|can i|to|do we) (?:check|view|see|find|monitor|track|use|get|look up)/.test(q)&&id!=='tour')return id;
+ if(/(?:why|meaning|means|difference|forecast|price of|what is|which .*best|how much|rate today|should i|which .*better)/.test(q)&&!/where|button|tab|in the app/.test(q))return null;
+ if(id==='tour'&&!/(app|tool|feature|begin|started|tour|moneymantra|help)/.test(q))return null;
+ return id;
+}
+
+const fmt=(n,d=2)=>n.toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:0});
+const rs=n=>'₹'+fmt(n), signed=n=>(n>0?'+':'')+fmt(n)+'%', finite=n=>typeof n==='number'&&Number.isFinite(n);
+const normal=s=>String(s||'').normalize('NFKC').replace(/[०-९]/g,c=>c.charCodeAt(0)-2406).toLowerCase().replace(/\brs\.?\s*(?=\d)/g,'₹').replace(/(\d)[ -]+(?=(?:years?|yrs?|months?|mos?|lakhs?|crores?)\b)/g,'$1 ').replace(/(\d),(?=\d)/g,'$1').replace(/\s+/g,' ').trim();
+const sumRE=/[-+]?\d+(?:\.\d+)?\s*(?:lakhs?|lacs?|crores?|cr|thousand|million|l|k)?\b/g;
+function amount(t){
+ const n=parseFloat(t),u=t.replace(/^[-\d+. ]+/,'');
+ return n*(/^(?:lac|lak|l$)/.test(u)?1e5:/^cr/.test(u)?1e7:/^(?:k|thousand)/.test(u)?1e3:u==='million'?1e6:1);
+}
+const kinds={sip:'SIP',goal:'Target SIP',loan:'Loan EMI',flat:'Flat-rate loan',fd:'Fixed deposit',lump:'Lump sum',simple:'Simple interest',swp:'SWP',cagr:'CAGR',inflation:'Inflation',gain:'Investment return'};
+const examples={
+ sip:'SIP ₹5,000 per month at 12% for 10 years',goal:'SIP needed for ₹25 lakh in 10 years at 11%',loan:'EMI on ₹10 lakh at 8.5% for 5 years',flat:'Flat rate loan ₹89,000 at 10.5% for 36 months',
+ fd:'FD ₹1 lakh at 7% for 3 years compounded quarterly',lump:'Lump sum ₹1 lakh at 10% for 5 years',simple:'Simple interest on ₹40,000 at 7% for 2 years',
+ swp:'SWP ₹20 lakh, ₹12,000 monthly at 8% for 15 years',cagr:'CAGR from ₹1 lakh to ₹1.6 lakh in 5 years',inflation:'Inflation on ₹50,000 at 6% for 10 years',gain:'Buy 20 shares at ₹100 and sell at ₹120'
+};
+function kindOf(q){
+ if(/\bcagr\b|annualised return|annualized return/.test(q))return 'cagr';
+ if(/\b(?:swp|withdrawals?|withdraw)\b/.test(q))return 'swp';
+ if(/\b(?:emi|loan|mortgage|flat rate)\b/.test(q))return /\bflat\b/.test(q)?'flat':'loan';
+ if(/\b(?:fd|fixed deposit)\b/.test(q))return 'fd';
+ if(/\bsimple interest\b/.test(q))return 'simple';
+ if(/\binflation\b/.test(q))return 'inflation';
+ if(/\b(?:target|goal|reach|to accumulate|to get|need to invest|invest per month|sip (?:needed|required)|achieve|build a corpus|monthly investment required)\b/.test(q)&&/\b(?:sip|invest|saving|save|corpus|monthly|target|goal)\b/.test(q))return 'goal';
+ if(/lump[\s-]*sum|one[- ]time investment|compound interest/.test(q))return 'lump';
+ if(/\bsip\b|(?:invest(?:ed|ing)?|save|contribute|contribution).*\bmonthly\b|per month|every month|monthly investment|monthly invest|a month\b/.test(q))return 'sip';
+ if(/compounding returns|future value|\binvest(?:ing|ed)?\b.*\d.*(?:year|yr|month)/.test(q))return 'lump';
+ if(/(?:buy|bought|purchase).*(?:sell|sold|current|now)|profit|loss|return on|absolute return|percentage change/.test(q))return 'gain';
+ return '';
+}
+function calc(q,previous){
+ const ret=(answer,k='',inputs=null)=>({kind:'math',answer,topic:'calc',calc:inputs?{k,...inputs}:null});
+ if(/(?:vs\.?|versus|difference between|compare|which is better|how (?:to|do i) (?:start|open|apply|choose)|can i afford|eligible|is it good|tax saving|how safe|worth (?:buying|taking)|recommend|meaning of|pros and cons|is .*safe|recommend|should i (?:take|buy))\b/.test(q)&&!/^compare (?:it |that )?(?:at|with) \d/.test(q))return null;
+ const bare=q.replace(/^(?:calculate|what is|how much is|solve)\s+/,'').replace(/[?=]$/,'').replace(/₹|rs\.?|inr/g,'').trim();
+ const part=bare.match(/^(?:what (?:percentage|percent|%) (?:is )?)?(\d+(?:\.\d+)?)\s+(?:out of|of)\s+(\d+(?:\.\d+)?)\s*(?:as a percentage|in percent|as %)?$/);
+ if(part&&/(?:percentage|percent|%|out of)/.test(q)){
+  const ratio=+part[1]/+part[2]*100;
+  return ret(finite(ratio)?fmt(+part[1])+' ÷ '+fmt(+part[2])+' × 100 = '+fmt(ratio,4)+'%':'Enter a positive total.');
+ }
+ const percent=bare.match(/^([-+]?\d+\.?\d*)\s*%\s*(?:of|on)\s*(.+)$/);
+ if(percent&&/^\d+\.?\d*\s*(?:lakhs?|lacs?|crores?|cr|l|k|thousand|million)?$/.test(percent[2])){
+  const x=amount(percent[2]),r=Number(percent[1]);
+  if(Number.isFinite(x*r))return ret(fmt(r)+'% of '+fmt(x)+' = '+fmt(x*r/100,4)+'\n'+fmt(x)+' × '+fmt(r)+' ÷ 100');
+ }
+ const expr=bare.match(/^(-?\d+(?:\.\d+)?)\s*([+\-x×*/÷])\s*(-?\d+(?:\.\d+)?)$/);
+ if(expr){
+  const x=+expr[1],y=+expr[3],op=expr[2];
+  if('/÷'.includes(op)&&!y)return ret('Division by zero is undefined. Please use a non-zero divisor.');
+  const v=op==='+'?x+y:op==='-'?x-y:'x*×'.includes(op)?x*y:x/y;
+  return ret(Number.isFinite(v)?fmt(x,6)+' '+op+' '+fmt(y,6)+' = '+fmt(v,6):'Please enter smaller numbers.');
+ }
+ let k=kindOf(q);
+ const prev=previous?.k&&Object.hasOwn(kinds,previous.k)?previous:null;
+ const follow=!!prev&&(/^(?:what (?:about|if)|and |now |if |instead|make |same|change |use |try |recalculate|how about|with |for |at |do it|compare (?:at|with)|₹|rs\.? |inr |\d|(?:a |an )?(?:loan |principal )?amount|(?:i )?want to change|\b(?:rate|interest|tenure|amount|principal|period|monthly|quarterly|annually|yearly|withdraw|beginning|end of|flat|reducing)\b)/.test(q)||/\b(?:instead|remain the same|recalculate|keep everything|change it)\b/.test(q));
+ if(!k&&prev&&/^(?:(?:show|explain|what|how).*(?:formula|math|workings?|calculat|arrive|computed)|formula\b)/.test(q)&&!/\d/.test(q))return ret(formula(prev.k)+'\n'+(previous.result||'Please supply the remaining inputs first.'),prev.k,prev);
+ if(follow&&!/\b(?:gold|silver|ipo|nifty|shares?|stocks?|tax|gst|insurance|funds?|nav|market|news|compare funds)\b/.test(q)&&(!k||k==='lump'&&/what if i invest|instead/.test(q)&&!/(?:one.time|lump)/.test(q))&&/\b(?:years?|yrs?|months?|lakhs?|rate|amount|tenure|flat|reducing|quarterly|monthly|annually|beginning|end of|crores?|instead)\b|%|₹|^\d|\d\s*(?:k|l|cr)\b|^(?:and|what if|what about|make it|how about|use)\s+\d+(?:[.?])?$/.test(q))k=prev.k;
+ if(follow&&['flat','loan'].includes(prev.k)&&/flat|reducing/.test(q))k=q.includes('flat')?'flat':'loan';
+ if(follow&&prev.k==='goal'&&k==='sip'&&!q.includes('sip'))k='goal';
+ if(!k||(!/\d/.test(q)&&!follow&&!/calculat|^sip$|^emi$|^cagr$|^swp$/.test(q))||/^(what (is|are)|define|explain|meaning of|how does|how is) (?:an? )?(?:sip|emi|swp|fd|cagr|simple interest|compound interest)\b/.test(q)&&!/\d/.test(q))return null;
+ if(/(?:how to|where|which|why).*?(?:in (?:the|this) app|calculator|find|open|tab)/.test(q))return null;
+ const compatible=prev&&(prev.k===k||(['loan','flat'].includes(k)&&['loan','flat'].includes(prev.k)));
+ const v=compatible&&(follow||prev.pending&&(!kindOf(q)||!/\d.*\d.*\d/.test(q)))?{...prev}:{};
+ delete v.k;delete v.result;
+ function ask(txt){return ret(txt+'\nExample: '+examples[k],k,{...v,pending:true})}
+ if(/(?:\d+(?:\.\d+)?\s*%.*(?:upfront|downpayment|advance)|gst|%.*discount|per day|per week|top up|step[- ]?up|per week|weekly|daily sip|quarterly sip|annual sip|yearly sip|increas(?:ing|e).*year|quarterly withdrawal|tax on|effective rate|top[- ]?up|increase.*(?:each|every|per) year|down payment|processing fee|prepayment|prepay|foreclos|balloon|monthly interest|per month interest|%\s*(?:per month|monthly|p\.?m\b)|after tax|tax deduction|adjusted for inflation|real return|xirr|irregular|moratorium|extra payment)/.test(q))return null;
+ if(/\d\s*-\s*\d|(?:-|minus\s*)\s*₹?\d/.test(q))return ask('Please give one positive amount, one annual rate and one term. A range needs separate examples.');
+ let s=q.replace(/(\d)(?=years?|yrs?|months?|mos?\b)/g,'$1 ');
+ const rates=[...s.matchAll(/(\d+(?:\.\d+)?)\s*(?:%|per\s*cent\b)/g)];
+ if(rates.length>1)return ask('Please give one annual rate at a time.');
+ if(rates.length){v.r=Number(rates[0][1]);s=s.replace(rates[0][0],' ')}
+ else s=s.replace(/\b(?:rate(?: of interest)?|interest|roi)\s*(?:is|at|of|to|=|:)?\s*(\d+(?:\.\d+)?)\b/,(_,r)=>{v.r=Number(r);return ' '});
+ let months=0,term=false;
+ s=s.replace(/(\d+(?:\.\d+)?)\s*(years?|yrs?|y|months?|mos?|mths?)\b/g,(_,n,unit)=>{term=true;months+=Number(n)*(unit.startsWith('y')?12:1);return ' '});
+ if(term)v.m=months;
+ if(/quarterly/.test(q))v.freq=4;
+ if(/half[- ]?yearly|semi[- ]?annual/.test(q))v.freq=2;
+ if(/compound(?:ed|ing)? monthly/.test(q))v.freq=12;
+ if(/compound(?:ed|ing)? (annually|yearly)/.test(q))v.freq=1;
+ if(/(?:month[- ]end|end of (?:the |each )?month|in arrears)/.test(q))v.end=true;
+ if(/(?:month[- ]start|start of (?:the |each )?month|beginning)/.test(q))v.end=false;
+ let qty=null;
+ if(k==='gain')s=s.replace(/(\d+)\s*(?:shares?|units?|qty)\b/,(_,n)=>{qty=+n;return ' '});
+ const tokens=[...s.matchAll(sumRE)], vals=tokens.map(x=>amount(x[0]));
+ if(vals.length>2||vals.length>1&&!['gain','swp','cagr'].includes(k))return ask('I found several amounts. Which single amount should I use for this calculation?');
+ if(qty!=null)v.qty=qty;
+ if(vals.length&&prev?.pending&&k===prev.k&&vals.length===1&&!term&&!rates.length&&/^\d+(?:\.\d+)?$/.test(q)&&v.a!=null&&v.r==null&&['sip','goal','loan','flat','lump','fd','simple','swp','inflation'].includes(k)&&vals[0]<=100){
+  if(v.m==null)return ask('Is that a rate or a duration? Include % or years.');
+  v.r=vals[0];
+ }else if(vals.length===2){
+  [v.a,v.b]=vals;
+  if(k==='swp'&&/(?:monthly|per month|\/month|withdraw)/.test(s.slice(0,tokens[1].index))&&/from|corpus|pool/.test(s.slice(tokens[0].index+tokens[0][0].length))) [v.a,v.b]=[v.b,v.a];
+ }else if(vals.length===1){
+  if(k==='swp'&&/per month|monthly|withdraw|\/month/.test(s)&&!/(?:corpus|from|lump)/.test(s)||['cagr','gain'].includes(k)&&/(?:final|sell|sold|ending|end value)/.test(s)||v.pending&&v.a!=null&&v.b==null&&['swp','cagr','gain'].includes(k)&&!/(?:from|initial|invested|starting|corpus)/.test(s))v.b=vals[0];
+  else v.a=vals[0];
+ }
+ if(v.a!=null&&(!(v.a>0)||v.a>1e12)||v.b!=null&&(!(v.b>=0)||v.b>1e12)||v.qty!=null&&(!(v.qty>0)||v.qty>1e9))return ret('Please check the amounts. The starting amount and quantity must be positive.');
+ if(v.r!=null&&(!finite(v.r)||v.r<0||v.r>100))return ret('Please enter an annual rate between 0% and 100% for this illustration.');
+ if(v.m!=null&&(!Number.isInteger(v.m)||v.m<1||v.m>1200))return ret('Use a term of 1 to 1,200 whole months.');
+ const missing=[];
+ if(v.a==null)missing.push(({sip:'monthly contribution',goal:'target amount',swp:'starting corpus',gain:'buy price',cagr:'starting value',inflation:'current cost',loan:'loan amount',flat:'loan amount'})[k]||'principal');
+ if(v.b==null&&['swp','cagr','gain'].includes(k))missing.push(({swp:'monthly withdrawal',cagr:'final value',gain:'sale price'})[k]);
+ if(v.r==null&&!['cagr','gain'].includes(k))missing.push('annual rate (%)');
+ if(v.m==null&&k!=='gain')missing.push('duration in years or months');
+ if(missing.length)return ask('For '+kinds[k]+', please share the '+missing.join(' and ')+'.');
+ const {a,b,r,m}=v, i=r/1200, y=m/12, t=y%1===0?y+' year'+(y===1?'':'s'):m+' months';
+ const annuity=i?Math.expm1(m*Math.log1p(i))/i:m;
+ let lines=[],result,assume='';
+ if(k==='sip'||k==='goal'){
+  const factor=annuity*(v.end?1:1+i),payment=k==='goal'?a/factor:a;
+  result=k==='goal'?payment:a*factor;
+  lines=[k==='goal'?'Monthly SIP needed ≈ '+rs(payment):'Estimated value ≈ '+rs(result),'Invested '+rs(payment*m)+' · Estimated gain '+rs(payment*factor-payment*m),(k==='goal'?'Target '+rs(a):rs(a)+' per month')+' · '+r+'% a year · '+t];
+  assume='Monthly compounding. Payments at the '+(v.end?'end':'start')+' of each month. Returns can vary.';
+ }else if(k==='loan'||k==='flat'){
+  const flat=k==='flat',pay=flat?a*(1+r*y/100)/m:i?a*i/(-Math.expm1(-m*Math.log1p(i))):a/m;
+  result=pay;lines=['Monthly EMI ≈ '+rs(pay),'Total interest '+rs(Math.max(0,pay*m-a))+' · Total paid '+rs(pay*m),rs(a)+' · '+r+'% per year · '+m+' instalments'];
+  assume=(flat?'Flat interest on the original principal.':'Monthly reducing balance.')+' Excludes fees and insurance.';
+ }else if(k==='cagr'){
+  result=(Math.pow(b/a,1/y)-1)*100;
+  lines=['CAGR ≈ '+signed(result),rs(a)+' to '+rs(b)+' over '+t,'Overall return '+signed((b/a-1)*100)+'. Assumes no other cash flows.'];
+ }else if(k==='gain'){
+  result=(b-a)*(v.qty??1);
+  lines=[(result<0?'Loss ':'Gain ')+rs(Math.abs(result))+' · '+signed((b/a-1)*100),rs(a)+' → '+rs(b)+(v.qty?' × '+fmt(v.qty)+' units':''),'Before transaction charges and taxes.'];
+ }else if(k==='swp'){
+  let bal=a,draw=0,ended=0;
+  for(let j=1;j<=m;j++){bal*=1+i;const paid=Math.min(bal,b);bal-=paid;draw+=paid;if(bal<0.00001){ended=j;bal=0;break}}
+  result=bal;lines=['Estimated balance '+rs(bal),'Total withdrawn '+rs(draw)+(ended?' · Corpus exhausted in month '+ended:' after '+t),rs(a)+' starting amount · '+rs(b)+' per month · '+r+'% a year'];
+  assume='Month-end withdrawals, constant monthly growth. Actual returns and their order can change the result.';
+ }else{
+  const f=v.freq||1;
+  result=k==='simple'?a*(1+r*y/100):a*Math.pow(1+r/(f*100),y*f);
+  lines=[(k==='inflation'?'Estimated future cost ':k==='fd'?'Estimated maturity value ':'Estimated value ')+rs(result),(k==='inflation'?'Cost increase ':'Growth ')+rs(result-a)+' · Starting amount '+rs(a),r+'% per year · '+t];
+  assume=k==='simple'?'Simple interest, before taxes.':'Compounded '+({1:'annually',2:'half-yearly',4:'quarterly',12:'monthly'})[f]+'. Before fees and taxes.';
+ }
+ if(!finite(result)||Math.abs(result)>Number.MAX_SAFE_INTEGER||lines.some(l=>/NaN|Infinity|∞/.test(l)))return ret('The result is outside the supported range. Please check the term and rate.');
+ if(assume)lines.push(assume);
+ if(compatible&&follow&&prev.result&&prev.result!==lines[0])lines.push('Previous example · '+prev.result);
+ if(/formula|step[- ]by[- ]step|show (?:the )?(?:math|working)/.test(q))lines.push(formula(k));
+ return ret(lines.join('\n'),k,{...v,pending:false,result:lines[0]});
+}
+function formula(k){
+ if(['sip','goal','loan','swp'].includes(k)){
+  return ({sip:'Value = monthly SIP × [(1 + i)ⁿ − 1] / i. Multiply by (1 + i) for payments at the start.',goal:'Monthly SIP = target ÷ the value of ₹1 per month. The factor is [(1 + i)ⁿ − 1] / i, times (1 + i) for start-of-month payments.',loan:'EMI = loan × i / [1 − (1 + i)⁻ⁿ].',swp:'Each month, grow the previous balance by (1 + i), then subtract the withdrawal until the corpus runs out.'})[k]+' Here i is the annual percentage ÷ 1,200 and n is the number of months. At 0%, use the principal and cash flows directly.';
+ }
+ return ({flat:'Monthly payment = principal × (1 + annual rate × years) ÷ months.',gain:'Gain = (sale price − purchase price) × quantity. Divide by the original cost and multiply by 100 for the return.',simple:'Interest = principal × annual rate × years.',cagr:'CAGR = [(final value ÷ starting value) raised to (1 ÷ years) − 1] × 100%.'})[k]||'Future value = principal × (1 + annual rate ÷ periods per year) raised to the number of periods. Use the rate as a decimal.';
+}
+
+const faqs={
+ sip:'A systematic investment plan (SIP) invests a set amount regularly. With ₹1,000 you buy 50 units at ₹20 NAV or 40 at ₹25. Market returns vary, so regular investing does not guarantee a profit.',
+ emi:'An EMI is the amount you pay on a loan each month. With a reducing balance, each payment covers interest on the remaining loan and repays some principal. A flat rate charges interest on the original loan amount throughout.',
+ cagr:'CAGR is the steady annual growth rate that would take a starting value to a final value over the same period. It hides year-to-year swings. For multiple dated deposits or withdrawals, XIRR is usually more informative.',
+ swp:'A systematic withdrawal plan (SWP) redeems units periodically to pay you cash. Part of the withdrawal can be your capital. If the fund falls, the same cash withdrawal uses more units.',
+ nav:'Net asset value (NAV) is a fund’s assets less liabilities divided by outstanding units. A lower NAV alone does not make a fund cheaper or better. Compare the portfolio, risk, costs and returns over the same period.',
+ vix:'India VIX reflects the volatility implied by Nifty options for roughly the next 30 days, expressed at an annualised rate. A higher reading implies a wider expected range, without specifying the direction.',
+ ipo:'An initial public offering (IPO) is the first public offer of a company’s shares. The price band sets the bidding range and a lot is a group of shares. Applying does not guarantee allotment or a gain on listing.',
+ breadth:'Breadth counts how many index constituents are up, down or unchanged versus their previous close. Nifty can rise even when more stocks fall because larger index weights have more influence.',
+ position:'FII, DII, PRO and Client are participant categories in the derivatives report. Net contracts equal long contracts minus short contracts. Positions can be hedged, and Client includes more than individual retail traders.',
+ mutual:'A mutual fund pools investors’ money to hold a portfolio of assets. You receive units whose value changes with the portfolio. Read the scheme objective, costs and Riskometer before comparing funds.',
+ emergency:'An emergency fund is money set aside for unexpected expenses or lost income. Start with essential monthly costs, choose the number of months you need covered and subtract accessible savings. Keep the reserve easy to reach.',
+ compare:'An SIP spreads purchases across dates. A lump sum puts the whole amount to work at once. Compare the same cash flows and risk level, because a monthly plan and an upfront amount are invested for different lengths of time.'
+};
+function concept(q){
+ if(!/^(?:what|explain|define|meaning|tell me|difference|how does|why is|sip|emi|cagr|nav|swp|mutual fund|vix|ipo|what.s)/.test(q)||/\d|current|today|latest|price|calculate|which|where|chart|app\b|how (?:can|do) i|give me|impact|affect|tax|risk of|steps? |detail|vs (?!lump)|why (?:is|did)|benefit|advantage/.test(q))return null;
+ const brief=q.replace(/^(?:what(?: is| are| does|'s)|explain|define|meaning of|tell me about|how does)\s+(?:(?:an?|the|my)\s+)?/,'').replace(/ (?:in simple (?:words|terms|language)|mean|work|basics|for beginners|please)\??$/,'').replace(/[?.!]$/,'').trim();
+ const key=/\bsip\b/.test(q)&&/lump[ -]?sum/.test(q)?'compare':/^mutual funds?$/.test(brief)?'mutual':/^emergency funds?$/.test(brief)?'emergency':/^(?:india )?vix$/.test(brief)?'vix':/^(?:market |nifty )?breadth$/.test(brief)?'breadth':/^(?:f&o participant positioning|fii,? dii,? pro (?:and )?retail)$/.test(brief)?'position':/^(?:sip|swp|cagr|ipo|emi|nav)$/.test(brief)?brief:'';
+ return key?{kind:'learn',answer:faqs[key],topic:key,route:key==='vix'?'radar':guides[key]?key:null,example:examples[key]||null}:null;
+}
+const stamp=epoch=>finite(epoch)&&epoch>0&&epoch<1e11?new Date(epoch*1000).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' IST':'';
+const respond=(topic,answer,extra={})=>({topic,kind:'data',answer,route:topic,...extra});
+function metals(q,context,prev){
+ const explicitGold=/\bgold\b|sona\b|sone\b|\b(?:18|20|22|23|24)\s*(?:k|kt|karat|carat)\b/.test(q);
+ const explicitSilver=/\bsilver\b|chandi\b/.test(q);
+ const last=prev?.metal;
+ const weight=q.match(/(\d+(?:\.\d+)?)\s*(kg|kilos?|kilograms?|g|grams?|gms?)\b/);
+ const city=context.cities?.find?.(c=>q.split(/[^a-z]+/).includes(c.toLowerCase()));
+ const cont=last&&/^(and |what about|how about|now |for |same|in |what if|how much|[0-9])/.test(q);
+ if(!explicitGold&&!explicitSilver&&!(cont&&(weight||city||/same/.test(q))))return null;
+ if(/\b(?:etf|fund|bond|invest|investment|returns?|loan|mcx|why|versus|buy|sell|should|forecast|gst|tax|making|duty|premium|trend|compare|wedding|predict|yesterday|last week|last year|history|historical)\b/.test(q))return null;
+ if(!weight&&!city&&!(cont&&(explicitGold||explicitSilver))&&!/price|rate|value|today|current|now|latest|cost|kitna|kitne|how much|benchmark|worth|^gold$|^silver$|\d+\s*k\b/.test(q))return null;
+ const silver=explicitSilver||(!explicitGold&&last?.silver),both=explicitGold&&explicitSilver;
+ const grade=+(q.match(/\b(\d{1,2})\s*(?:k|kt|karat|carat)\b/)?.[1]||((cont||!explicitGold)&&last?.grade)||24);
+ const g=weight?Number(weight[1])*(weight[2].startsWith('k')?1000:1):cont&&last?.g?last.g:silver&&!both?1000:1;
+ const place=city||(cont&&!/india|benchmark|national/.test(q)&&!silver?last?.place:null);
+ const metal={silver,grade,g,place};
+ if(![18,20,22,23,24].includes(grade)||!(g>0&&g<=1e6)||/\d+\s*(?:tola|oz|ounce|mg)\b/.test(q))return respond('gold','Use a weight in grams or kg and a supported gold purity (18K, 20K, 22K, 23K or 24K).');
+ if(place||/\bcity|jewellers? rate|local rate/.test(q)){
+  const c=context.city, v=c?.rates?.[grade+'K'];
+  if(silver||both)return respond('silver','The app shows an India-wide silver benchmark. I cannot verify a city silver price here.');
+  if(!place||c?.city!==place||!c?.publishedDate||!finite(v)||v<=0)return respond('gold','I don’t have a dated retail rate for '+(place||'that city')+'. In Gold Watch choose the city and tap Check city. The national rate is a separate reference.',{metal});
+  return respond('gold',place+' · '+grade+'K · '+c.publishedDate+'\n'+fmt(g)+' g × '+rs(v)+'/g ≈ '+rs(g*v)+'\n'+(c.publishedKarat?.includes(grade+'K')?'City reference':'Calculated purity equivalent')+'. Verify final charges with the shop.',{metal});
+ }
+ const report=isSilver=>{
+  const d=isSilver?context.silver:context.gold;
+  const purity={18:750,20:833,22:916,23:958,24:999}[grade];
+  const price=isSilver?d?.priceInrPerGram:d?.rate24kInrPerGram*purity/999;
+  const name=isSilver?'Silver 999':grade+'K gold';
+  if(!d?.date||!finite(price)||price<=0)return name+' · No dated Indian benchmark available.';
+  return name+' · '+d.date+'\n'+fmt(g)+' g × '+rs(price)+'/g ≈ '+rs(g*price);
+ };
+ const answer=(both?[report(false),report(true)]:[report(silver)]).join('\n')+'\nIndia benchmark estimate. Shop charges and taxes can change the final price.';
+ return respond(silver&&!both?'silver':'gold',answer,{metal,sources:[{title:'All India Bullion',url:'https://allindiabullion.com/benchmark'}]});
+}
+function screen(q,c,prev){
+ const m=metals(q,c,prev);if(m)return m;
+ const topic=prev?.topic;
+ if(/(watch\s*list|my stocks|my list|my shares|my companies)/.test(q)&&/rank|top|win|los|lead|best|worst|high|low|up|down|perform|better|gainer|compare|strong|weak|move|today|summary|most/.test(q)||topic==='watch'&&/^(?:and |what about |show )?(?:the )?(?:best|worst|lowest|highest|last move|day %|top|loser|gainer)/.test(q)){
+  const tick=/last (?:move|tick)|previous quote/.test(q)||(!/day|today/.test(q)&&c.compare==='quote');
+  const rows=(c.list||[]).filter(x=>finite(x[tick?'tick':'day'])&&finite(x.price)&&x.price>0&&stamp(x.epoch));
+  if(!rows.length)return respond('watch',!c.list?.length?'Add stocks in Radar → My Watchlist first.':tick?'I need two distinct quotes from the same trading day for Last move %. Try Day % while the next quote arrives.':'No comparable day returns yet. Refresh prices on My Watchlist and check the quote times.');
+  const worst=/worst|los|weak|lowest|down/.test(q),field=tick?'tick':'day';
+  rows.sort((a,b)=>(worst?1:-1)*(a[field]-b[field]));
+  const text=rows.slice(0,Math.min(16,+(q.match(/(?:top|first|bottom)\s*(\d+)/)?.[1]||(/all|compare|summary/.test(q)?16:3)))).map((r,i)=>r.sym+'  '+signed(r[field])+'  ·  '+rs(r.price)+'  ·  '+stamp(r.epoch));
+  return respond('watch',(worst?'Lowest':'Highest')+' first by '+(tick?'Last move %':'Day %')+' · '+rows.length+' of '+c.list.length+' comparable\n'+text.join('\n'));
+ }
+ const ipo=c.ipos,company=ipo?.issues?.find?.(r=>q.split(/[^a-z0-9]+/).includes(r.symbol.toLowerCase())||q.includes(r.name.toLowerCase())||r.name.split(' ')[0].length>=5&&q.split(' ').includes(r.name.split(' ')[0].toLowerCase()));
+ if((company||/\bipos?\b/.test(q)||topic==='ipo'&&/^(?:what about|which|and |how much|minimum|what is (?:its |the )?(?:lot|minimum|price|listing|issue|allotment)|mainboard|sme|when|list|open |upcoming)/.test(q))&&(!/why|should|invest|meaning|how does|what is an ipo|apply|gmp|premium|risk|strategy|definition|allotment status|oversubscri|subscription (?:data|status)|pros and cons/.test(q))){
+  if(!ipo?.checked)return respond('ipo','Open Markets → IPO calendar and check the published dates. I don’t have a dated calendar here.');
+  const one=company||(!/\ball\b|which|^list\b|upcoming|open ipos/.test(q)&&ipo.issues.find(r=>r.symbol===prev?.issue));
+  const intro='Calendar as of '+ipo.checked+(ipo.stale?' · Saved dates. Check the latest exchange notice.':'');
+  if(one){
+   const n=one.lot*one.minLots;
+   const lines=[one.name+' · '+one.segment,one.opens+' to '+one.closes,one.high?(one.low===one.high?'Fixed '+rs(one.high):rs(one.low)+'–'+rs(one.high)):'Price pending',n&&one.high?'Minimum '+one.minLots+' × '+fmt(one.lot)+' shares at '+rs(one.high)+' = '+rs(n*one.high):'Minimum bid pending','Tentative allotment '+(one.allotment||'pending')+' · Listing '+(one.listing||'pending'),intro];
+   return respond('ipo',lines.join('\n'),{issue:one.symbol});
+  }
+  const items=ipo.issues.filter(r=>['open','upcoming'].includes(r.state)&&(!/sme/.test(q)||r.segment==='SME')&&(!/mainboard/.test(q)||r.segment==='Mainboard')&&(!/\bopen\b|current|live/.test(q)||/upcoming/.test(q)||r.state==='open')&&(!/upcoming/.test(q)||/\bopen\b|current/.test(q)||r.state==='upcoming')).sort((a,b)=>a.opens.localeCompare(b.opens));
+  return respond('ipo',intro+'\n'+(items.length?items.slice(0,10).map(r=>r.name+' · '+r.segment+' · '+r.state+'\n'+r.opens+' to '+r.closes).join('\n')+'\nTap the calendar for full terms.':'No matching offers in this calendar. Check NSE or BSE for announcements.'));
+ }
+ if(/breadth|advanc(?:es|ing)|declin(?:es|ing)/.test(q)&&!/(why|meaning|explain|what does|how to)/.test(q)){
+  const b=c.breadth;
+  return respond('breadth',b&&finite(b.adv)&&finite(b.dec)&&b.time?'Nifty 50 · '+b.adv+' advancing, '+b.dec+' declining'+(finite(b.unchanged)?', '+b.unchanged+' unchanged':'')+'.\n'+(b.cached?'Saved · ':'')+b.time:'A dated Nifty 50 breakdown is unavailable. Check Advances or Declines on Markets.');
+ }
+ if(/sector/.test(q)&&/weak|high|strong|low|lead|best|worst|top|perform|most|today/.test(q)&&!/\bwhy|buy|invest|should|will\b/.test(q)){
+  const ss=(c.sectors||[]).filter(r=>finite(r.pct)).sort((a,b)=>b.pct-a.pct);
+  return respond('sector',ss.length?'Sector changes shown in the app\n'+ss.slice(0,3).map(x=>x.name+' '+signed(x.pct)).join('\n')+'\nLowest: '+ss.at(-1).name+' '+signed(ss.at(-1).pct)+'\n'+(c.sectorStamp||'Check each sector’s quote time.'):'I don’t have sector quotes to compare yet.');
+ }
+ if(/\b(fii|dii|pro|retail|participant positions?|positioning)\b/.test(q)&&/latest|today|net|positions?|report|show|long|short|compare/.test(q)&&!/cash|flow|invest|bought|sold|why|meaning|next|stock|buy|equity|predict/.test(q)){
+  const groups=c.position?.rows||[];
+  return respond('position',groups.length?'Net index futures · '+c.position.date+'\n'+groups.map(x=>x.name+' '+fmt(x.net)+(finite(x.change)?' (change '+fmt(x.change)+')':'')).join('\n')+'\nLong minus short contracts. These are end-of-day positions.':'No participant report is loaded yet. Open Explore and check the report date.');
+ }
+ if(/(?:current|this|latest|last|my|selected).*candle|candle.*(?:current|selected|now|today)/.test(q)&&!/\b(why|how do i|what is a)\b/.test(q)){
+  return respond('candle',c.candle?.pattern?[c.selectedName+' · '+c.candle.time,c.candle.pattern,c.candle.meaning,'A pattern cannot guarantee the next move.'].join('\n'):'Select 15 Min, 30 Min or 1 Hour on Home. Wait for a completed candle, then ask again.');
+ }
+ if(/20[- ]?(?:day|session|trading)|recent closes/.test(q)&&/return|change|perform|history|trend|close|gain|loss/.test(q)&&!/what is a|how to|export/.test(q)){
+  const r=(c.recentCloses||[]).filter(x=>finite(x.close)&&x.close>0&&x.date);
+  const a=r[0],b=r.at(-1),n=r.length-1;
+  return respond('history',r.length>1?(c.selectedName||'Selected stock')+' · '+n+' session'+(n===1?'':'s')+(n<20?' available out of 20':'')+'\n'+a.date+'  '+fmt(a.close)+' → '+b.date+'  '+fmt(b.close)+'\nChange between these closes '+signed(100*(b.close/a.close-1))+'.':'At least two completed closes are needed. Choose a stock on Home and check 20 Trading Sessions.');
+ }
+ const indices=[['giftNifty','GIFT Nifty',/gift\s*nifty|sgx nifty/],['bankNifty','Bank Nifty',/bank\s*nifty|nifty bank/],['vix','India VIX',/\bvix\b/],['sensex','Sensex',/sensex/],['nifty','Nifty 50',/nifty/]];
+ let idx=indices.filter(x=>x[2].test(q));
+ if(idx.some(x=>['giftNifty','bankNifty'].includes(x[0]))&&!/nifty\s*50/.test(q))idx=idx.filter(x=>x[0]!=='nifty');
+ const follow=/^(and |what about |what was |its |how about |show |give me )?(the |its )?(opening|open|low|high|previous close|change|percentage|price|close|day high|day low)\b/.test(q);
+ if(!idx.length&&follow&&prev?.index)idx=indices.filter(x=>x[0]===prev.index);
+ const item=(c.list||[]).find(r=>(follow&&prev?.symbol===r.sym)||q.split(/[^a-z0-9&-]+/).includes(r.sym.toLowerCase().replace(/\.(ns|bo)$/,'')));
+ const selected=/my stock|my selected|selected (?:stock|company|ticker)|watching|chosen stock|this stock/.test(q)||c.selectedSymbol&&q.split(/[^a-z0-9&-]+/).includes(c.selectedSymbol.toLowerCase().replace(/\.(ns|bo)$/,''))||follow&&topic==='stock';
+ if((idx.length||selected||item)&&!/why|reason|meaning|how does|how to|what is (?:a |an |the )?(?:india )?vix\??$|how (?:can|do)|invest|news|buy|sell|predict|future|yesterday|last (?:month|week|year)|moving average|option|target|expected|explain|difference|should|\bpe\b|p\/e|pcr|support|resistance|tomorrow|chart|forecast|expiry|etf|fund|versus|return over/.test(q)&&(/now|today|quote|price|current|value|level|high|low|open|close|change|doing|latest|move|perform|watching|update|summary/.test(q)||idx.length&&q.length<15||item&&/^(?:and |what about |how about )/.test(q)&&['session','stock'].includes(topic))){
+  const rows=idx.length?idx.map(([key,name])=>[name,c[key],false]):[[item?.sym||c.selectedName||'Selected stock',item||c.quote,c.selectedSymbol!=='^NSEI'||!!item]];
+  const lines=rows.map(([name,row,stock])=>{
+   const when=stamp(row?.epoch)||row?.asOf;
+   if(!when||!finite(row.price)||row.price<=0)return name+' · No dated quote available.';
+   const info=['open','high','low','prev'].filter(k=>finite(row[k])&&row[k]>0).map(k=>(k==='prev'?'Previous close':k)+' '+fmt(row[k]));
+   return name+'  '+(stock?'₹':'')+fmt(row.price)+(finite(row.pct)?'  ('+signed(row.pct)+')':'')+'\n'+when+(info.length?'\n'+info.join(' · '):'');
+  });
+  if(!idx.length&&!item&&c.selectedSymbol==='^NSEI'&&/stock|company|ticker/.test(q))lines.unshift('No individual stock is selected. Home is set to the market index.');
+  return respond(idx.length?'session':'stock',lines.join('\n')+'\nLast available readings can be delayed.',{index:idx[0]?.[0],symbol:item?.sym});
+ }
+ return null;
+}
+function stockMath(q,c,prev){
+ const hasQty=q.match(/\b(\d+)\s+shares?\b/);
+ const again=prev?.holding&&/^(?:i (?:paid|bought)|what about|how about|what if|change|and |instead|for |make |use |₹|\d)/.test(q);
+ if(!hasQty&&!again)return null;
+ if(/[\d.]-\d+ shares?|\.\d+ shares?|-\d+ shares?|short sell|brokerage|fees|charges|tax|dividend|sold|split|bonus|margin|stop loss|target|ipo|allot|should|worth buying|would you|recommend|predict|expected|tomorrow|when to|next year|sell (?:them )?at|average down|futures|option|yesterday|discount|%/.test(q))return null;
+ if(!again&&!/cost|worth|value|price|ltp|profit|gain|loss|p&l|pnl|how much|how many rupees|today|now|current|trading at/.test(q))return null;
+ const selected=/selected (?:company|stock|ticker)|stock (?:i am )?watching|this (?:stock|company)|of it\b/.test(q);
+ const words=q.split(/[^a-z0-9&-]+/),match=s=>s&&words.includes(s.toLowerCase().replace(/\.(ns|bo)$/,''));
+ const row=(c.list||[]).find(r=>match(r.sym));
+ const selSym=c.selectedSymbol!=='^NSEI'&&c.selectedSymbol;
+ const namedHome=match(selSym);
+ if(again&&!row&&!namedHome&&!selected&&!/^(?:(?:what about|how about|what if|change|and|instead|for|make|use)\s+)?(?:it |i (?:paid|bought) |buy price |at |to )*(?:₹\s*)?[\d.]+(?: shares?)?(?: instead)?[?.! ]*$/.test(q))return null;
+ const sym=row?.sym||(selected||namedHome?selSym:again?prev.holding.sym:'');
+ if(!sym)return selected?respond('stock','Select a company on Home and wait for its price before asking for a share value.'):null;
+ if((q.match(/\b\d+\s+shares?\b/g)||[]).length>1||(c.list||[]).filter(r=>match(r.sym)).length>1)return null;
+ const pos=row||(c.list||[]).find(r=>r.sym===sym);
+ const quote=pos||(sym===selSym?c.quote:null);
+ const qty=hasQty?+hasQty[1]:again?prev.holding.qty:0;
+ const when=stamp(quote?.epoch);
+ if(!when||!finite(quote.price)||quote.price<=0)return respond(pos?'watch':'stock','I need a dated price for '+sym+'. Check the last quote time and try again.');
+ const extra=q.replace(/\b\d+\s+shares?\b/,' ').replace(sym.replace(/\.(NS|BO)$/i,'').toLowerCase(),' ');
+ const values=[...extra.matchAll(sumRE)].map(x=>amount(x[0]));
+ if(values.length>1||values.length&&!/bought|buy price|purchase|paid|cost basis|average|entry|acquired/.test(q)&&!(again&&/₹/.test(q)))return null;
+ if(/total cost|paid .* in total|total investment|cost basis/.test(q)&&values.length)return null;
+ const buy=values[0]??(again&&sym===prev.holding.sym?prev.holding.buy:null);
+ if(!Number.isSafeInteger(qty)||qty<1||qty>1e8||buy!=null&&(!(buy>0)||buy>1e9))return respond('stock','Use a positive whole number of shares and a positive purchase price per share.');
+ const holding={sym,qty,buy};
+ const result=[sym+' · '+when,fmt(qty)+' shares × '+rs(quote.price)+' = '+rs(qty*quote.price)];
+ if(buy!=null){
+  const delta=(quote.price-buy)*qty;
+  result.push('Purchase cost '+rs(buy*qty)+' at '+rs(buy)+' per share',(delta<0?'Unrealised loss ':'Unrealised gain ')+rs(Math.abs(delta))+' · '+signed((quote.price/buy-1)*100));
+ }else if(/profit|gain|loss|p&l|pnl/.test(q))result.push('What did you pay per share? For example, “I paid ₹150”.');
+ result.push('Last available quote. Excludes taxes and fees.');
+ return respond(pos?'watch':'stock',result.join('\n'),{holding});
+}
+function local(question,c={},previous={}){
+ const q=normal(question),prior=previous||{};
+ if(/(?:install|add .*home screen|download .*app)/.test(q)&&/app|home screen|mobile|iphone|android|money\s*mantra|mm9/.test(q)){
+  return {kind:'guide',topic:'tour',route:'version',answer:'Install the app on your device\n1. Open the published MoneyMantra 9 website in your browser.\n2. On Android, use the browser menu and choose Install app or Add to Home screen. On iPhone, use Safari → Share → Add to Home Screen. On desktop, look for Install in the address bar or menu.\n3. Confirm and open the shortcut. Check More → App Info for the version. If installation is unavailable, bookmark the website.'};
+ }
+ if(/^(?:hello|hi|hey|help|start|hi there|good (?:morning|evening|afternoon))!?$/.test(q))return guide('tour');
+ if(/(?:how|where|can i|place|execute|make).*(?:buy|sell|place (?:an? )?order|trade|apply for).*?(?:in|through|using|on) (?:this|the|your) app/.test(q))return respond('stock','This app lets you research and monitor investments. Use your broker or bank for actual orders or applications.');
+ if(/(?:where|how|find|show|use|open|do you|available).*\b(?:pcr|put call ratio|option chain|demat account|trading account|portfolio tracker|order book|stop loss button)\b/.test(q)&&/app|tab|find|where|available|button|do you/.test(q))return respond('position','I can’t find that tool in this version. F&O Participant Positioning shows end-of-day positions. An option chain or live put-call ratio needs a separate source.');
+ if(/^(?:where (?:is it|can i (?:see|find) (?:it|this))|how (?:do i|to) (?:use|open|find) (?:it|that)|take me there|show (?:me )?(?:the )?steps|open it|steps please)[?!. ]*$/.test(q)&&guides[prior.topic])return guide(prior.topic);
+ if(!/^(?:how (?:to|do i|can i) (?:find|use|open|check)|where|which tab)/.test(q)){
+  const stockValue=stockMath(q,c,prior);
+  if(stockValue)return stockValue;
+ }
+ const learning=concept(q);
+ if(learning)return learning;
+ const app=findGuide(q,prior.topic);
+ const readings=/(?:show|tell|give|list|compare|what|which|check|calculate).*(?:20[- ]?(?:day|trading|session).*?(?:return|change|performance)|best (?:stocks?|perform)|watchlist (?:leader|gain|perform)|my selected (?:stock|company).*price|breadth today|today.s breadth|ipo dates|prices? today|my (?:current |selected )?candle|(?:strongest|top|best|worst) sectors?)/.test(q)&&!/\b(?:where|steps|how to|how do i|how can i)\b/.test(q);
+ if(app&&!readings&&!/^(?:open ipos?|compare my watchlist|show (?:my )?(?:top|current|latest|upcoming|open|today|nifty|fii|silver price|gold price)|who |which stock|what is the (?:price|rate|value))/.test(q))return guide(app);
+ if(readings){const d=screen(q,c,prior);if(d)return d}
+ const result=calc(q,prior.calc);
+ if(result)return result;
+ const data=screen(q,c,prior);
+ if(data)return data;
+ if(app)return guide(app);
+ return null;
+}
+return {local,guides,guide,examples,normal};
+}
+const mm9Brain=mm9Assistant();
+
+const faEl=id=>document.getElementById(id);
+let financeChatHistory=[],chatGeneration=0,faPrevious={},faBusy=null,faIPO=()=>null;
+const faBanks={
+ guide:['Choose a topic for steps and a shortcut.',...Object.entries(mm9Brain.guides).map(([id,g])=>[g[0],id])],
+ math:['Pick an example, change the figures and tap Ask.',...Object.entries(mm9Brain.examples).map(([k,q],i)=>[['Monthly SIP','Target SIP','EMI','Flat loan','Fixed deposit','Lump sum','Simple interest','SWP','CAGR','Inflation','Share profit'][i],q]),['Percentage','What is 18% of ₹25,000?']],
+ data:['Answers use the latest readings available in the app.', ['My selected stock','What is my selected stock price?'],['Value of shares','What are 10 shares of my selected stock worth now?'],['Watchlist leaders','Which stocks in my watchlist are doing best today?'],['Nifty & Sensex','Nifty 50 and Sensex latest values'],['IPO dates','List open and upcoming IPOs'],['Gold & silver','Gold and silver prices today'],['Top sectors','Which sectors are strongest today?'],['Nifty breadth','Nifty breadth today'],['FII & DII','Show latest FII and DII positions'],['My candle','Explain my selected candle'],['20 sessions','Show my 20 trading day return']],
+ finance:['Start with a concept or ask in your own words.', ['SIP vs lump sum','What is the difference between SIP and lump sum?'],['NAV','What is NAV?'],['Emergency fund','What is an emergency fund?'],['India VIX','Explain India VIX'],['Insurance','How do term and health insurance differ?'],['Retirement','How can I plan retirement expenses with inflation?'],['EMI basics','What is EMI?'],['Fund risk','Explain mutual fund risk and diversification.']]
+};
+function faButton(parent,label,fn){
+ const el=document.createElement('button');el.type='button';el.textContent=label;el.addEventListener('click',fn);parent.appendChild(el);return el;
+}
+function faBank(name){
+ document.querySelectorAll('#faTopics [data-bank]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bank===name));
+ const wrap=faEl('faExamples');wrap.replaceChildren();
+ const [hint,...items]=faBanks[name],tip=document.createElement('div');tip.className='fa-tip';tip.textContent=hint;wrap.appendChild(tip);
+ for(const [label,x] of items)faButton(wrap,label,()=>{
+  if(name==='math')faDraft(x);
+  else if(name==='guide')quick('How do I use '+label+'?',mm9Brain.guide(x));
+  else quick(x);
+ });
+}
+function faJump(key){
+ if(!Object.hasOwn(mm9Brain.guides,key))return;
+ if(key==='ai'||key==='calc'){faBank(key==='ai'?'guide':'math');faEl('faTopics').scrollIntoView({block:'center'});return}
+ const tab=mm9Brain.guides[key][1].split(' → ')[0].toLowerCase();
+ document.querySelector('.tab[data-tab="'+tab+'"]')?.click();
+ if(tab==='radar')switchRadarView(key==='radar'?'overview':'watchlist');
+ if(tab==='markets')faEl(key==='ipo'?'ipoCalendarBtn':'ipoOverviewBtn').click();
+ if(key==='gold')openGoldDetail();
+ if(key==='silver')openSilverDetail();
+ if(key==='position')openPositioningDetail();
+ const target={watch:'mm9WatchlistPanel',lights:'mm9WatchlistPanel',speed:'mm9WatchlistPanel',stock:'watchSearch',pulse:'periodHelp',history:'historyTitle',chart:'trendTitle',candle:'periodHelp',report:'reportBox',breadth:'advVal',sector:'sectorFilter',version:'appInfoCard',rules:'mm9Regulations',alerts:'autoSwitch',source:'proxyStatus'};
+ const el=key==='support'?document.querySelector('.mm9-compliance-card'):faEl(target[key]);
+ requestAnimationFrame(()=>{
+  if(!document.getElementById(tab)?.classList.contains('active'))return;
+  const node=el?.closest('.card')||el;
+  const top=node?node.getBoundingClientRect().top+scrollY-document.querySelector('.topbar').offsetHeight-document.querySelector('.refreshbar').offsetHeight-10:0;
+  window.scrollTo({top:Math.max(top,0),behavior:'instant'});
+ });
+}
+function faContext(){
+ const pack=latestPulsePack?.symbol===selectedPulseSymbol?latestPulsePack:null;
+ const base={selectedSymbol:selectedPulseSymbol,selectedName:activeSymbolName(),timeframe:frameName(selectedFrame),marketSession:marketStatus(),quote:pack?.quote||null,
+  nifty:marketData.nifty,bankNifty:marketData.bank,sensex:marketData.sensex,vix:marketData.vix,giftNifty:marketData.gift,breadth:marketData.breadth,compare:mm9WatchMode,
+  sectors:(marketData.sectors||[]).map(s=>({name:s[0],pct:s[2]})),sectorStamp:faEl('sectorStamp')?.textContent,
+  cities:INDIAN_GOLD_CITIES,city:cityGold?.ok?cityGold:null,
+  gold:goldQuote?.kind==='india-daily-benchmark'?{date:goldQuote.publishedDate,rate24kInrPerGram:goldQuote.spot24kInrPerGram}:null,
+  silver:silverQuote?.kind==='india-daily-benchmark'?{date:silverQuote.publishedDate,priceInrPerGram:silverQuote.priceInrPerGram}:null,
+  candle:{pattern:faEl('candleInterpretation')?.querySelector('div')?.textContent,time:faEl('candleTime')?.textContent,meaning:faEl('candleInterpretation')?.querySelector('p')?.textContent}};
+ if(!pack||!['m15','m30','h1'].includes(selectedFrame))base.candle=null;
+ if(!base.quote&&selectedPulseSymbol==='^NSEI')base.quote=marketData.nifty;
+ try{base.recentCloses=selectedHistoricalRows().slice(-21).map(x=>({date:x.date,close:x.close}))}catch{}
+ try{base.list=mm9WatchRows(marketOpenNow()).rows.map(r=>{
+  const x=mm9WatchQuotes[r.sym];
+  return {sym:r.sym,day:r.day?.pct,tick:r.tick?.pct,price:x?.price,epoch:x?.epoch,pct:x?.pct,prev:x?.prev,high:x?.high,low:x?.low};
+ })}catch{}
+ if(posState?.date)base.position={date:posState.date,rows:POS_GROUPS.map(name=>({name,net:posState.current?.[name]?.future?.net,change:posNetChange(name,'future')})).filter(r=>Number.isFinite(r.net))};
+ try{base.ipos=faIPO()}catch{}
+ return base;
+}
+function faBubble(who,body){
+ const el=document.createElement('div');el.className='msg '+who;el.textContent=body;faEl('chat').appendChild(el);return el;
+}
+function faWelcome(){
+ const m=faBubble('bot',''),b=document.createElement('b');b.textContent='What would you like to do?';m.append(b,document.createTextNode('\nFind a tool, check a price or work through a calculation. You can change one detail in your next question.'));
+ const bar=document.createElement('div');bar.className='fa-cta';m.append(bar);
+ faButton(bar,'Show me around',()=>quick('How do I use the app?'));faButton(bar,'Try a SIP',()=>faDraft(mm9Brain.examples.sip));faButton(bar,'Find IPOs',()=>quick('Where is the IPO calendar?'));
+}
+function faResize(){const q=faEl('q');q.style.height='auto';q.style.height=Math.min(105,Math.max(43,q.scrollHeight+2))+'px'}
+function faDraft(x){faEl('q').value=x;faResize();faEl('q').focus()}
+function quick(x,reply=null){
+ if(faBusy||faEl('q').value.trim()){faEl('aiStatus').textContent=faBusy?'Wait for the answer or start a new chat.':'Send or clear your draft before picking a suggestion.';return}
+ faEl('q').value=x;askAI(reply);
+}
 function startNewFinanceChat(){
- chatGeneration++;financeChatHistory=[];
- const box=document.getElementById('chat');box.replaceChildren();
- const intro=document.createElement('div');intro.className='msg bot';intro.textContent='New conversation. Ask about markets, Indian gold/silver rates, a selected NSE stock, investments or finance concepts.';box.appendChild(intro);
- document.getElementById('aiStatus').textContent='New chat · previous conversation context cleared';
+ chatGeneration++;faBusy?.abort();faBusy=null;faPrevious={};financeChatHistory=[];
+ faEl('chat').replaceChildren();faEl('q').value='';faResize();faWelcome();faBank('guide');
+ faEl('askBtn').disabled=false;faEl('askBtn').textContent='Ask';faEl('aiStatus').textContent='New chat · Previous messages and inputs cleared';
 }
-function getAppAIContext(){
- const minimal={asOf:marketData.timestamp,marketSession:marketStatus(),selectedSymbol:selectedPulseSymbol,selectedName:activeSymbolName(),timeframe:selectedFrame,quote:latestPulsePack?.quote||null,
-  recentCloses:selectedHistoricalRows().slice(-5),nifty:marketData.nifty,bankNifty:marketData.bank,sensex:marketData.sensex,vix:marketData.vix,giftNifty:marketData.gift,
-  sectors:(marketData.sectors||[]).map(s=>({name:s[0],pct:s[2]})),
-  gold:goldQuote?.kind==='india-daily-benchmark'?{source:'India daily benchmark',date:goldQuote.publishedDate,rate24kInrPerGram:goldQuote.spot24kInrPerGram,rate22kInrPerGram:goldRateFor(GOLD_GRADES[2])}:null,
-  silver:silverQuote?.kind==='india-daily-benchmark'?{source:'India daily benchmark',date:silverQuote.publishedDate,priceInrPerGram:silverQuote.priceInrPerGram,priceInrPerKg:silverQuote.priceInrPerKg}:null};
- return minimal;
+function faShow(el,reply){
+ el.replaceChildren();
+ const label=document.createElement('div');label.className='fa-label';label.textContent=({math:'Calculation',learn:'Finance basics',guide:'App guide',data:'App readings',error:'Try again',model:'Finance AI'})[reply.kind]||'Finance AI';
+ el.append(label,document.createTextNode(reply.answer));
+ const actions=document.createElement('div');actions.className='fa-cta';
+ const key=reply.route;
+ if(Object.hasOwn(mm9Brain.guides,key))faButton(actions,'Open '+mm9Brain.guides[key][0]+' ›',()=>faJump(key));
+ if(reply.example)faButton(actions,'Try an example',()=>faDraft(reply.example));
+ if(reply.calc&&!reply.calc.pending&&reply.answer.includes(' · ')){
+  const k=reply.calc.k, copy={...reply.calc};
+  faButton(actions,'Show formula',()=>quick('Show the formula',mm9Brain.local('show formula',{},{calc:copy})));
+ }
+ if(reply.kind==='error')faButton(actions,'Retry',()=>quick(reply.retry));
+ for(const s of Array.isArray(reply.sources)?reply.sources.slice(0,3):[]){
+  try{const u=new URL(s.url);if(u.protocol!=='https:'||u.username||u.password)continue;
+   const a=document.createElement('a');a.textContent=u.hostname.replace(/^www\./,'')+' ↗';a.href=u.href;a.rel='noopener noreferrer';a.target='_blank';actions.append(a);
+  }catch{}
+ }
+ if(actions.childNodes.length)el.append(actions);
 }
-async function askAI(){
- const q=document.getElementById('q'),chat=document.getElementById('chat'),btn=document.getElementById('askBtn');
- const question=q.value.trim();if(!question||btn.disabled)return;
- const u=document.createElement('div');u.className='msg user';u.textContent=question;chat.appendChild(u);
- q.value='';btn.disabled=true;btn.textContent='Thinking…';const generation=chatGeneration;
- const wait=document.createElement('div');wait.className='msg bot';wait.textContent='Checking latest available app context…';chat.appendChild(wait);chat.scrollTop=chat.scrollHeight;
- const previous=financeChatHistory.slice(-8).map(x=>({role:x.role,content:x.content.slice(0,900)}));
+function faSendContext(question,c){
+ const info={};
+ if(/stock|company|ticker|selected|chart|market|candle|that price|this price|pulse|watching/i.test(question)){
+  for(const k of ['selectedSymbol','selectedName','timeframe','quote','candle','marketSession'])info[k]=c[k];
+  info.recentCloses=c.recentCloses?.slice(-5);
+ }
+ if(/ipos?|allotment|listing date/i.test(question)&&c.ipos)info.ipos={checked:c.ipos.checked,issues:c.ipos.issues.slice(0,10)};
+ if(/position|fii|dii|pro\b/i.test(question))info.position=c.position;
+ if(/market|vix|sensex|nifty|breadth|index/i.test(question))for(const k of ['nifty','bankNifty','sensex','vix','giftNifty','breadth'])info[k]=c[k];
+ return info;
+}
+async function askAI(ready=null){
+ const chat=faEl('chat'),btn=faEl('askBtn'),q=faEl('q'),question=q.value.trim();
+ if(!question||faBusy||question.length>2000)return;
+ const generation=chatGeneration,ctrl=new AbortController();faBusy=ctrl;
+ faBubble('user',question);q.value='';faResize();btn.disabled=true;btn.textContent='…';
+ const wait=faBubble('bot','Checking your question…');chat.scrollTop=chat.scrollHeight;
+ const timeout=setTimeout(()=>ctrl.abort(),30000);
  try{
-  if(!API_BASE)throw Error('Market service not configured.');
-  const response=await fetch(`${API_BASE}/api/ask`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,history:previous,appContext:getAppAIContext()})});
-  const j=await response.json();if(!response.ok||!j.ok)throw Error(j.error||'Finance AI not available');
+  let context={};try{context=faContext()}catch{}
+  let reply=ready||mm9Brain.local(question,context,faPrevious);
+  if(!reply){
+   faEl('aiStatus').textContent='Looking into your question…';
+   const previous=financeChatHistory.slice(-8).map(m=>({role:m.role,content:m.content.slice(0,1000)}));
+   const response=await fetch(API_BASE+'/api/ask',{method:'POST',cache:'no-store',signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({question,history:previous,appContext:faSendContext(question,context),client:'5.3.9'})});
+   const data=await response.json();
+   if(!response.ok||!data.ok||typeof data.answer!=='string'||!data.answer.trim())throw Error('unavailable');
+   reply={...data,kind:data.kind||'model'};
+  }
   if(generation!==chatGeneration)return;
-  const answer=String(j.answer||'No verified answer available.');wait.textContent=answer;
-  financeChatHistory.push({role:'user',content:question},{role:'assistant',content:answer});financeChatHistory=financeChatHistory.slice(-12);
-  if(j.sources?.length){const div=document.createElement('div');div.className='ss';div.textContent='Sources: ';
-    j.sources.slice(0,3).forEach(x=>{if(!/^https:\/\//.test(x.url))return;const a=document.createElement('a');a.href=x.url;a.textContent=x.title||'Source';a.target='_blank';a.rel='noopener noreferrer';div.appendChild(a);div.appendChild(document.createTextNode(' · '))});chat.appendChild(div)}
-  document.getElementById('aiStatus').textContent=`AI · ${j.model||'Verified app data'} · ${j.dataDate||'latest available context'}${j.webSearchUsed?' · web context':''}`;
- }catch(e){if(generation===chatGeneration){wait.textContent=`I couldn't verify that answer: ${e.message}`;document.getElementById('aiStatus').textContent='Data/service unavailable; no price was fabricated.'}}
- finally{if(generation===chatGeneration){btn.disabled=false;btn.textContent='Ask';chat.scrollTop=chat.scrollHeight}}
+  faShow(wait,reply);
+  financeChatHistory.push({role:'user',content:question},{role:'assistant',content:reply.answer});financeChatHistory=financeChatHistory.slice(-10);
+  faPrevious={topic:reply.topic||reply.route,calc:reply.calc,metal:reply.metal,issue:reply.issue,index:reply.index,symbol:reply.symbol,holding:reply.holding};
+  faEl('aiStatus').textContent=({math:'Calculated on this device · You can change an input',guide:'Tap the shortcut to open the tool',data:'From available app data · Check the date',learn:'Ask a follow-up for more detail'})[reply.kind]||(reply.webSearchUsed?'Online answer · Check linked sources':'Ask a follow-up or start a new chat');
+ }catch(err){
+  if(generation!==chatGeneration)return;
+  faShow(wait,{kind:'error',answer:'I couldn’t get an online answer. Try again or use App guide and Calculate here.',retry:question});
+  faEl('aiStatus').textContent=ctrl.signal.aborted?'The request timed out.':'Online answers are temporarily unavailable.';
+ }finally{
+  clearTimeout(timeout);
+  if(generation===chatGeneration){
+   faBusy=null;btn.disabled=false;btn.textContent='Ask';
+   chat.scrollTop=wait.offsetHeight>chat.clientHeight-20?chat.scrollTop+wait.getBoundingClientRect().top-chat.getBoundingClientRect().top-10:chat.scrollHeight;
+   if(ready||document.activeElement?.closest('#faTopics'))document.querySelector('.fa-wrap').scrollIntoView({block:'nearest'});
+  }
+ }
 }
+faEl('faForm').addEventListener('submit',e=>{e.preventDefault();askAI()});
+faEl('q').addEventListener('input',faResize);
+faEl('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();askAI()}});
+document.querySelectorAll('[data-bank]').forEach(b=>b.addEventListener('click',()=>faBank(b.dataset.bank)));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelector('.app').classList.toggle('fa-show',b.dataset.tab==='ai');
+ if(b.dataset.tab==='ai'){faResize();faEl('chat').scrollTop=faEl('chat').scrollHeight;}
+}));
+faWelcome();faBank('guide');faEl('aiStatus').textContent='Online answers can use recent chat. Leave out private details.';
+
 function watchReportDetails(){
  if(selectedPulseSymbol==='^NSEI')return 'Watchlist: Broad Indian market (Nifty 50).';
  const pack=pulseDataBySymbol[selectedPulseSymbol]||latestPulsePack;
@@ -4072,5 +4746,213 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="shareMarketReportWhatsApp()">Open WhatsApp</button><button class="btn soft" onclick="closeReportShare()">Cancel</button></div>
   </div>
 </div>
+<script id="ipoSeed" type="application/json">{"schema":1,"checked":"2026-12-25","issues":[{"symbol":"OSWALCAB","name":"Oswal Cables","segment":"Mainboard","exchange":"NSE & BSE","low":100,"high":106,"lot":141,"minLots":1,"crore":435,"split":"₹300 cr in new shares and ₹135 cr from selling shareholders","sector":"Power cables and conductors","registrar":"MUFG Intime India","url":"https://zerodha.com/ipo/440848/oswal-cables","document":"https://oswalcables.com/wp-content/uploads/2026/12/RHP.pdf","documentLabel":"Prospectus","opens":"2026-12-28","closes":"2026-12-30","allotment":"2026-12-31","unblocking":"2027-01-01","credit":"2027-01-01","listing":"2027-01-04"},{"symbol":"SRMFOOD","name":"Shriram Food Industry","segment":"Mainboard","exchange":"NSE & BSE","low":52,"high":57,"lot":260,"minLots":1,"crore":150.43,"split":"₹120.79 cr in new shares and ₹29.64 cr from selling shareholders","sector":"Rice processing and exports","registrar":"MUFG Intime India","url":"https://zerodha.com/ipo/466093/shriram-food-industry","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/shriram-food-industry-limited-red-herring-prospectus_106436.html","documentLabel":"SEBI filing","opens":"2026-12-28","closes":"2026-12-30","allotment":"2026-12-31","unblocking":"2027-01-01","credit":"2027-01-01","listing":"2027-01-04"},{"symbol":"TRANSTECH","name":"Transline Technologies","segment":"Mainboard","exchange":"NSE & BSE","low":252,"high":265,"lot":56,"minLots":1,"crore":429.07,"split":"Offer for sale only. The company receives no proceeds.","sector":"Video surveillance and biometrics","registrar":"Bigshare Services","url":"https://zerodha.com/ipo/440628/transline-technologies","document":"https://translineindia.com/documents/ipo-documents/rhp.pdf","documentLabel":"Prospectus","opens":"2026-12-28","closes":"2026-12-30","allotment":"2026-12-31","unblocking":"2027-01-01","credit":"2027-01-01","listing":"2027-01-04"},{"symbol":"CONCEPTIA","name":"Conceptia Technologies","segment":"SME","exchange":"NSE SME","low":77,"high":81,"lot":1600,"minLots":2,"crore":21.07,"split":"New shares only","sector":"Engineering design software and services","registrar":"Integrated Registry Management Services","url":"https://zerodha.com/ipo/465842/conceptia-technologies","document":"https://www.conceptia.in/wp-content/uploads/2026/12/Conceptia_RHP-19122026.pdf","documentLabel":"Prospectus","opens":"2026-12-28","closes":"2026-12-30","allotment":"2026-12-31","unblocking":"2027-01-01","credit":"2027-01-01","listing":"2027-01-04"},{"symbol":"UTAZZO","name":"Utazzo Services","segment":"SME","exchange":"BSE SME","low":63,"high":63,"lot":2000,"minLots":2,"crore":17.49,"split":"New shares only","sector":"Holiday packages and business travel","registrar":"MAS Services","url":"https://zerodha.com/ipo/466110/utazzo-services","document":"https://www.etnownews.com/markets/ipo/utazzo-services-ltd-ipodetail-71321","documentLabel":"Issue details","opens":"2026-12-28","closes":"2026-12-30","allotment":"2026-12-31","unblocking":"2027-01-01","credit":"2027-01-01","listing":"2027-01-04"}]}</script>
+<script>
+/* Equity offers. The saved list works without network access. */
+(()=>{
+ 'use strict';
+ const by=id=>document.getElementById(id);
+ const embedded=JSON.parse(by('ipoSeed').textContent);
+ const app=document.querySelector('.app'), panel=by('ipoPanel'), query=by('ipoQuery'), board=by('ipoBoard');
+ const digits=n=>Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+ const money=n=>'₹'+digits(n);
+ const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const clock=()=>new Date(Date.now()+19800000).toISOString();
+ const human=(day,format='long')=>new Date(day+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:format==='short'?undefined:'numeric',weekday:format==='group'?'short':undefined});
+ const isDay=s=>typeof s==='string' && /^20\d\d-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
+ const key='mm9.ipo.1:'+location.pathname.replace(/index\.html$/,'');
+ const trusted=new Set(['zerodha.com','www.sebi.gov.in','translineindia.com','www.conceptia.in','oswalcables.com','www.etnownews.com','www.nseindia.in','www.nseindia.com','www.bseindia.com']);
+ const safeUrl=value=>{try{const u=new URL(value);return u.protocol==='https:'&&trusted.has(u.hostname)&&!u.username&&!u.password&&!u.port}catch{return false}};
+ const positive=n=>Number.isFinite(n)&&n>0&&n<=100000000;
+ function valid(data){
+  if(data?.schema!==1 || !isDay(data.checked)||data.checked>clock().slice(0,10)||!Array.isArray(data.issues)||data.issues.length>300)return false;
+  const seen=new Set();
+  for(const r of data.issues){
+   if(!r||typeof r.name!=='string'||!r.name.trim()||r.name.length>130||typeof r.symbol!=='string'||!/^[-A-Z0-9.&_]{1,30}$/.test(r.symbol)||seen.has(r.symbol))return false;
+   seen.add(r.symbol);
+   if(!['SME','Mainboard'].includes(r.segment)||!isDay(r.opens)||!isDay(r.closes)||r.closes<r.opens)return false;
+   for(const f of ['allotment','unblocking','credit','listing'])if(r[f]!=null&&(!isDay(r[f])||r[f]<r.closes||r.listing&&r[f]>r.listing))return false;
+   if(!safeUrl(r.url)||r.document&&!safeUrl(r.document))return false;
+   if((r.low!=null||r.high!=null)&&(!positive(r.low)||!positive(r.high)||r.high<r.low))return false;
+   if(r.lot!=null&&(!positive(r.lot)||!Number.isInteger(r.lot))||r.minLots!=null&&(!Number.isInteger(r.minLots)||r.minLots<1||r.minLots>50))return false;
+   if(r.crore!=null&&!positive(r.crore))return false;
+   if(['sector','exchange','registrar','split','documentLabel'].some(f=>r[f]!=null&&(typeof r[f]!=='string'||r[f].length>250)))return false;
+  }
+  return true;
+ }
+ let data=embedded, stage='all', busy=false,lastCheck=0,failed=false,lastKey='',noticeTimer;
+ try{const saved=JSON.parse(localStorage.getItem(key));if(valid(saved)&&saved.checked>=data.checked)data=saved}catch{}
+ function phase(r,instant){
+  const day=instant.slice(0,10),time=instant.slice(11,16);
+  if(day<r.opens || (day===r.opens && time<'10:00'))return 'upcoming';
+  if(day<r.closes || (day===r.closes && time<(r.segment==='SME'?'16:00':'17:00')))return 'open';
+  if(r.listing&&day<=r.listing)return 'wait';
+  return 'past';
+ }
+ function price(r){return !r.high?'Pending':r.high===r.low?money(r.high):money(r.low)+'–'+money(r.high)}
+ const link=(href,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+escape(href)+'">'+escape(label)+' ↗</a>';
+ const fact=(k,v,wide=false)=>v?'<div'+(wide?' class="wide"':'')+'><dt>'+k+'</dt><dd>'+escape(v)+'</dd></div>':'';
+ function card(r,instant){
+  const state=phase(r,instant),today=instant.slice(0,10), shares=(r.lot||0)*(r.minLots||0), cost=shares&&r.high?money(shares*r.high):'Pending';
+  const fixed=r.low&&r.low===r.high;
+  const label=state==='wait'?'Bidding closed':state==='open'?(today===r.closes?'Closes today':'Open'):(r.opens===today?'Opens today':'Upcoming');
+  const dateLabel=state==='wait'?'Listing '+human(r.listing,'short'):human(r.opens,'short')+' – '+human(r.closes,'short');
+  const timeline=[['Opens',r.opens],['Closes',r.closes],['Allotment',r.allotment],['Refunds / unblocking',r.unblocking],['Shares credited',r.credit],['Listing',r.listing]];
+  const segment=r.segment==='SME';
+  const minText=shares?digits(r.minLots)+' lot'+(r.minLots===1?'':'s')+' · '+digits(shares)+' shares':'Lot details pending';
+  return `<details class="ipo-offer" data-code="${r.symbol}">
+   <summary>
+    <span class="ipo-title"><span>${escape(r.name)}</span><span class="ipo-tag${segment?' sme':''}">${r.segment}</span></span>
+    <span class="ipo-symbol">${escape(r.symbol)}${r.exchange?' &nbsp;·&nbsp; '+escape(r.exchange):''}</span>
+    <span class="ipo-price"><span><small>${fixed?'Fixed price':'Price band'}</small><b>${price(r)}</b></span><span><small>Shares / lot</small><b>${r.lot?digits(r.lot):'Pending'}</b></span><span><small>Min. bid${fixed?'':' at cap'}</small><b>${cost}</b></span></span>
+    <span class="ipo-actions"><span class="ipo-state ${state}">${label} · ${dateLabel}</span><span>Details <i aria-hidden="true"></i></span></span>
+   </summary>
+   <div class="ipo-body">
+    <div class="ipo-calc"><span><small>${segment?'Individual minimum':'Retail minimum'}</small>${minText}</span><strong>${cost}</strong></div>
+    ${shares&&r.high?'<p class="ipo-note">'+digits(shares)+' shares × '+money(r.high)+(fixed?' per share':' at the upper price')+'.</p>':''}
+    <dl class="ipo-facts">${fact('Business',r.sector)}${fact('Issue size',r.crore?money(r.crore)+' crore':null)}${fact('Offer structure',r.split,true)}${fact('Registrar',r.registrar,true)}</dl>
+    <div class="ipo-timeline"><h4>Issue schedule</h4>${timeline.map(([l,d])=>'<div class="ipo-row"><span>'+l+'</span><b>'+(d?human(d):'Pending')+'</b></div>').join('')}<p class="ipo-note">Dates after bidding closes are tentative.</p></div>
+    <div class="ipo-links">${link(r.url,'Schedule')}${r.document?link(r.document,r.documentLabel||'Filing'):''}<button type="button" data-dates="${r.symbol}">Save dates</button></div>
+   </div>
+  </details>`;
+ }
+ // A portable all-day calendar avoids changing the date in a different time zone.
+ function saveDates(r){
+  const events=[['Opens',r.opens],['Closes',r.closes],['Allotment (tentative)',r.allotment],['Listing (tentative)',r.listing]];
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const iso=d=>d.replace(/-/g,'');
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MoneyMantra 9//Equity IPOs//EN','CALSCALE:GREGORIAN'];
+  events.forEach(([title,d],i)=>{
+   if(!d)return;
+   const end=new Date(Date.parse(d)+86400000).toISOString().slice(0,10);
+   lines.push('BEGIN:VEVENT','UID:'+r.symbol+'-'+r.opens+'-'+i+'@moneymantra9','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+iso(d),'DTEND;VALUE=DATE:'+iso(end),'SUMMARY:'+r.symbol+' IPO - '+title,'END:VEVENT');
+  });
+  lines.push('END:VCALENDAR','');
+  const a=document.createElement('a');a.download=r.symbol+'-IPO.ics';a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ }
+ function render(){
+  const time=clock(),today=time.slice(0,10),q=query.value.trim().toLowerCase();
+  lastKey=time.slice(0,16);
+  by('ipoToday').textContent=human(today,'group');
+  by('ipoChecked').textContent='Data as of '+human(data.checked);
+  const warning=by('ipoAlert');
+  const old=today>data.checked;
+  warning.textContent=(failed?'Could not refresh. ':'')+(old||failed?'Showing saved dates. Check the exchange for new offers or changes.':'');
+  warning.hidden=!warning.textContent;
+  const matches=data.issues.filter(r=>(!board.value||r.segment===board.value)&&(!q||[r.symbol,r.name].join(' ').toLowerCase().includes(q)));
+  const active=matches.filter(r=>['upcoming','open'].includes(phase(r,time)));
+  const waiting=matches.filter(r=>phase(r,time)==='wait').sort((a,b)=>a.listing.localeCompare(b.listing)||a.name.localeCompare(b.name));
+  const rows=active.filter(r=>stage==='all'||phase(r,time)===stage);
+  const count=active.filter(r=>phase(r,time)==='open').length;
+  const counts={all:active.length,open:count,upcoming:active.length-count};
+  for(const el of by('ipoFilters').querySelectorAll('button')){
+   el.querySelector('span').textContent=counts[el.dataset.stage];el.setAttribute('aria-pressed',el.dataset.stage===stage);
+  }
+  const onScreen=by('ipoResults');
+  const expanded=new Set([...onScreen.querySelectorAll('details[open]')].map(d=>d.dataset.code));
+  const wasFocused=onScreen.contains(document.activeElement)?document.activeElement:null;
+  const focusCode=wasFocused?.closest('[data-code]')?.dataset.code;
+  const focusIndex=focusCode?[...wasFocused.closest('[data-code]').querySelectorAll('summary,a,button')].indexOf(wasFocused):-1;
+  let html='';
+  const filter=board.value||q;
+  by('ipoSummary').textContent=!rows.length?'':stage==='all'&&!count&&!filter?(old?'No open offers in this saved calendar.':'No offers are open right now.'):rows.length+' offer'+(rows.length===1?'':'s')+' · Select a company for dates and details.';
+  for(const [kind,field,title] of [['open','closes','Closes'],['upcoming','opens','Opens']]){
+   const groups=new Map();
+   rows.filter(r=>phase(r,time)===kind).sort((a,b)=>a[field].localeCompare(b[field])||a.segment.localeCompare(b.segment)||a.name.localeCompare(b.name)).forEach(r=>{
+    if(!groups.has(r[field]))groups.set(r[field],[]);groups.get(r[field]).push(r);
+   });
+   for(const [day,offers] of groups){
+    html+='<h3 class="ipo-date">'+title+' '+human(day,'group')+'<span>'+offers.length+' IPO'+(offers.length===1?'':'s')+'</span></h3><div class="ipo-list">'+offers.map(r=>card(r,time)).join('')+'</div>';
+   }
+  }
+  if(!rows.length){
+   const msg=filter?'No offers match these filters.':stage==='open'?'No open offers in this calendar.':stage==='upcoming'?'No upcoming offers with confirmed dates in this calendar.':'No open or upcoming offers in this calendar.';
+   html+='<div class="ipo-empty">'+msg+(filter||stage!=='all'?'<div class="ipo-links"><button type="button" id="ipoClear">Show all offers</button></div>':' See the exchanges below for the latest announcements.')+'</div>';
+  }
+  if(stage==='all'&&waiting.length)html+='<details class="ipo-wait" data-code="pending"'+(!rows.length?' open':'')+'><summary>Closed · Scheduled listings ('+waiting.length+')</summary><div class="ipo-list">'+waiting.map(r=>card(r,time)).join('')+'</div></details>';
+  onScreen.innerHTML=html;
+  for(const d of onScreen.querySelectorAll('details')){
+   if(expanded.has(d.dataset.code))d.open=true;
+   if(d.dataset.code===focusCode&&focusIndex>=0)d.querySelectorAll('summary,a,button')[focusIndex]?.focus({preventScroll:true});
+  }
+ }
+ faIPO=()=>{
+  const now=clock();
+  return {checked:data.checked,stale:failed||data.checked<now.slice(0,10),issues:data.issues.map(r=>({
+   name:r.name,symbol:r.symbol,segment:r.segment,opens:r.opens,closes:r.closes,allotment:r.allotment,listing:r.listing,low:r.low,high:r.high,lot:r.lot,minLots:r.minLots,state:phase(r,now)
+  })).filter(r=>r.state!=='past')};
+ };
+ const visible=()=>!panel.hidden && by('markets').classList.contains('active');
+ async function read(url){
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),7000);
+  try{
+   const res=await fetch(url,{cache:'no-store',signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!res.ok)throw Error('No calendar');
+   const x=await res.json();if(!valid(x))throw Error('Invalid calendar');return x;
+  }finally{clearTimeout(timer)}
+ }
+ async function check(manual=false){
+  if(busy||!visible()||(!manual&&lastCheck&&Date.now()-lastCheck<(failed?300000:10800000)))return;
+  lastCheck=Date.now();
+  if(!/^https?:$/.test(location.protocol)){by('ipoRefresh').hidden=true;return}
+  busy=true;const btn=by('ipoRefresh');
+  const label=btn.lastChild;clearTimeout(noticeTimer);
+  if(manual)label.textContent='Checking…';btn.disabled=true;btn.setAttribute('aria-busy','true');
+  const urls=['./ipo-calendar.json'];
+  if(location.hostname==='pranavgangurde-mm9.github.io' && location.pathname.startsWith('/moneymantra9-market-intelligence/')){
+   urls.push('https://raw.githubusercontent.com/pranavgangurde-mm9/moneymantra9-market-intelligence/main/ipo-calendar.json');
+  }
+  try{
+   const results=await Promise.allSettled(urls.map(read));
+   const before=JSON.stringify(data);
+   failed=true;
+   for(const r of results)if(r.status==='fulfilled'&&r.value.checked>=data.checked){data=r.value;failed=false}
+   if(before!==JSON.stringify(data)){
+    try{localStorage.setItem(key,JSON.stringify(data))}catch{}
+   }
+   if(visible())render();
+  }finally{
+   busy=false;btn.disabled=false;btn.removeAttribute('aria-busy');
+   if(manual&&!failed){label.textContent='Checked';noticeTimer=setTimeout(()=>{label.textContent='Refresh'},2500)}
+   else label.textContent='Refresh';
+  }
+ }
+ by('ipoFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-stage]');if(b){stage=b.dataset.stage;render()}});
+ board.addEventListener('change',render);query.addEventListener('input',render);
+ by('ipoResults').addEventListener('click',e=>{
+  const btn=e.target.closest('button');if(!btn)return;
+  if(btn.id==='ipoClear'){stage='all';board.value='';query.value='';render();by('ipoFilters').querySelector('button').focus()}
+  else if(btn.dataset.dates){const issue=data.issues.find(r=>r.symbol===btn.dataset.dates);if(issue)saveDates(issue)}
+ });
+ by('ipoRefresh').addEventListener('click',()=>check(true));
+ function sync(){
+  app.classList.toggle('mm9-ipo',visible());
+  if(visible()){render();check()}
+ }
+ function select(on){
+  panel.hidden=!on;by('ipoOverview').hidden=on;
+  for(const [btn,pressed] of [[by('ipoCalendarBtn'),on],[by('ipoOverviewBtn'),!on]]){
+   btn.classList.toggle('active',pressed);btn.setAttribute('aria-pressed',pressed);
+  }
+  sync();
+ }
+ by('ipoCalendarBtn').addEventListener('click',()=>select(true));
+ by('ipoOverviewBtn').addEventListener('click',()=>select(false));
+ document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',sync));
+ function tick(){
+  if(document.hidden||!visible())return;
+  const now=clock().slice(0,16);
+  if(lastKey!==now){
+   const newDay=lastKey.slice(0,10)!==now.slice(0,10);
+   if(newDay)lastCheck=0;
+   if(newDay||data.issues.some(r=>phase(r,lastKey)!==phase(r,now)))render();
+   else lastKey=now;
+  }
+  check();
+ }
+ setInterval(tick,15000);document.addEventListener('visibilitychange',tick);window.addEventListener('online',()=>check(true));
+})();
+</script>
 </body>
 </html>

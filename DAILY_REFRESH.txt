@@ -1,0 +1,59 @@
+Optional daily IPO refresh for your existing GitHub Pages site
+==============================================================
+Install this only if you want the calendar to be updated automatically.
+The three website files run without it. Nothing in this archive runs on
+GitHub until you put it there. No paid feed, private token or Cloudflare
+change is needed. GitHub account limits and repository rules still apply.
+
+1. First upload the website files described in START_HERE.txt.
+2. Open the repository on GitHub. On main, choose Add file > Create new file.
+   Use this full path as the filename
+   tools/update_ipos.py
+   Paste the entire matching Python file from Optional_Daily_Refresh/tools/
+   and commit it.
+3. Create a second file in the same way using the path
+   .github/workflows/ipo-calendar.yml
+   Paste the matching YAML from Optional_Daily_Refresh/.github/workflows/
+   and commit it. If the .github folder is hidden, show hidden files.
+   These paths are relative to the repository root. Do not include the
+   Optional_Daily_Refresh folder name in either path.
+4. Open Actions > Refresh IPO calendar. Run workflow on main. Open the run
+   to check the result. The calendar job must be allowed to commit the JSON
+   to main. If branch rules prevent this, leave them in place and use the
+   manual method. No change is committed if the data is identical.
+5. Confirm the checked date in ipo-calendar.json on main and open
+   Markets > IPO calendar > Refresh. Normal schedule is 07:47 IST daily.
+   GitHub can start a run later. Check the date in the app after a run.
+   To stop, use Actions > Refresh IPO calendar > … > Disable workflow.
+
+Data and recovery
+-----------------
+The optional script reads Zerodha's public IPO schedule and individual
+issue pages, checking dates across both. It includes dated Mainboard and
+SME offers only. It retains verified information on existing offers when
+applicable. Some new offers may lack business, exchange, registrar, offer
+split, price, lot or listing details until published or added manually.
+The source schedule link remains available. Issue terms can change.
+Verify unusual details using the linked exchange or prospectus.
+
+If the source is unavailable, the format changes, or a previously announced
+offer disappears early, the workflow can stop to avoid replacing the last
+list. Review the run and verify any changes before correcting the JSON.
+If updating manually, keep checked at the actual verification date.
+
+A scheduled commit can leave GitHub Pages serving an older file. On the
+original public site the app checks the root JSON as well as the public
+main branch, and keeps the newest valid checked date. This is configured
+only for pranavgangurde-mm9.github.io/moneymantra9-market-intelligence/.
+Other hosts use the adjacent JSON. For a custom domain or a renamed
+repository, update the site-specific address in index.html if needed.
+
+Sources
+-------
+https://zerodha.com/ipo/
+https://www.nseindia.in/market-data/all-upcoming-issues-ipo
+https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx?id=1&Type=p
+https://www.sebi.gov.in/Curation_Links_for_Securities_Market_Data.html
+https://nsearchives.nseindia.com/content/circulars/IPO68604.pdf
+https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax

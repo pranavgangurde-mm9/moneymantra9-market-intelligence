@@ -1,31 +1,33 @@
-MoneyMantra 9 Market Intelligence 5.3.7
-Local verification with simulated market data
-
-82 Watchlist checks passed in WebKit. They cover ranking by percentage,
-gains and losses, unchanged prices, ties, close percentages, a changing
-leader, opposite daily and latest moves, and the three sort options.
-The checks also cover missing quotes, older quotes, duplicate timestamps,
-session changes, saved lists, the 16-stock limit, adding and removing
-stocks, opening Home, keyboard focus, automatic checks and App Info.
-
-The default was 15 seconds. With 5s selected and 16 stocks visible, the
-browser made one batch request at each of 5.001, 10.002 and 15.006 seconds
-in a timed run with simulated responses. Other tests covered saved speeds,
-the return to 15s, hidden and paused states, manual checks, a slow request,
-switching to other views and the closed-market interval. The Worker tests
-checked separate cache entries and the shorter cache duration in fast mode.
-
-Both compact and expanded views were checked with 16 stocks at widths of
-320, 360, 390, 430, 529, 530, 650, 700, 768, 1024 and 1280 pixels.
-The Watchlist had no horizontal overflow at those widths. At 390 pixels,
-compact cards were 109 pixels tall in the test. Long names, large prices
-and text settings can change card height.
-
-27 checks passed for the bundled Worker in Node. The app displayed test
-responses from both the bundled 5.3.7 Worker and the older Worker shipped
-with 5.3.4. The tests covered successful and missing quotes together
-and a stock moving up for the day and down on the most recent update.
-
-The app, service worker and Worker passed JavaScript syntax checks.
-No simulated quotes were added to the release. These local tests do not
-verify live market data, actual provider latency or Cloudflare settings.
+Local release checks • MoneyMantra 9 • 5.3.9
+=============================================
+• 145 assistant and Worker checks passed in Node. Tested the 26 guide
+  topics, missing inputs, calculation examples and follow-ups, unavailable
+  and dated data, estimated share values and P&L, history limits, model
+  selection, simulated fallback and citation handling. The online model
+  and quote examples used local test responses.
+• 60 Finance AI interface checks passed in WebKit. Tested all shortcuts,
+  examples, input changes, New chat during an outstanding reply, handling
+  of an offline request, safe text and linked sources. Checked the four
+  suggestion groups at 320, 360, 390, 430, 700 and 1,280 pixels.
+• 34 IPO checks in WebKit using a simulated Indian clock and local test
+  responses. Tested navigation, date grouping, company and symbol search,
+  both boards, minimum bid totals for all five offers, calendar export
+  contents, offline handling, older and invalid feeds, and the version.
+• Tested offer windows before opening, at 10 am, at the SME and retail
+  closing thresholds, on listing day and at midnight after listing.
+• Checked narrow and wide screens from 320 to 1,280 px. Both collapsed
+  and expanded views passed horizontal overflow checks at all 12 widths.
+• 82 Watchlist regression checks and 27 local Worker checks passed.
+• Optional refresh parser tested using reconstructed examples of the
+  published schedule and issue terms. Checked cross-year dates, existing
+  and new offers, unconfirmed dates, incomplete responses, incorrect
+  prices, conflicting dates and unsafe source addresses. Workflow YAML
+  parsed locally. No GitHub Actions job or live publisher fetch from a
+  GitHub runner was run. Source accessibility and future markup may vary.
+• The website and Worker have not been deployed. Model output quality,
+  search availability, provider charges and current market data require
+  live checks in your account. Tests used local fixtures and browser
+  simulation. The preview images are illustrations of the interface.
+  The included IPO seed retains the 25 December 2026 verification date.
+  No account secrets, private Cloudflare settings or personal watchlists
+  are included. See START_HERE.txt for live verification steps.
