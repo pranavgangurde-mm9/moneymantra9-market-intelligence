@@ -1,5 +1,5 @@
 /* MoneyMantra 9 Market Intelligence: website navigation reliability hotfix */
-const CACHE_NAME = 'mm9-static-assets-20261222-r537-watchlist-refresh';
+const CACHE_NAME = 'mm9-static-assets-20261226-r5310-install';
 const STATIC_ASSETS = ['./brand-logo.png','./icon-192.png','./icon-512.png','./manifest.json'];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
@@ -24,9 +24,15 @@ self.addEventListener('fetch',event=>{
   if(req.method!=='GET') return;
   const url=new URL(req.url);
   if(url.origin!==self.location.origin)return;
-  // Let browser directly load all HTML pages, navigation, APIs and configuration.
-  // This prevents stale policy pages and confusing never-ending page loads.
-  if(req.mode==='navigate' || req.destination==='document' || /\.html$/i.test(url.pathname) || /\.(?:js|json)$/i.test(url.pathname))return;
+  // Revalidate only the app entry. Never cache market data or HTML here.
+  if(req.mode==='navigate'){
+    const root=new URL('./',self.registration.scope);
+    if(url.pathname===root.pathname||url.pathname===root.pathname+'index.html'){
+      event.respondWith(fetch(req,{cache:'no-cache'}));
+    }
+    return;
+  }
+  if(req.destination==='document' || /\.html$/i.test(url.pathname) || /\.(?:js|json)$/i.test(url.pathname))return;
   if(!STATIC_ASSETS.some(path=>url.pathname.endsWith(path.slice(1))))return;
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE_NAME);
