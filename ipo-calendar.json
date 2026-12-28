@@ -2,38 +2,38 @@
   "schema": 1,
   "enhanced": true,
   "checked": "2026-12-28",
-  "checkedAt": "2026-12-28T15:12:23+05:30",
-  "updatedAt": "2026-12-28T15:12:23+05:30",
+  "checkedAt": "2026-12-28T15:21:36+05:30",
+  "updatedAt": "2026-12-28T15:21:36+05:30",
   "sources": {
     "schedule": {
       "state": "ok",
       "label": "Zerodha schedule",
       "url": "https://zerodha.com/ipo/",
-      "checkedAt": "2026-12-28T15:12:23+05:30"
+      "checkedAt": "2026-12-28T15:21:36+05:30"
     },
     "filings": {
       "state": "ok",
       "label": "SEBI draft filings",
       "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&smid=10&ssid=15",
-      "checkedAt": "2026-12-28T15:12:23+05:30"
+      "checkedAt": "2026-12-28T15:21:36+05:30"
     },
     "bseNotices": {
       "state": "ok",
       "label": "BSE notice index (TBTflow)",
       "url": "https://tbtflow.com/circulars/bse",
-      "checkedAt": "2026-12-28T15:12:23+05:30"
+      "checkedAt": "2026-12-28T15:21:36+05:30"
     },
     "nseNotices": {
       "state": "ok",
       "label": "NSE notice index (TBTflow)",
       "url": "https://tbtflow.com/circulars/nse",
-      "checkedAt": "2026-12-28T15:12:23+05:30"
+      "checkedAt": "2026-12-28T15:21:36+05:30"
     },
     "nseIssues": {
       "state": "unavailable",
       "label": "NSE direct issue feed",
       "url": "https://www.nseindia.in/api/ipo-current-issue",
-      "checkedAt": "2026-12-28T15:12:23+05:30"
+      "checkedAt": "2026-12-28T15:21:36+05:30"
     }
   },
   "issues": [
@@ -313,11 +313,11 @@
       "low": 512.0,
       "high": 539.0,
       "biddingClosed": true,
+      "lot": 27,
+      "minLots": 1,
       "allotment": "2026-12-23",
       "unblocking": "2026-12-24",
       "credit": "2026-12-24",
-      "lot": 27,
-      "minLots": 1,
       "detailChecked": "2026-12-28"
     },
     {
@@ -333,11 +333,11 @@
       "low": 71.0,
       "high": 75.0,
       "biddingClosed": true,
+      "lot": 1600,
+      "minLots": 2,
       "allotment": "2026-12-23",
       "unblocking": "2026-12-24",
       "credit": "2026-12-24",
-      "lot": 1600,
-      "minLots": 2,
       "detailChecked": "2026-12-28"
     },
     {
@@ -353,11 +353,11 @@
       "low": 102.0,
       "high": 108.0,
       "biddingClosed": true,
+      "lot": 1200,
+      "minLots": 2,
       "allotment": "2026-12-24",
       "unblocking": "2026-12-28",
       "credit": "2026-12-28",
-      "lot": 1200,
-      "minLots": 2,
       "detailChecked": "2026-12-28"
     },
     {
@@ -373,11 +373,11 @@
       "low": 68.0,
       "high": 72.0,
       "biddingClosed": true,
+      "lot": 1600,
+      "minLots": 2,
       "allotment": "2026-12-24",
       "unblocking": "2026-12-28",
       "credit": "2026-12-28",
-      "lot": 1600,
-      "minLots": 2,
       "detailChecked": "2026-12-28"
     },
     {
@@ -393,11 +393,11 @@
       "low": 129.0,
       "high": 136.0,
       "biddingClosed": true,
+      "lot": 110,
+      "minLots": 1,
       "allotment": "2026-12-28",
       "unblocking": "2026-12-29",
       "credit": "2026-12-29",
-      "lot": 110,
-      "minLots": 1,
       "detailChecked": "2026-12-28"
     },
     {
@@ -413,11 +413,11 @@
       "low": 84.0,
       "high": 84.0,
       "biddingClosed": true,
+      "lot": 1600,
+      "minLots": 2,
       "allotment": "2026-12-28",
       "unblocking": "2026-12-29",
       "credit": "2026-12-29",
-      "lot": 1600,
-      "minLots": 2,
       "detailChecked": "2026-12-28"
     },
     {
@@ -436,11 +436,11 @@
       "document": "https://www.sebi.gov.in/filings/public-issues/nov-2026/sagar-defence-engineering-limited-udrhp-i_105801.html",
       "documentLabel": "SEBI draft filing",
       "filing": "2026-11-19",
+      "lot": 153,
+      "minLots": 1,
       "allotment": "2026-12-28",
       "unblocking": "2026-12-29",
       "credit": "2026-12-29",
-      "lot": 153,
-      "minLots": 1,
       "detailChecked": "2026-12-28"
     },
     {
@@ -456,11 +456,11 @@
       "low": 134.0,
       "high": 142.0,
       "biddingClosed": true,
+      "lot": 105,
+      "minLots": 1,
       "allotment": "2026-12-28",
       "unblocking": "2026-12-29",
       "credit": "2026-12-29",
-      "lot": 105,
-      "minLots": 1,
       "detailChecked": "2026-12-28"
     },
     {
