@@ -30,13 +30,33 @@ jobs:
         run: python3 -c 'import lxml' || python3 -m pip install 'lxml>=5.3,<7'
       - name: Validate calendar logic
         run: python3 tools/test_update_ipos.py
+      - name: Prepare isolated IPO data branch
+        shell: bash
+        run: |
+          set +e
+          git ls-remote --exit-code --heads origin refs/heads/ipo-data >/dev/null
+          code=$?
+          set -e
+          if [ "$code" -eq 0 ]; then
+            git fetch origin refs/heads/ipo-data:refs/remotes/origin/ipo-data
+            git worktree add --detach "$RUNNER_TEMP/mm9-ipo-data" refs/remotes/origin/ipo-data
+          elif [ "$code" -eq 2 ]; then
+            git worktree add --detach "$RUNNER_TEMP/mm9-ipo-data" HEAD
+          else
+            exit "$code"
+          fi
+          cp "$RUNNER_TEMP/mm9-ipo-data/ipo-calendar.json" ipo-calendar.json
       - name: Collect public issue schedules, filings and notices
         run: python3 tools/update_ipos.py
-      - name: Commit the verified snapshot and source health
+      - name: Publish JSON only to the isolated IPO data branch
+        shell: bash
         run: |
-          if git diff --quiet -- ipo-calendar.json; then exit 0; fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- ipo-calendar.json
-          git commit -m "Refresh IPO calendar and source status" -- ipo-calendar.json
-          git push origin HEAD:main
+          cp ipo-calendar.json "$RUNNER_TEMP/mm9-ipo-data/ipo-calendar.json"
+          cd "$RUNNER_TEMP/mm9-ipo-data"
+          if ! git diff --quiet -- ipo-calendar.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- ipo-calendar.json
+            git commit -m "Refresh IPO calendar and source status" -- ipo-calendar.json
+          fi
+          git push origin HEAD:refs/heads/ipo-data
