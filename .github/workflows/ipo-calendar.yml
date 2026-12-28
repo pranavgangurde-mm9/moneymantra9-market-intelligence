@@ -1,0 +1,42 @@
+name: Refresh IPO calendar
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ipo-calendar.yml'
+      - 'tools/update_ipos.py'
+      - 'tools/test_update_ipos.py'
+  schedule:
+    - cron: '17 2 * * *'  # 07:47 IST
+    - cron: '42 4 * * *'  # 10:12 IST
+    - cron: '12 8 * * *'  # 13:42 IST
+    - cron: '17 13 * * *' # 18:47 IST
+permissions:
+  contents: write
+concurrency:
+  group: mm9-ipo-calendar
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Install HTML parser
+        run: python3 -c 'import lxml' || python3 -m pip install 'lxml>=5.3,<7'
+      - name: Validate calendar logic
+        run: python3 tools/test_update_ipos.py
+      - name: Collect public issue schedules, filings and notices
+        run: python3 tools/update_ipos.py
+      - name: Commit the verified snapshot and source health
+        run: |
+          if git diff --quiet -- ipo-calendar.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- ipo-calendar.json
+          git commit -m "Refresh IPO calendar and source status" -- ipo-calendar.json
+          git push origin HEAD:main

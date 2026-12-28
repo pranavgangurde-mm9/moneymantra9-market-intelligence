@@ -575,8 +575,8 @@ main{padding:12px}
 .sessionbox span{line-height:1.35}
 @media(max-width:600px){.sessiongrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sessionbox{min-height:95px}.radar-view-switch button{font-size:12px}}
 </style>
-<meta name="mm9-version" content="5.3.10"/>
-<meta name="mm9-build" content="2026.12.26-r5310-install"/>
+<meta name="mm9-version" content="5.3.11"/>
+<meta name="mm9-build" content="2026.12.28-r5311-ipo"/>
 <style>
 .app.mm9-ipo{max-width:850px}
 .app.mm9-ipo .tabs{width:min(850px,100%)}
@@ -592,10 +592,10 @@ main{padding:12px}
 #ipoRefresh:disabled{opacity:.75}
 .ipo-dateline{margin:9px 0 13px;color:#d9edec;flex-wrap:wrap;font-size:11px;gap:3px}
 #ipoAlert{font-size:12px;color:#fff1b8;margin:-3px 0 12px}
-#ipoFilters{display:flex;gap:5px}
+#ipoFilters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 #ipoFilters button{flex:1 1 auto;background:#ffffff0f;color:#fff;border-radius:9px;border:1px solid #ffffff35;min-height:37px;padding:6px 4px;font-weight:700;font-size:12px;white-space:nowrap}
 #ipoFilters button[aria-pressed=true]{background:#fff;color:#103e50}
-#ipoFilters span{margin-left:2px;color:#a2efd9}
+#ipoFilters span{margin-left:2px;color:#a2efd9}#ipoFilters button{white-space:normal;overflow-wrap:anywhere}#ipoFilters button span{display:inline-block} @media(max-width:420px){#ipoFilters{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #ipoFilters [aria-pressed=true] span{color:var(--accent)}
 .ipo-tools{margin:12px 0 0}
 .ipo-tools label,.ipo-tools select{display:flex;align-items:center;background:white;border:1px solid #d5e1de;border-radius:10px;height:41px;padding:0 9px;color:var(--navy);font-weight:600;font-size:12px}
@@ -627,7 +627,9 @@ main{padding:12px}
 .ipo-offer[open] .ipo-actions i{transform:rotate(225deg);margin-bottom:-1px}
 .ipo-state{color:#285e86}
 .ipo-state.open{color:var(--accent)}
-.ipo-state.wait{color:#79531c}
+.ipo-state.wait,.ipo-state.review{color:#79531c}.ipo-state.postponed,.ipo-state.withdrawn{color:#ae3131}.ipo-state.listed{color:#116759}
+.ipo-brief{font-size:12px;color:var(--softtext);line-height:1.5;margin:10px 0;overflow-wrap:anywhere}.ipo-alert-text{color:#9a3530;font-weight:650}.ipo-sourcebox{margin-top:12px;border-top:1px solid #ffffff30;padding-top:9px;font-size:11px;color:#d9edec}.ipo-sourcebox summary{cursor:pointer;font-weight:650}.ipo-sourcebox a{color:white;text-decoration:underline}.ipo-sourcebox .ipo-row{align-items:flex-start;gap:5px 10px;flex-wrap:wrap;margin-top:7px}.ipo-gap{background:white;border:1px solid #d5e1df;border-radius:11px;padding:9px 12px;margin-bottom:10px}.ipo-gap button{background:none;border:none;color:#006451;font-weight:700;font-size:12px;padding:6px 0}.ipo-list .ipo-state{overflow-wrap:anywhere}.ipo-code{overflow-wrap:anywhere}.ipo-source-note{font-size:11px;color:var(--softtext);margin:6px 0}
+
 .ipo-body{margin:0 13px;padding:12px 0 14px;border-top:1px solid var(--line)}
 .ipo-calc{background:#e9f6f1;border-radius:10px;padding:10px 12px;color:#0b5846;flex-wrap:wrap;font-weight:650}
 .ipo-calc strong{font-size:16px}
@@ -645,7 +647,7 @@ main{padding:12px}
 .ipo-empty{background:#fff;border:1px dashed #bed3ce;padding:16px;border-radius:12px;margin-top:10px}
 .ipo-wait{margin:18px 0}
 .ipo-wait>summary{font-weight:750;cursor:pointer;padding:8px 0}
-@media(min-width:700px){.app.mm9-ipo .tabs{width:min(850px,calc(100% - 40px))}.ipo-list{grid-template-columns:repeat(2,minmax(0,1fr))}.ipo-head{padding:20px}#ipoFilters{max-width:420px}.ipo-tools select{width:165px}}
+@media(min-width:700px){.app.mm9-ipo .tabs{width:min(850px,calc(100% - 40px))}.ipo-list{grid-template-columns:repeat(2,minmax(0,1fr))}.ipo-head{padding:20px}#ipoFilters{max-width:680px}.ipo-tools select{width:165px}}
 @media(max-width:359px){.app.mm9-ipo main{padding:8px}.ipo-head,.ipo-offer summary{padding:11px}.ipo-price{font-size:12px}.ipo-price small{font-size:10px}#ipoFilters button{font-size:11px}.ipo-kicker{letter-spacing:.5px}.ipo-tools label,.ipo-tools select{padding:0 5px;font-size:11px}.ipo-title{font-size:14px}.ipo-head h2{font-size:21px}}
 </style>
 <style>
@@ -957,11 +959,17 @@ main{padding:12px}
     <button id="ipoRefresh" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></svg>Refresh</button></div>
    <div class="ipo-dateline"><span id="ipoToday"></span><span id="ipoChecked"></span></div>
    <div id="ipoAlert" role="status" hidden></div>
-   <div id="ipoFilters" role="group" aria-label="Subscription period">
+   <div id="ipoFilters" role="group" aria-label="IPO status">
     <button type="button" aria-pressed="true" data-stage="all">All <span></span></button>
     <button type="button" aria-pressed="false" data-stage="open">Open <span></span></button>
     <button type="button" aria-pressed="false" data-stage="upcoming">Upcoming <span></span></button>
+    <button type="button" aria-pressed="false" data-stage="pipeline">Pipeline <span></span></button>
+    <button type="button" aria-pressed="false" data-stage="postponed">Postponed <span></span></button>
+    <button type="button" aria-pressed="false" data-stage="closed">Closed <span></span></button>
+    <button type="button" aria-pressed="false" data-stage="listed">Listings <span></span></button>
+    <button type="button" aria-pressed="false" data-stage="review">To verify <span></span></button>
    </div>
+   <details class="ipo-sourcebox"><summary>Sources &amp; refresh status</summary><div id="ipoCoverage"></div></details>
   </div>
   <div class="ipo-tools">
    <label><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg><input id="ipoQuery" type="search" autocomplete="off" aria-label="Find company or symbol" placeholder="Company or symbol"></label>
@@ -969,8 +977,8 @@ main{padding:12px}
   </div>
   <div id="ipoSummary" role="status"></div>
   <div id="ipoResults"></div>
-  <div class="ipo-foot">Status follows scheduled dates in India. We use 10 am on opening day and 4 pm for SME or 5 pm for retail mainboard bids on closing day (IST). Check your broker’s cut-off and any changes before applying.
-    <div class="ipo-links"><a href="https://www.nseindia.in/market-data/all-upcoming-issues-ipo" rel="noopener noreferrer" target="_blank">NSE issues ↗</a><a href="https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx?id=1&amp;Type=p" rel="noopener noreferrer" target="_blank">BSE issues ↗</a><a href="https://zerodha.com/ipo/" rel="noopener noreferrer" target="_blank">Zerodha ↗</a></div>
+  <div class="ipo-foot">India equity IPOs · Mainboard and SME. Subscription status uses reported dates and scheduled bidding hours (10 am–5 pm IST; SME closes at 4 pm). Pipeline entries include draft filings or broker watch lists. Dates and listing performance may change. Verify exchange notices and your broker before applying.
+    <div class="ipo-links"><a href="https://www.nseindia.in/market-data/all-upcoming-issues-ipo" rel="noopener noreferrer" target="_blank">NSE issues ↗</a><a href="https://www.bseindia.com/markets/PublicIssues/IPOIssues_new.aspx?id=1&amp;Type=p" rel="noopener noreferrer" target="_blank">BSE issues ↗</a><a href="https://zerodha.com/ipo/" rel="noopener noreferrer" target="_blank">Zerodha ↗</a><a href="https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&amp;sid=3&amp;smid=10&amp;ssid=15" rel="noopener noreferrer" target="_blank">SEBI filings ↗</a></div>
   </div>
  </div>
  <div id="ipoOverview">
@@ -1089,10 +1097,10 @@ main{padding:12px}
  <div class="card app-info" id="appInfoCard" aria-labelledby="appInfoHeading">
   <div class="app-info-title"><div><h3 id="appInfoHeading">App Info</h3><div class="app-info-label">MoneyMantra 9 Market Intelligence</div></div><span class="badge" aria-label="Current loaded release">ON DEVICE</span></div>
   <div class="app-info-grid">
-   <div class="app-info-stat"><span>App version</span><strong id="mm9AppVersion">5.3.10</strong></div>
-   <div class="app-info-stat"><span>Release date</span><strong id="mm9AppRelease">26 Dec 2026</strong></div>
+   <div class="app-info-stat"><span>App version</span><strong id="mm9AppVersion">5.3.11</strong></div>
+   <div class="app-info-stat"><span>Release date</span><strong id="mm9AppRelease">28 Dec 2026</strong></div>
   </div>
-  <div class="app-info-release"><span>Release ID</span><b id="mm9ReleaseId">2026.12.26-r5310-install</b></div>
+  <div class="app-info-release"><span>Release ID</span><b id="mm9ReleaseId">2026.12.28-r5311-ipo</b></div>
   <div class="app-info-actions">
    <button class="btn primary" type="button" id="mm9InstallBtn" aria-controls="mm9InstallHelp" aria-expanded="false">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
@@ -3003,7 +3011,7 @@ const guides={
  history:['20 trading sessions','Home → 20 Trading Sessions',['Select a stock or Market (Nifty) at the top of Home.','Scroll below the intraday chart. Tap or hover over the daily line for the close and move versus the previous trading close.','Choose Export 20-day history (CSV) to download the available sessions.']],
  chart:['Intraday chart','Home → Intraday Chart',['Choose your company or Market (Nifty) and tap Watch if you entered a ticker.','Scroll to the intraday line. Tap or hover to see the price and percentage at a point.','For longer trends, continue down to 20 Trading Sessions.']],
  pulse:['Timeframes','Home → Choose what to watch',['Select Current for the latest check, or choose 15 Min, 30 Min, 1 Hour or Daily.','For an interval, check the time of the last completed candle. Daily uses completed trading days.','The score describes momentum in the available data. It is not a probability of profit.']],
- ipo:['IPO calendar','Markets → IPO calendar',['Choose Open or Upcoming. Filter by Mainboard or SME, or enter a company name.','Tap Details for the price, lot size, minimum bid, issue dates and source links. Save dates downloads calendar events.','Check Data as of and tap Refresh for the latest published file. Confirm dates with the exchange or broker. Applications are placed through your broker or bank.']],
+ ipo:['IPO calendar','Markets → IPO calendar',['Choose Open, Upcoming, Pipeline, Postponed, Closed, Listings or To verify. Filter by board or company name.','Tap Details for terms, dates and source links. For dated offers Save dates downloads calendar events.','Check Data as of and tap Refresh for the latest published file. Confirm dates with the exchange or broker. Applications are placed through your broker or bank.']],
  gold:['Gold Watch','Markets → Market overview → Gold Watch',['Tap View 5 rates to compare 18K, 20K, 22K, 23K and 24K prices per gram. Check the publication date.','Choose Jewellery estimate to adjust the local premium. For retail rates select a city and tap Check city.','A calculated purity value can differ from a jeweller’s quote. Check charges and taxes before comparing.']],
  silver:['Silver rates','Markets → Market overview → Silver Watch',['Tap the silver card. Read the India 999 benchmark and publication date.','Compare the price per gram with the price per kilogram. A shop may add charges.']],
  session:['Session monitor','Markets → Market overview → Market Session Monitor',['Tap India, GIFT Nifty, US, Singapore or another session tile.','Check the trading window and the time alongside each available quote. A session can be open while a quote is delayed.']],
@@ -3279,15 +3287,20 @@ function screen(q,c,prev){
  const ipo=c.ipos,company=ipo?.issues?.find?.(r=>q.split(/[^a-z0-9]+/).includes(r.symbol.toLowerCase())||q.includes(r.name.toLowerCase())||r.name.split(' ')[0].length>=5&&q.split(' ').includes(r.name.split(' ')[0].toLowerCase()));
  if((company||/\bipos?\b/.test(q)||topic==='ipo'&&/^(?:what about|which|and |how much|minimum|what is (?:its |the )?(?:lot|minimum|price|listing|issue|allotment)|mainboard|sme|when|list|open |upcoming)/.test(q))&&(!/why|should|invest|meaning|how does|what is an ipo|apply|gmp|premium|risk|strategy|definition|allotment status|oversubscri|subscription (?:data|status)|pros and cons/.test(q))){
   if(!ipo?.checked)return respond('ipo','Open Markets → IPO calendar and check the published dates. I don’t have a dated calendar here.');
-  const one=company||(!/\ball\b|which|^list\b|upcoming|open ipos/.test(q)&&ipo.issues.find(r=>r.symbol===prev?.issue));
-  const intro='Calendar as of '+ipo.checked+(ipo.stale?' · Saved dates. Check the latest exchange notice.':'');
+  const one=company||(!/\ball\b|which|^list\b|upcoming|open ipos|pipeline|postponed|closed|listings/.test(q)&&ipo.issues.find(r=>r.symbol===prev?.issue));
+  const intro='Calendar as of '+ipo.checked+(ipo.stale?' · Saved schedule; verify current exchange notices.':' · Check the source before applying.');
+  const label=r=>({open:'Reported open',upcoming:'Scheduled upcoming',pipeline:'Dates awaited',postponed:'Postponed',withdrawn:'Withdrawn',review:'Needs verification',closed:'Bidding closed',wait:'Bidding closed',listed:'Listing schedule/history'}[r.state]||r.state);
   if(one){
    const n=one.lot*one.minLots;
-   const lines=[one.name+' · '+one.segment,one.opens+' to '+one.closes,one.high?(one.low===one.high?'Fixed '+rs(one.high):rs(one.low)+'–'+rs(one.high)):'Price pending',n&&one.high?'Minimum '+one.minLots+' × '+fmt(one.lot)+' shares at '+rs(one.high)+' = '+rs(n*one.high):'Minimum bid pending','Tentative allotment '+(one.allotment||'pending')+' · Listing '+(one.listing||'pending'),intro];
-   return respond('ipo',lines.join('\n'),{issue:one.symbol});
+   const lines=[one.name+' · '+(one.segment==='Pending'?'Segment pending':one.segment)+' · '+label(one)];
+   if(one.opens&&one.closes)lines.push(one.opens+' to '+one.closes,one.high?(one.low===one.high?'Fixed '+rs(one.high):rs(one.low)+'–'+rs(one.high)):'Price pending',n&&one.high?'Minimum '+one.minLots+' × '+fmt(one.lot)+' shares at '+rs(one.high)+' = '+rs(n*one.high):'Minimum bid pending','Tentative allotment '+(one.allotment||'pending')+' · Listing '+(one.listing||'pending'));
+   else lines.push(one.note||'Subscription dates and price details awaited.',one.filing?'SEBI filing '+one.filing:'',one.noticeDate?'Exchange notice '+one.noticeDate:'');
+   return respond('ipo',lines.filter(Boolean).concat(intro).join('\n'),{issue:one.symbol});
   }
-  const items=ipo.issues.filter(r=>['open','upcoming'].includes(r.state)&&(!/sme/.test(q)||r.segment==='SME')&&(!/mainboard/.test(q)||r.segment==='Mainboard')&&(!/\bopen\b|current|live/.test(q)||/upcoming/.test(q)||r.state==='open')&&(!/upcoming/.test(q)||/\bopen\b|current/.test(q)||r.state==='upcoming')).sort((a,b)=>a.opens.localeCompare(b.opens));
-  return respond('ipo',intro+'\n'+(items.length?items.slice(0,10).map(r=>r.name+' · '+r.segment+' · '+r.state+'\n'+r.opens+' to '+r.closes).join('\n')+'\nTap the calendar for full terms.':'No matching offers in this calendar. Check NSE or BSE for announcements.'));
+  const states=/postpon|withdraw|cancel/.test(q)?['postponed','withdrawn']:/pipeline|await|draft|drhp|unannounced/.test(q)?['pipeline']:/closed|allotment/.test(q)?['closed','wait']:/listed|listings/.test(q)?['listed']:/\bopen\b|current|live/.test(q)&&!/upcoming/.test(q)?['open']:/upcoming/.test(q)?['upcoming','pipeline']:['open','upcoming','pipeline'];
+  const items=ipo.issues.filter(r=>states.includes(r.state)&&(!/sme/.test(q)||r.segment==='SME')&&(!/mainboard/.test(q)||r.segment==='Mainboard')).sort((a,b)=>(a.opens||'9999').localeCompare(b.opens||'9999'));
+  return respond('ipo',intro+'\n'+(items.length?items.slice(0,10).map(r=>r.name+' · '+r.segment+' · '+label(r)+(r.opens?' · '+r.opens+' to '+r.closes:'')).join('\n')+'\nTap Markets → IPO calendar for the full matching list.':'No matching offers in this calendar. Check NSE or BSE for announcements.'));
+
  }
  if(/breadth|advanc(?:es|ing)|declin(?:es|ing)/.test(q)&&!/(why|meaning|explain|what does|how to)/.test(q)){
   const b=c.breadth;
@@ -4903,213 +4916,192 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="shareMarketReportWhatsApp()">Open WhatsApp</button><button class="btn soft" onclick="closeReportShare()">Cancel</button></div>
   </div>
 </div>
-<script id="ipoSeed" type="application/json">{"schema":1,"checked":"2026-12-25","issues":[{"symbol":"OSWALCAB","name":"Oswal Cables","segment":"Mainboard","exchange":"NSE & BSE","low":100,"high":106,"lot":141,"minLots":1,"crore":435,"split":"₹300 cr in new shares and ₹135 cr from selling shareholders","sector":"Power cables and conductors","registrar":"MUFG Intime India","url":"https://zerodha.com/ipo/440848/oswal-cables","document":"https://oswalcables.com/wp-content/uploads/2026/12/RHP.pdf","documentLabel":"Prospectus","opens":"2026-12-28","closes":"2026-12-30","allotment":"2026-12-31","unblocking":"2027-01-01","credit":"2027-01-01","listing":"2027-01-04"},{"symbol":"SRMFOOD","name":"Shriram Food Industry","segment":"Mainboard","exchange":"NSE & BSE","low":52,"high":57,"lot":260,"minLots":1,"crore":150.43,"split":"₹120.79 cr in new shares and ₹29.64 cr from selling shareholders","sector":"Rice processing and exports","registrar":"MUFG Intime India","url":"https://zerodha.com/ipo/466093/shriram-food-industry","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/shriram-food-industry-limited-red-herring-prospectus_106436.html","documentLabel":"SEBI filing","opens":"2026-12-28","closes":"2026-12-30","allotment":"2026-12-31","unblocking":"2027-01-01","credit":"2027-01-01","listing":"2027-01-04"},{"symbol":"TRANSTECH","name":"Transline Technologies","segment":"Mainboard","exchange":"NSE & BSE","low":252,"high":265,"lot":56,"minLots":1,"crore":429.07,"split":"Offer for sale only. The company receives no proceeds.","sector":"Video surveillance and biometrics","registrar":"Bigshare Services","url":"https://zerodha.com/ipo/440628/transline-technologies","document":"https://translineindia.com/documents/ipo-documents/rhp.pdf","documentLabel":"Prospectus","opens":"2026-12-28","closes":"2026-12-30","allotment":"2026-12-31","unblocking":"2027-01-01","credit":"2027-01-01","listing":"2027-01-04"},{"symbol":"CONCEPTIA","name":"Conceptia Technologies","segment":"SME","exchange":"NSE SME","low":77,"high":81,"lot":1600,"minLots":2,"crore":21.07,"split":"New shares only","sector":"Engineering design software and services","registrar":"Integrated Registry Management Services","url":"https://zerodha.com/ipo/465842/conceptia-technologies","document":"https://www.conceptia.in/wp-content/uploads/2026/12/Conceptia_RHP-19122026.pdf","documentLabel":"Prospectus","opens":"2026-12-28","closes":"2026-12-30","allotment":"2026-12-31","unblocking":"2027-01-01","credit":"2027-01-01","listing":"2027-01-04"},{"symbol":"UTAZZO","name":"Utazzo Services","segment":"SME","exchange":"BSE SME","low":63,"high":63,"lot":2000,"minLots":2,"crore":17.49,"split":"New shares only","sector":"Holiday packages and business travel","registrar":"MAS Services","url":"https://zerodha.com/ipo/466110/utazzo-services","document":"https://www.etnownews.com/markets/ipo/utazzo-services-ltd-ipodetail-71321","documentLabel":"Issue details","opens":"2026-12-28","closes":"2026-12-30","allotment":"2026-12-31","unblocking":"2027-01-01","credit":"2027-01-01","listing":"2027-01-04"}]}</script>
+<script id="ipoSeed" type="application/json">{"schema":1,"enhanced":true,"checked":"2026-12-28","checkedAt":"2026-12-28T15:12:23+05:30","updatedAt":"2026-12-28T15:12:23+05:30","sources":{"schedule":{"state":"ok","label":"Zerodha schedule","url":"https://zerodha.com/ipo/","checkedAt":"2026-12-28T15:12:23+05:30"},"filings":{"state":"ok","label":"SEBI draft filings","url":"https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&smid=10&ssid=15","checkedAt":"2026-12-28T15:12:23+05:30"},"bseNotices":{"state":"ok","label":"BSE notice index (TBTflow)","url":"https://tbtflow.com/circulars/bse","checkedAt":"2026-12-28T15:12:23+05:30"},"nseNotices":{"state":"ok","label":"NSE notice index (TBTflow)","url":"https://tbtflow.com/circulars/nse","checkedAt":"2026-12-28T15:12:23+05:30"},"nseIssues":{"state":"unavailable","label":"NSE direct issue feed","url":"https://www.nseindia.in/api/ipo-current-issue","checkedAt":"2026-12-28T15:12:23+05:30"}},"issues":[{"symbol":"INCRDFIN","segment":"Mainboard","name":"InCred Holdings","url":"https://zerodha.com/ipo/412192/incred","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-09","closes":"2026-12-11","listing":"2026-12-16","low":123.0,"high":130.0,"listingGain":7.0,"biddingClosed":true},{"symbol":"VERITASFIN","segment":"Mainboard","name":"Veritas Finance","url":"https://zerodha.com/ipo/411362/veritas-finance","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-09","closes":"2026-12-11","listing":"2026-12-16","low":333.0,"high":351.0,"listingGain":-11.0,"biddingClosed":true},{"symbol":"LALBABA","segment":"Mainboard","name":"Lalbaba Engineering","url":"https://zerodha.com/ipo/448243/lalbaba-engineering","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-10","closes":"2026-12-14","listing":"2026-12-17","low":400.0,"high":422.0,"listingGain":28.0,"biddingClosed":true},{"symbol":"FIBE","segment":"Mainboard","name":"Social Worth Technologies","url":"https://zerodha.com/ipo/464664/social-worth-technologies","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-10","closes":"2026-12-14","listing":"2026-12-17","low":170.0,"high":179.0,"listingGain":8.0,"biddingClosed":true},{"symbol":"ATOMBERG","segment":"Mainboard","name":"Atomberg Technologies","url":"https://zerodha.com/ipo/464677/atomberg-technologies","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-11","closes":"2026-12-15","listing":"2026-12-18","low":120.0,"high":127.0,"listingGain":40.0,"biddingClosed":true},{"symbol":"GOVIN","segment":"SME","name":"Govindah Nutrition","url":"https://zerodha.com/ipo/464880/govindah-nutrition","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-11","closes":"2026-12-15","listing":"2026-12-18","low":169.0,"high":178.0,"listingGain":-24.0,"biddingClosed":true},{"symbol":"PRISMOYO","segment":"Mainboard","name":"OYO","url":"https://zerodha.com/ipo/307026/oyo-oravel-stays-limited","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-11","closes":"2026-12-15","listing":"2026-12-18","low":12.0,"high":13.0,"listingGain":13.0,"biddingClosed":true},{"symbol":"ADD","segment":"SME","name":"Alps Digital Devices","url":"https://zerodha.com/ipo/465050/alps-digital-devices","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-15","closes":"2026-12-17","listing":"2026-12-22","low":112.0,"high":118.0,"listingGain":5.0,"biddingClosed":true},{"symbol":"DASRA","segment":"SME","name":"Dasra Healthcare","url":"https://zerodha.com/ipo/465016/dasra-healthcare","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-15","closes":"2026-12-17","listing":"2026-12-22","low":184.0,"high":194.0,"listingGain":-12.0,"biddingClosed":true},{"symbol":"METATECH","segment":"SME","name":"Meta Tech Ventures","url":"https://zerodha.com/ipo/465021/meta-tech-ventures","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-15","closes":"2026-12-17","listing":"2026-12-22","low":77.0,"high":77.0,"listingGain":-16.0,"biddingClosed":true},{"symbol":"PAPTECH","segment":"SME","name":"Paptech Corp","url":"https://zerodha.com/ipo/465028/paptech-corp","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-15","closes":"2026-12-17","listing":"2026-12-22","low":95.0,"high":100.0,"listingGain":1.0,"biddingClosed":true},{"symbol":"SILLVERTON","segment":"Mainboard","name":"Sillverton Industries","url":"https://zerodha.com/ipo/419916/silverton-industries","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-16","closes":"2026-12-18","listing":"2026-12-23","low":68.0,"high":72.0,"biddingClosed":true},{"symbol":"SVATANTRA","segment":"Mainboard","name":"Svatantra Microfin","url":"https://zerodha.com/ipo/465169/svatantra-microfin","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-16","closes":"2026-12-18","listing":"2026-12-23","low":104.0,"high":110.0,"biddingClosed":true},{"symbol":"APPLCONTNR","segment":"Mainboard","name":"APPL Containers","url":"https://zerodha.com/ipo/465174/appl-containers","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-17","closes":"2026-12-21","listing":"2026-12-24","low":774.0,"high":819.0,"biddingClosed":true},{"symbol":"CARLINDIA","segment":"Mainboard","name":"Carlsberg India","url":"https://zerodha.com/ipo/463795/carlsberg-india","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-17","closes":"2026-12-21","listing":"2026-12-24","low":404.0,"high":425.0,"biddingClosed":true},{"symbol":"HARITIND","segment":"SME","name":"Harit Industries","url":"https://zerodha.com/ipo/465452/harit-industries","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-17","closes":"2026-12-21","listing":"2026-12-24","low":114.0,"high":120.0,"biddingClosed":true},{"symbol":"HOTELPOLO","segment":"Mainboard","name":"Hotel Polo Towers","url":"https://zerodha.com/ipo/465183/hotel-polo-towers","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-17","closes":"2026-12-21","listing":"2026-12-24","low":255.0,"high":268.0,"biddingClosed":true},{"symbol":"UJINPHARMA","segment":"Mainboard","name":"Ujin Pharma","url":"https://zerodha.com/ipo/465286/ujin-pharma","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-17","closes":"2026-12-21","listing":"2026-12-24","low":145.0,"high":153.0,"biddingClosed":true},{"symbol":"ANJALILAB","segment":"Mainboard","name":"Anjali LabTech","url":"https://zerodha.com/ipo/465421/anjali-labtech","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-18","closes":"2026-12-22","listing":"2026-12-28","low":512.0,"high":539.0,"biddingClosed":true,"allotment":"2026-12-23","unblocking":"2026-12-24","credit":"2026-12-24","lot":27,"minLots":1,"detailChecked":"2026-12-28"},{"symbol":"APARADVT","segment":"SME","name":"Apar Advertisers","url":"https://zerodha.com/ipo/465456/apar-advertisers","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-18","closes":"2026-12-22","listing":"2026-12-28","low":71.0,"high":75.0,"biddingClosed":true,"allotment":"2026-12-23","unblocking":"2026-12-24","credit":"2026-12-24","lot":1600,"minLots":2,"detailChecked":"2026-12-28"},{"symbol":"ECOFUEL","segment":"SME","name":"Eco Fuel Systems (India)","url":"https://zerodha.com/ipo/465570/eco-fuel-systems-india","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-21","closes":"2026-12-23","listing":"2026-12-29","low":102.0,"high":108.0,"biddingClosed":true,"allotment":"2026-12-24","unblocking":"2026-12-28","credit":"2026-12-28","lot":1200,"minLots":2,"detailChecked":"2026-12-28"},{"symbol":"NEP","segment":"SME","name":"Neptune Holidays","url":"https://zerodha.com/ipo/465566/neptune-holidays","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-21","closes":"2026-12-23","listing":"2026-12-29","low":68.0,"high":72.0,"biddingClosed":true,"allotment":"2026-12-24","unblocking":"2026-12-28","credit":"2026-12-28","lot":1600,"minLots":2,"detailChecked":"2026-12-28"},{"symbol":"KBUILD","segment":"Mainboard","name":"Krishna Buildspace","url":"https://zerodha.com/ipo/465577/krishna-buildspace","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-22","closes":"2026-12-24","listing":"2026-12-30","low":129.0,"high":136.0,"biddingClosed":true,"allotment":"2026-12-28","unblocking":"2026-12-29","credit":"2026-12-29","lot":110,"minLots":1,"detailChecked":"2026-12-28"},{"symbol":"MAHARAJA","segment":"SME","name":"Maharaja Polyfab","url":"https://zerodha.com/ipo/465727/maharaja-polyfab","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-22","closes":"2026-12-24","listing":"2026-12-30","low":84.0,"high":84.0,"biddingClosed":true,"allotment":"2026-12-28","unblocking":"2026-12-29","credit":"2026-12-29","lot":1600,"minLots":2,"detailChecked":"2026-12-28"},{"symbol":"SDE","segment":"Mainboard","name":"Sagar Defence Engineering","url":"https://zerodha.com/ipo/465712/sagar-defence-engineering","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-22","closes":"2026-12-24","listing":"2026-12-30","low":93.0,"high":98.0,"biddingClosed":true,"document":"https://www.sebi.gov.in/filings/public-issues/nov-2026/sagar-defence-engineering-limited-udrhp-i_105801.html","documentLabel":"SEBI draft filing","filing":"2026-11-19","allotment":"2026-12-28","unblocking":"2026-12-29","credit":"2026-12-29","lot":153,"minLots":1,"detailChecked":"2026-12-28"},{"symbol":"SUPREET","segment":"Mainboard","name":"Supreet Chemicals","url":"https://zerodha.com/ipo/465574/supreet-chemicals","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-22","closes":"2026-12-24","listing":"2026-12-30","low":134.0,"high":142.0,"biddingClosed":true,"allotment":"2026-12-28","unblocking":"2026-12-29","credit":"2026-12-29","lot":105,"minLots":1,"detailChecked":"2026-12-28"},{"symbol":"CONCEPTIA","segment":"SME","name":"Conceptia Technologies","url":"https://zerodha.com/ipo/465842/conceptia-technologies","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-28","closes":"2026-12-30","listing":"2027-01-04","low":77.0,"high":81.0,"exchange":"NSE SME","registrar":"Integrated Registry Management Services","sector":"Engineering design software and services","document":"https://www.conceptia.in/wp-content/uploads/2026/12/Conceptia_RHP-19122026.pdf","documentLabel":"Prospectus","lot":1600,"minLots":2,"allotment":"2026-12-31","unblocking":"2027-01-01","credit":"2027-01-01","crore":21.07,"split":"New shares only","detailChecked":"2026-12-28"},{"symbol":"OSWALCABLE","segment":"Mainboard","name":"Oswal Cables","url":"https://zerodha.com/ipo/440848/oswal-cables","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-28","closes":"2026-12-30","listing":"2027-01-04","low":100.0,"high":106.0,"exchange":"NSE & BSE","registrar":"MUFG Intime India","sector":"Power cables and conductors","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/oswal-cables-limited-addendum-drhp_106389.html","documentLabel":"SEBI draft filing","filing":"2026-12-11","lot":141,"minLots":1,"allotment":"2026-12-31","unblocking":"2027-01-01","credit":"2027-01-01","crore":435,"split":"₹300 cr in new shares and ₹135 cr from selling shareholders","detailChecked":"2026-12-28"},{"symbol":"SFIL","segment":"Mainboard","name":"Shriram Food Industry","url":"https://zerodha.com/ipo/466093/shriram-food-industry","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-28","closes":"2026-12-30","listing":"2027-01-04","low":52.0,"high":57.0,"exchange":"NSE & BSE","registrar":"MUFG Intime India","sector":"Rice processing and exports","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/shriram-food-industry-limited-red-herring-prospectus_106436.html","documentLabel":"SEBI filing","lot":260,"minLots":1,"allotment":"2026-12-31","unblocking":"2027-01-01","credit":"2027-01-01","crore":150.43,"split":"₹120.79 cr in new shares and ₹29.64 cr from selling shareholders","detailChecked":"2026-12-28"},{"symbol":"TRANSLINE","segment":"Mainboard","name":"Transline Technologies","url":"https://zerodha.com/ipo/440628/transline-technologies","seen":"2026-12-28","origin":"Zerodha schedule","opens":"2026-12-28","closes":"2026-12-30","listing":"2027-01-04","low":252.0,"high":265.0,"exchange":"NSE & BSE","registrar":"Bigshare Services","sector":"Video surveillance and biometrics","document":"https://translineindia.com/documents/ipo-documents/rhp.pdf","documentLabel":"Prospectus","lot":56,"minLots":1,"allotment":"2026-12-31","unblocking":"2027-01-01","credit":"2027-01-01","crore":429.07,"split":"Offer for sale only. The company receives no proceeds.","detailChecked":"2026-12-28"}],"pipeline":[{"symbol":"DRHP_065C676B544D","name":"Absolute Projects (India) Limited","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/dec-2026/absolute-projects-india-limited-addendum-to-drhp_106448.html","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/absolute-projects-india-limited-addendum-to-drhp_106448.html","documentLabel":"SEBI draft filing","filing":"2026-12-22","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"ACKO","segment":"Mainboard","name":"Acko Technology & Services Limited","url":"https://zerodha.com/ipo/447335/acko","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"SEBI draft filing / update published. Subscription dates unannounced.","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/acko-technology-and-services-limited-drhp_106477.html","documentLabel":"SEBI draft filing","filing":"2026-12-24"},{"symbol":"ANAROCK","segment":"Mainboard","name":"Anarock Property Consultants","url":"https://zerodha.com/ipo/466546/anarock-property-consultants","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"AVAADA","segment":"Mainboard","name":"Avaada Electro","url":"https://zerodha.com/ipo/462474/avaada-electro","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"BOAT","segment":"Mainboard","name":"BOAT","url":"https://zerodha.com/ipo/390366/boat","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"CASAGRAND","segment":"Mainboard","name":"Casagrand Premier Builder","url":"https://zerodha.com/ipo/415831/casagrand-premier-builder","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"DRHP_BC7878C76E58","name":"Chandan Steel Limited","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/dec-2026/chandan-steel-limited-udrhp-1_106383.html","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/chandan-steel-limited-udrhp-1_106383.html","documentLabel":"SEBI draft filing","filing":"2026-12-21","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"DRHP_35CD6CB13A77","name":"Chartered Speed Limited","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/nov-2026/chartered-speed-limited-addendum-to-the-drhp_105815.html","document":"https://www.sebi.gov.in/filings/public-issues/nov-2026/chartered-speed-limited-addendum-to-the-drhp_105815.html","documentLabel":"SEBI draft filing","filing":"2026-11-19","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"DRHP_DD15CE1EE59D","name":"Cotec Healthcare Limited","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/dec-2026/cotec-healthcare-limited-addendum-to-drhp_106388.html","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/cotec-healthcare-limited-addendum-to-drhp_106388.html","documentLabel":"SEBI draft filing","filing":"2026-12-21","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"CULTFIT","segment":"Mainboard","name":"Cult.fit","url":"https://zerodha.com/ipo/409435/cult-fit","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"ELDECO","segment":"Mainboard","name":"Eldeco Infrastructure and Properties","url":"https://zerodha.com/ipo/466550/eldeco-infrastructure-and-properties","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"DRHP_070E2C16A8CE","name":"Eldorado Agritech Limited","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/nov-2026/eldorado-agritech-limited-addendum-to-the-drhp_105811.html","document":"https://www.sebi.gov.in/filings/public-issues/nov-2026/eldorado-agritech-limited-addendum-to-the-drhp_105811.html","documentLabel":"SEBI draft filing","filing":"2026-11-19","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"DRHP_457F4C79A64A","name":"IL JIN ELECTRONICS (INDIA) LIMITED","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/nov-2026/il-jin-electronics-india-limited-drhp_105795.html","document":"https://www.sebi.gov.in/filings/public-issues/nov-2026/il-jin-electronics-india-limited-drhp_105795.html","documentLabel":"SEBI draft filing","filing":"2026-11-17","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"DRHP_4072F8917AD0","name":"Inox Air Products Limited","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/dec-2026/inox-air-products-limited-addendum-to-drhp_106339.html","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/inox-air-products-limited-addendum-to-drhp_106339.html","documentLabel":"SEBI draft filing","filing":"2026-12-17","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"INOXCLEAN","segment":"Mainboard","name":"Inox Clean Energy","url":"https://zerodha.com/ipo/459911/inox-clean-energy","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"JSWONE","segment":"Mainboard","name":"JSW One Platforms","url":"https://zerodha.com/ipo/463665/jsw-one-platforms","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"KUKU","segment":"Mainboard","name":"KUKU (Mebigo Labs)","url":"https://zerodha.com/ipo/438032/kuku-mebigo-labs","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"DRHP_3A8F3E26F781","name":"Maharashtra State Electricity Distribution Company Limited","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/dec-2026/maharashtra-state-electricity-distribution-company-limited-drhp_83102.html","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/maharashtra-state-electricity-distribution-company-limited-drhp_83102.html","documentLabel":"SEBI draft filing","filing":"2026-12-02","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"MAKEMYTRIP","segment":"Mainboard","name":"MakeMyTrip","url":"https://zerodha.com/ipo/444843/makemytrip","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"DRHP_6075F66CC661","name":"Master Chains N Jewels Limited","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/nov-2026/master-chains-n-jewels-limited-addendum-to-drhp_103301.html","document":"https://www.sebi.gov.in/filings/public-issues/nov-2026/master-chains-n-jewels-limited-addendum-to-drhp_103301.html","documentLabel":"SEBI draft filing","filing":"2026-11-27","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"DRHP_F6FB7911CF7A","name":"Meganet Technologies Global Limited","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/dec-2026/meganet-technologies-global-limited-drhp_82612.html","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/meganet-technologies-global-limited-drhp_82612.html","documentLabel":"SEBI draft filing","filing":"2026-12-02","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"MUTHOOTFIN","segment":"Mainboard","name":"Muthoot FinCorp","url":"https://zerodha.com/ipo/466536/466536","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"DRHP_21305F1BCD61","name":"Navi Limited","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/dec-2026/navi-limited-drhp_106341.html","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/navi-limited-drhp_106341.html","documentLabel":"SEBI draft filing","filing":"2026-12-17","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"DRHP_3008FB91A51F","name":"NEOLITE ZKW LIGHTINGS LIMITED","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/dec-2026/neolite-zkw-lightings-limited-corrigendum-to-drhp_106288.html","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/neolite-zkw-lightings-limited-corrigendum-to-drhp_106288.html","documentLabel":"SEBI draft filing","filing":"2026-12-12","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"NLCINDIA","segment":"Mainboard","name":"NLC India Renewables Limited","url":"https://zerodha.com/ipo/466458/nlc-india-renewables","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"SEBI draft filing / update published. Subscription dates unannounced.","document":"https://www.sebi.gov.in/filings/public-issues/nov-2026/nlc-india-renewables-limited-drhp_97166.html","documentLabel":"SEBI draft filing","filing":"2026-11-25"},{"symbol":"PARLE","segment":"Mainboard","name":"Parle Products","url":"https://zerodha.com/ipo/447344/parle-products","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"PHONEPE","segment":"Mainboard","name":"PhonePe Limited","url":"https://zerodha.com/ipo/406555/phonepe","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"SEBI draft filing / update published. Subscription dates unannounced.","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/phonepe-limited-addendum-cum-corrigendum-to-the-udrhp-i_106151.html","documentLabel":"SEBI draft filing","filing":"2026-12-08"},{"symbol":"DRHP_ADFF8044AD90","name":"PRASADITYA ARC LIMITED","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/dec-2026/prasaditya-arc-limited-drhp_106354.html","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/prasaditya-arc-limited-drhp_106354.html","documentLabel":"SEBI draft filing","filing":"2026-12-17","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"DRHP_861C46DE3197","name":"Pride Hotels Limited","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/nov-2026/pride-hotels-limited-addendum-to-the-drhp_105935.html","document":"https://www.sebi.gov.in/filings/public-issues/nov-2026/pride-hotels-limited-addendum-to-the-drhp_105935.html","documentLabel":"SEBI draft filing","filing":"2026-11-23","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"RAZORPAY","segment":"Mainboard","name":"Razorpay Software Limited","url":"https://zerodha.com/ipo/465851/razorpay","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"SEBI draft filing / update published. Subscription dates unannounced.","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/razorpay-software-limited-udrhp-i_83084.html","documentLabel":"SEBI draft filing","filing":"2026-12-03"},{"symbol":"DRHP_D48A2C440BF7","name":"Rediff com India Limited","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/nov-2026/rediff-com-india-limited-udrhp-i_105794.html","document":"https://www.sebi.gov.in/filings/public-issues/nov-2026/rediff-com-india-limited-udrhp-i_105794.html","documentLabel":"SEBI draft filing","filing":"2026-11-14","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"DRHP_160D46BA5DF8","name":"SAFFRON SPECIALITY PAPERS LIMITED","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/dec-2026/saffron-speciality-papers-limited-drhp_106407.html","document":"https://www.sebi.gov.in/filings/public-issues/dec-2026/saffron-speciality-papers-limited-drhp_106407.html","documentLabel":"SEBI draft filing","filing":"2026-12-18","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"DRHP_ADBEBD9517B2","name":"Sitaram Denims India Ltd","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/nov-2026/sitaram-denims-india-ltd-drhp_105736.html","document":"https://www.sebi.gov.in/filings/public-issues/nov-2026/sitaram-denims-india-ltd-drhp_105736.html","documentLabel":"SEBI draft filing","filing":"2026-11-13","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"SECL","segment":"Mainboard","name":"South Eastern Coalfields","url":"https://zerodha.com/ipo/466452/south-eastern-coalfields","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"DRHP_EEB32348EF50","name":"Swaraj Green Power and Fuel Limited","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/nov-2026/swaraj-green-power-and-fuel-limited-udrhp-1_103847.html","document":"https://www.sebi.gov.in/filings/public-issues/nov-2026/swaraj-green-power-and-fuel-limited-udrhp-1_103847.html","documentLabel":"SEBI draft filing","filing":"2026-11-27","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"TATASONS","segment":"Mainboard","name":"Tata Sons","url":"https://zerodha.com/ipo/458508/tata-sons","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"UPSTOX","segment":"Mainboard","name":"Upstox","url":"https://zerodha.com/ipo/455729/upstox","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"DRHP_465520206CCE","name":"VARDAAN BIOTECH LIMITED","segment":"Pending","status":"pipeline","url":"https://www.sebi.gov.in/filings/public-issues/nov-2026/vardaan-biotech-limited-corrigendum-to-drhp_106378.html","document":"https://www.sebi.gov.in/filings/public-issues/nov-2026/vardaan-biotech-limited-corrigendum-to-drhp_106378.html","documentLabel":"SEBI draft filing","filing":"2026-11-28","seen":"2026-12-28","origin":"SEBI draft filings","note":"SEBI draft filing / update published. Subscription dates unannounced."},{"symbol":"ZEPTO","segment":"Mainboard","name":"Zepto","url":"https://zerodha.com/ipo/391072/zepto","seen":"2026-12-28","origin":"Zerodha schedule","status":"pipeline","note":"Broker watch list; subscription dates unannounced."},{"symbol":"UTAZZO","name":"Utazzo Services","segment":"SME","exchange":"BSE SME","crore":17.49,"split":"New shares only","sector":"Holiday packages and business travel","registrar":"MAS Services","url":"https://zerodha.com/ipo/466110/utazzo-services","document":"https://www.etnownews.com/markets/ipo/utazzo-services-ltd-ipodetail-71321","documentLabel":"Issue details","status":"postponed","priorOpens":"2026-12-28","priorCloses":"2026-12-30","note":"Exchange notice supersedes prior dates. Await a confirmed revised schedule.","noticeDate":"2026-12-24","noticeUrl":"https://www.bseindia.com/downloads/UploadDocs/Notices/20261224-47/20261224-47.pdf","noticeTitle":"Postponement of the SME IPO of Utazzo Services Pvt. Ltd","noticeExchange":"BSE","seen":"2026-12-28"}]}</script>
 <script>
-/* Equity offers. The saved list works without network access. */
+/* IPO calendar. The dated snapshot is independent of live quote refresh. */
 (()=>{
  'use strict';
  const by=id=>document.getElementById(id);
  const embedded=JSON.parse(by('ipoSeed').textContent);
- const app=document.querySelector('.app'), panel=by('ipoPanel'), query=by('ipoQuery'), board=by('ipoBoard');
+ const app=document.querySelector('.app'),panel=by('ipoPanel'),query=by('ipoQuery'),board=by('ipoBoard');
  const digits=n=>Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
  const money=n=>'₹'+digits(n);
- const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const clock=()=>new Date(Date.now()+19800000).toISOString();
- const human=(day,format='long')=>new Date(day+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:format==='short'?undefined:'numeric',weekday:format==='group'?'short':undefined});
- const isDay=s=>typeof s==='string' && /^20\d\d-\d\d-\d\d$/.test(s) && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
- const key='mm9.ipo.1:'+location.pathname.replace(/index\.html$/,'');
- const trusted=new Set(['zerodha.com','www.sebi.gov.in','translineindia.com','www.conceptia.in','oswalcables.com','www.etnownews.com','www.nseindia.in','www.nseindia.com','www.bseindia.com']);
+ const human=(day,format='long')=>day?new Date(day+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:format==='short'?undefined:'numeric',weekday:format==='group'?'short':undefined}):'Pending';
+ const timeLabel=value=>{try{return new Date(value).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:true})+' IST'}catch{return 'Unknown'}};
+ const isDay=s=>typeof s==='string'&&/^20\d\d-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().startsWith(s);
+ const timestamp=s=>typeof s==='string'&&Number.isFinite(Date.parse(s))&&Date.parse(s)<=Date.now()+600000;
+ const key='mm9.ipo.2:'+location.pathname.replace(/index\.html$/,'');
+ const trusted=new Set(['zerodha.com','www.sebi.gov.in','translineindia.com','www.conceptia.in','oswalcables.com','www.etnownews.com','www.nseindia.in','www.nseindia.com','www.bseindia.com','bseindia.com','nsearchives.nseindia.in','nsearchives.nseindia.com','tbtflow.com','sebi.gov.in']);
  const safeUrl=value=>{try{const u=new URL(value);return u.protocol==='https:'&&trusted.has(u.hostname)&&!u.username&&!u.password&&!u.port}catch{return false}};
  const positive=n=>Number.isFinite(n)&&n>0&&n<=100000000;
- function valid(data){
-  if(data?.schema!==1 || !isDay(data.checked)||data.checked>clock().slice(0,10)||!Array.isArray(data.issues)||data.issues.length>300)return false;
+ const codes=['pipeline','postponed','withdrawn','review'];
+ const states={all:'All',open:'Open',upcoming:'Upcoming',pipeline:'Pipeline',postponed:'Postponed / withdrawn',closed:'Closed',listed:'Listings',review:'To verify'};
+ function valid(x){
+  if(x?.schema!==1||x.enhanced!==true||!isDay(x.checked)||x.checked>clock().slice(0,10)||!timestamp(x.checkedAt)||!timestamp(x.updatedAt)||Date.parse(x.checkedAt)>Date.parse(x.updatedAt)||!Array.isArray(x.issues)||!Array.isArray(x.pipeline)||x.issues.length+x.pipeline.length>350)return false;
   const seen=new Set();
-  for(const r of data.issues){
+  for(const r of [...x.issues,...x.pipeline]){
    if(!r||typeof r.name!=='string'||!r.name.trim()||r.name.length>130||typeof r.symbol!=='string'||!/^[-A-Z0-9.&_]{1,30}$/.test(r.symbol)||seen.has(r.symbol))return false;
    seen.add(r.symbol);
-   if(!['SME','Mainboard'].includes(r.segment)||!isDay(r.opens)||!isDay(r.closes)||r.closes<r.opens)return false;
-   for(const f of ['allotment','unblocking','credit','listing'])if(r[f]!=null&&(!isDay(r[f])||r[f]<r.closes||r.listing&&r[f]>r.listing))return false;
-   if(!safeUrl(r.url)||r.document&&!safeUrl(r.document))return false;
+   if(!['SME','Mainboard','Pending'].includes(r.segment)||!safeUrl(r.url)||r.document&&!safeUrl(r.document)||r.noticeUrl&&!safeUrl(r.noticeUrl))return false;
+   for(const f of ['filing','noticeDate','seen','priorOpens','priorCloses','detailChecked'])if(r[f]!=null&&!isDay(r[f]))return false;
+   const undated=x.pipeline.includes(r);
+   if(undated){if(!codes.includes(r.status)||r.opens||r.closes)return false;}
+   else {
+    if(r.status||!isDay(r.opens)||!isDay(r.closes)||r.closes<r.opens||r.segment==='Pending')return false;
+    for(const f of ['allotment','unblocking','credit','listing'])if(r[f]!=null&&(!isDay(r[f])||r[f]<r.closes||r.listing&&r[f]>r.listing))return false;
+   }
    if((r.low!=null||r.high!=null)&&(!positive(r.low)||!positive(r.high)||r.high<r.low))return false;
    if(r.lot!=null&&(!positive(r.lot)||!Number.isInteger(r.lot))||r.minLots!=null&&(!Number.isInteger(r.minLots)||r.minLots<1||r.minLots>50))return false;
-   if(r.crore!=null&&!positive(r.crore))return false;
-   if(['sector','exchange','registrar','split','documentLabel'].some(f=>r[f]!=null&&(typeof r[f]!=='string'||r[f].length>250)))return false;
+   if(r.crore!=null&&!positive(r.crore)||r.listingGain!=null&&(!Number.isFinite(r.listingGain)||r.listingGain< -100||r.listingGain>100000))return false;
+   if(['sector','exchange','registrar','split','documentLabel','origin','note','noticeTitle','noticeExchange'].some(f=>r[f]!=null&&(typeof r[f]!=='string'||r[f].length>300)))return false;
   }
+  if(!x.sources||typeof x.sources!=='object'||Array.isArray(x.sources)||Object.keys(x.sources).length>8)return false;
+  for(const r of Object.values(x.sources))if(!r||!['ok','unavailable'].includes(r.state)||typeof r.label!=='string'||r.label.length>100||!safeUrl(r.url)||!timestamp(r.checkedAt))return false;
   return true;
  }
- let data=embedded, stage='all', busy=false,lastCheck=0,failed=false,lastKey='',noticeTimer;
- try{const saved=JSON.parse(localStorage.getItem(key));if(valid(saved)&&saved.checked>=data.checked)data=saved}catch{}
+ let data=embedded,stage='all',busy=false,lastCheck=0,failed=false,lastKey='',noticeTimer;
+ function age(x){return Date.parse(x.updatedAt)||0}
+ try{const saved=JSON.parse(localStorage.getItem(key));if(valid(saved)&&age(saved)>=age(data))data=saved}catch{}
+ const stale=(instant=clock())=>failed||data.sources?.schedule?.state!=='ok'||data.checked!==instant.slice(0,10)||Date.now()-Date.parse(data.checkedAt)>12*3600000;
+ function noticeCoverageMissing(r){
+  const exchange=String(r.exchange||'').toUpperCase();
+  const nse=!exchange||exchange.includes('NSE'),bse=!exchange||exchange.includes('BSE');
+  return (nse&&data.sources?.nseNotices?.state!=='ok')||(bse&&data.sources?.bseNotices?.state!=='ok');
+ }
  function phase(r,instant){
+  if(r.status)return r.status;
   const day=instant.slice(0,10),time=instant.slice(11,16);
-  if(day<r.opens || (day===r.opens && time<'10:00'))return 'upcoming';
-  if(day<r.closes || (day===r.closes && time<(r.segment==='SME'?'16:00':'17:00')))return 'open';
-  if(r.listing&&day<=r.listing)return 'wait';
-  return 'past';
- }
- function price(r){return !r.high?'Pending':r.high===r.low?money(r.high):money(r.low)+'–'+money(r.high)}
- const link=(href,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+escape(href)+'">'+escape(label)+' ↗</a>';
- const fact=(k,v,wide=false)=>v?'<div'+(wide?' class="wide"':'')+'><dt>'+k+'</dt><dd>'+escape(v)+'</dd></div>':'';
- function card(r,instant){
-  const state=phase(r,instant),today=instant.slice(0,10), shares=(r.lot||0)*(r.minLots||0), cost=shares&&r.high?money(shares*r.high):'Pending';
-  const fixed=r.low&&r.low===r.high;
-  const label=state==='wait'?'Bidding closed':state==='open'?(today===r.closes?'Closes today':'Open'):(r.opens===today?'Opens today':'Upcoming');
-  const dateLabel=state==='wait'?'Listing '+human(r.listing,'short'):human(r.opens,'short')+' – '+human(r.closes,'short');
-  const timeline=[['Opens',r.opens],['Closes',r.closes],['Allotment',r.allotment],['Refunds / unblocking',r.unblocking],['Shares credited',r.credit],['Listing',r.listing]];
-  const segment=r.segment==='SME';
-  const minText=shares?digits(r.minLots)+' lot'+(r.minLots===1?'':'s')+' · '+digits(shares)+' shares':'Lot details pending';
-  return `<details class="ipo-offer" data-code="${r.symbol}">
-   <summary>
-    <span class="ipo-title"><span>${escape(r.name)}</span><span class="ipo-tag${segment?' sme':''}">${r.segment}</span></span>
-    <span class="ipo-symbol">${escape(r.symbol)}${r.exchange?' &nbsp;·&nbsp; '+escape(r.exchange):''}</span>
-    <span class="ipo-price"><span><small>${fixed?'Fixed price':'Price band'}</small><b>${price(r)}</b></span><span><small>Shares / lot</small><b>${r.lot?digits(r.lot):'Pending'}</b></span><span><small>Min. bid${fixed?'':' at cap'}</small><b>${cost}</b></span></span>
-    <span class="ipo-actions"><span class="ipo-state ${state}">${label} · ${dateLabel}</span><span>Details <i aria-hidden="true"></i></span></span>
-   </summary>
-   <div class="ipo-body">
-    <div class="ipo-calc"><span><small>${segment?'Individual minimum':'Retail minimum'}</small>${minText}</span><strong>${cost}</strong></div>
-    ${shares&&r.high?'<p class="ipo-note">'+digits(shares)+' shares × '+money(r.high)+(fixed?' per share':' at the upper price')+'.</p>':''}
-    <dl class="ipo-facts">${fact('Business',r.sector)}${fact('Issue size',r.crore?money(r.crore)+' crore':null)}${fact('Offer structure',r.split,true)}${fact('Registrar',r.registrar,true)}</dl>
-    <div class="ipo-timeline"><h4>Issue schedule</h4>${timeline.map(([l,d])=>'<div class="ipo-row"><span>'+l+'</span><b>'+(d?human(d):'Pending')+'</b></div>').join('')}<p class="ipo-note">Dates after bidding closes are tentative.</p></div>
-    <div class="ipo-links">${link(r.url,'Schedule')}${r.document?link(r.document,r.documentLabel||'Filing'):''}<button type="button" data-dates="${r.symbol}">Save dates</button></div>
-   </div>
-  </details>`;
- }
- // A portable all-day calendar avoids changing the date in a different time zone.
- function saveDates(r){
-  const events=[['Opens',r.opens],['Closes',r.closes],['Allotment (tentative)',r.allotment],['Listing (tentative)',r.listing]];
-  const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
-  const iso=d=>d.replace(/-/g,'');
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MoneyMantra 9//Equity IPOs//EN','CALSCALE:GREGORIAN'];
-  events.forEach(([title,d],i)=>{
-   if(!d)return;
-   const end=new Date(Date.parse(d)+86400000).toISOString().slice(0,10);
-   lines.push('BEGIN:VEVENT','UID:'+r.symbol+'-'+r.opens+'-'+i+'@moneymantra9','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+iso(d),'DTEND;VALUE=DATE:'+iso(end),'SUMMARY:'+r.symbol+' IPO - '+title,'END:VEVENT');
-  });
-  lines.push('END:VCALENDAR','');
-  const a=document.createElement('a');a.download=r.symbol+'-IPO.ics';a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));
-  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
- }
- function render(){
-  const time=clock(),today=time.slice(0,10),q=query.value.trim().toLowerCase();
-  lastKey=time.slice(0,16);
-  by('ipoToday').textContent=human(today,'group');
-  by('ipoChecked').textContent='Data as of '+human(data.checked);
-  const warning=by('ipoAlert');
-  const old=today>data.checked;
-  warning.textContent=(failed?'Could not refresh. ':'')+(old||failed?'Showing saved dates. Check the exchange for new offers or changes.':'');
-  warning.hidden=!warning.textContent;
-  const matches=data.issues.filter(r=>(!board.value||r.segment===board.value)&&(!q||[r.symbol,r.name].join(' ').toLowerCase().includes(q)));
-  const active=matches.filter(r=>['upcoming','open'].includes(phase(r,time)));
-  const waiting=matches.filter(r=>phase(r,time)==='wait').sort((a,b)=>a.listing.localeCompare(b.listing)||a.name.localeCompare(b.name));
-  const rows=active.filter(r=>stage==='all'||phase(r,time)===stage);
-  const count=active.filter(r=>phase(r,time)==='open').length;
-  const counts={all:active.length,open:count,upcoming:active.length-count};
-  for(const el of by('ipoFilters').querySelectorAll('button')){
-   el.querySelector('span').textContent=counts[el.dataset.stage];el.setAttribute('aria-pressed',el.dataset.stage===stage);
+  if(r.biddingClosed||day>r.closes||day===r.closes&&time>=(r.segment==='SME'?'16:00':'17:00')){
+   if(r.listing&&day>=r.listing)return 'listed';
+   return 'closed';
   }
-  const onScreen=by('ipoResults');
-  const expanded=new Set([...onScreen.querySelectorAll('details[open]')].map(d=>d.dataset.code));
-  const wasFocused=onScreen.contains(document.activeElement)?document.activeElement:null;
-  const focusCode=wasFocused?.closest('[data-code]')?.dataset.code;
-  const focusIndex=focusCode?[...wasFocused.closest('[data-code]').querySelectorAll('summary,a,button')].indexOf(wasFocused):-1;
-  let html='';
-  const filter=board.value||q;
-  by('ipoSummary').textContent=!rows.length?'':stage==='all'&&!count&&!filter?(old?'No open offers in this saved calendar.':'No offers are open right now.'):rows.length+' offer'+(rows.length===1?'':'s')+' · Select a company for dates and details.';
-  for(const [kind,field,title] of [['open','closes','Closes'],['upcoming','opens','Opens']]){
-   const groups=new Map();
-   rows.filter(r=>phase(r,time)===kind).sort((a,b)=>a[field].localeCompare(b[field])||a.segment.localeCompare(b.segment)||a.name.localeCompare(b.name)).forEach(r=>{
-    if(!groups.has(r[field]))groups.set(r[field],[]);groups.get(r[field]).push(r);
-   });
-   for(const [day,offers] of groups){
-    html+='<h3 class="ipo-date">'+title+' '+human(day,'group')+'<span>'+offers.length+' IPO'+(offers.length===1?'':'s')+'</span></h3><div class="ipo-list">'+offers.map(r=>card(r,time)).join('')+'</div>';
+  if(stale(instant)||noticeCoverageMissing(r))return 'review';
+  if(day<r.opens||day===r.opens&&time<'10:00')return 'upcoming';
+  return 'open';
+ }
+ const group=(r,instant)=>{const p=phase(r,instant);return p==='withdrawn'?'postponed':p};
+ const price=r=>!r.high?'Pending':r.high===r.low?money(r.high):money(r.low)+'–'+money(r.high);
+ const link=(href,label)=>href&&safeUrl(href)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'">'+esc(label)+' ↗</a>':'';
+ const fact=(k,v,wide=false)=>v?'<div'+(wide?' class="wide"':'')+'><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>':'';
+ function card(r,instant){
+  const state=phase(r,instant),today=instant.slice(0,10),shares=(r.lot||0)*(r.minLots||0),cost=shares&&r.high?money(shares*r.high):'Pending',fixed=r.low&&r.low===r.high,segment=r.segment==='SME';
+  const label={open:r.exchangeConfirmed?'Open':(today===r.closes?'Closes today · reported':'Open · reported'),upcoming:r.opens===today?'Opens today':'Upcoming',pipeline:r.filing?'Draft filed · dates awaited':'Dates awaited',postponed:'Postponed · new dates awaited',withdrawn:'Withdrawn',review:'Verify schedule',closed:'Bidding closed',listed:r.listingGain!=null?'Listed':r.listing===today?'Listing scheduled today':'Listing date passed'}[state];
+  const dates=r.opens?human(r.opens,'short')+' – '+human(r.closes,'short'):'';
+  const oldDates=r.priorOpens&&r.priorCloses?'Previous dates '+human(r.priorOpens,'short')+' – '+human(r.priorCloses,'short'):'';
+  const timeline=[['Opens',r.opens],['Closes',r.closes],['Allotment',r.allotment],['Refunds / unblocking',r.unblocking],['Shares credited',r.credit],['Listing',r.listing]];
+  const minText=shares?digits(r.minLots)+' lot'+(r.minLots===1?'':'s')+' · '+digits(shares)+' shares':'Lot details pending';
+  const labelBoard=r.segment==='Pending'?'Segment pending':r.segment;
+  const undated=!r.opens;
+  const gain=state==='listed'&&r.listingGain!=null?'<div class="ipo-source-note">Reported listing return <strong style="color:'+(r.listingGain>=0?'#116759':'#ae3131')+'">'+(r.listingGain>0?'+':'')+digits(r.listingGain)+'%</strong></div>':'';
+  const detailNote=r.detailUnavailable?'Detail page unavailable. Confirm bid terms with the broker.':'';
+  return '<details class="ipo-offer" data-code="'+esc(r.symbol)+'"><summary>'+
+   '<span class="ipo-title"><span>'+esc(r.name)+'</span><span class="ipo-tag'+(segment?' sme':'')+'">'+esc(labelBoard)+'</span></span>'+
+   '<span class="ipo-symbol ipo-code">'+(r.symbol.startsWith('DRHP_')?'':esc(r.symbol)+(r.exchange?' &nbsp;·&nbsp; ':''))+(r.exchange?esc(r.exchange):r.symbol.startsWith('DRHP_')?'SEBI / exchange filing':'')+'</span>'+
+   (undated?'<div class="ipo-brief">'+esc(oldDates|| (r.filing?'SEBI filing '+human(r.filing):r.note||'Awaiting confirmed dates and bid terms.'))+'</div>':
+    '<span class="ipo-price"><span><small>'+(fixed?'Fixed price':'Price band')+'</small><b>'+price(r)+'</b></span><span><small>Shares / lot</small><b>'+(r.lot?digits(r.lot):'Pending')+'</b></span><span><small>Min. bid'+(fixed?'':' at cap')+'</small><b>'+cost+'</b></span></span>')+
+   gain+'<span class="ipo-actions"><span class="ipo-state '+state+'">'+esc(label+(dates&&['open','upcoming','review'].includes(state)?' · '+dates:r.listing&&['closed','listed'].includes(state)?' · '+human(r.listing,'short'):''))+'</span><span>Details <i aria-hidden="true"></i></span></span>'+
+   '</summary><div class="ipo-body">'+
+   (undated?'<p class="ipo-brief">'+esc(r.note||'Dates, price band and lot size to be announced.')+'</p>':state==='review'?'<p class="ipo-brief ipo-alert-text">Saved or conflicting terms. Verify current dates before bidding.</p>':
+    '<div class="ipo-calc"><span><small>'+(segment?'Individual minimum':'Retail minimum')+'</small>'+minText+'</span><strong>'+cost+'</strong></div>')+
+   (detailNote?'<p class="ipo-note">'+esc(detailNote)+'</p>':'')+
+   '<dl class="ipo-facts">'+fact('Business',r.sector)+fact('Issue size',r.crore?money(r.crore)+' crore':null)+fact('Offer structure',r.split,true)+fact('Registrar',r.registrar,true)+fact('SEBI filing / update',r.filing?human(r.filing):null,true)+fact('Notice date',r.noticeDate?human(r.noticeDate):null)+fact('Notice',r.noticeTitle,true)+fact('Source',r.origin,true)+'</dl>'+
+   (undated?'':'<div class="ipo-timeline"><h4>Issue schedule</h4>'+timeline.map(([l,d])=>'<div class="ipo-row"><span>'+l+'</span><b>'+human(d)+'</b></div>').join('')+'<p class="ipo-note">Post-close dates are tentative. A passed listing date alone does not confirm admission to trading.</p></div>')+
+   '<div class="ipo-links">'+link(r.url,r.origin==='SEBI draft filings'?'Filing':'Source')+(r.document!==r.url?link(r.document,r.documentLabel||'Filing'):'')+link(r.noticeUrl,'Exchange notice')+(!undated&&state!=='review'?'<button type="button" data-dates="'+esc(r.symbol)+'">Save dates</button>':'')+'</div></div></details>';
+ }
+ function saveDates(r){
+  if(!r.opens||phase(r,clock())==='review')return;
+  const events=[['Opens',r.opens],['Closes',r.closes],['Allotment (tentative)',r.allotment],['Listing (tentative)',r.listing]],stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',iso=d=>d.replace(/-/g,'');
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MoneyMantra 9//Equity IPOs//EN','CALSCALE:GREGORIAN'];
+  events.forEach(([title,d],i)=>{if(!d)return;const end=new Date(Date.parse(d)+86400000).toISOString().slice(0,10);
+   lines.push('BEGIN:VEVENT','UID:'+r.symbol+'-'+r.opens+'-'+i+'@moneymantra9','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+iso(d),'DTEND;VALUE=DATE:'+iso(end),'SUMMARY:'+r.symbol+' IPO - '+title,'END:VEVENT')});
+  lines.push('END:VCALENDAR','');const a=document.createElement('a');a.download=r.symbol+'-IPO.ics';a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ }
+ const all=()=>[...data.issues,...(data.pipeline||[])];
+ const order=['open','upcoming','pipeline','postponed','review','closed','listed'];
+ function render(){
+  const time=clock(),today=time.slice(0,10),q=query.value.trim().toLowerCase();lastKey=time.slice(0,16);
+  by('ipoToday').textContent=human(today,'group');
+  by('ipoChecked').textContent='Schedule '+timeLabel(data.checkedAt);
+  const warnings=[];
+  if(stale(time))warnings.push('Saved schedule. Verify dates before applying.');
+  if(Object.values(data.sources||{}).some(r=>r.state!=='ok'))warnings.push('Some sources unavailable. Check source status.');
+  if(failed)warnings.push('Could not fetch a newer published calendar.');
+  by('ipoAlert').textContent=warnings.join(' ');by('ipoAlert').hidden=!warnings.length;
+  by('ipoCoverage').innerHTML='<p>Last update '+esc(timeLabel(data.updatedAt))+'. The app checks the published calendar every 5 minutes while visible; scheduled source checks run several times daily.</p>'+Object.values(data.sources||{}).map(r=>'<div class="ipo-row"><span>'+link(r.url,r.label)+'</span><b>'+esc(r.state==='ok'?'Checked':'Unavailable')+'</b></div>').join('')+'<p>Public listings and selected recent draft filings; coverage can be incomplete. Exchange confirmations may be unavailable.</p>';
+  const matches=all().filter(r=>(!board.value||r.segment===board.value)&&(!q||[r.symbol,r.name].join(' ').toLowerCase().includes(q)));
+  const counts={all:matches.length};
+  for(const k of order)counts[k]=matches.filter(r=>group(r,time)===k).length;
+  for(const el of by('ipoFilters').querySelectorAll('button')){el.querySelector('span').textContent=counts[el.dataset.stage]||0;el.setAttribute('aria-pressed',el.dataset.stage===stage)}
+  const onScreen=by('ipoResults'),expanded=new Set([...onScreen.querySelectorAll('details[open]')].map(d=>d.dataset.code));
+  const wasFocused=onScreen.contains(document.activeElement)?document.activeElement:null,focusCode=wasFocused?.closest('[data-code]')?.dataset.code,focusIndex=focusCode?[...wasFocused.closest('[data-code]').querySelectorAll('summary,a,button')].indexOf(wasFocused):-1;
+  const rows=matches.filter(r=>stage==='all'||group(r,time)===stage);
+  by('ipoSummary').textContent=rows.length?rows.length+' '+(rows.length===1?'company':'companies')+' · Tap Details for terms and source.':'';
+  let out='';
+  for(const kind of order){
+   if(stage!=='all'&&stage!==kind)continue;
+   const subset=rows.filter(r=>group(r,time)===kind);
+   if(!subset.length)continue;
+   const field={open:'closes',upcoming:'opens',closed:'listing',listed:'listing',pipeline:'filing',postponed:'noticeDate',review:'priorOpens'}[kind];
+   subset.sort((a,b)=>{let cmp=(a[field]||'9999').localeCompare(b[field]||'9999');if(['listed','pipeline','postponed'].includes(kind)){cmp=(b[field]||'0000').localeCompare(a[field]||'0000')}return cmp||a.name.localeCompare(b.name)});
+   const limit=stage==='all'&&!q&&['pipeline','closed','listed','review','postponed'].includes(kind)?3:subset.length;
+   const shown=subset.slice(0,limit);
+   if(['open','upcoming'].includes(kind)){
+    for(const d of new Set(shown.map(r=>r[field]))){
+      const cards=shown.filter(r=>r[field]===d);out+='<h3 class="ipo-date">'+(kind==='open'?'Closes ':'Opens ')+human(d,'group')+'<span>'+cards.length+'</span></h3><div class="ipo-list">'+cards.map(r=>card(r,time)).join('')+'</div>';
+    }
+   }else{
+    out+='<h3 class="ipo-date">'+esc(states[kind])+'<span>'+subset.length+'</span></h3><div class="ipo-list">'+shown.map(r=>card(r,time)).join('')+'</div>';
+    if(limit<subset.length)out+='<div class="ipo-gap"><button type="button" data-show-stage="'+kind+'">View all '+subset.length+' '+esc(states[kind].toLowerCase())+' entries</button></div>';
    }
   }
-  if(!rows.length){
-   const msg=filter?'No offers match these filters.':stage==='open'?'No open offers in this calendar.':stage==='upcoming'?'No upcoming offers with confirmed dates in this calendar.':'No open or upcoming offers in this calendar.';
-   html+='<div class="ipo-empty">'+msg+(filter||stage!=='all'?'<div class="ipo-links"><button type="button" id="ipoClear">Show all offers</button></div>':' See the exchanges below for the latest announcements.')+'</div>';
-  }
-  if(stage==='all'&&waiting.length)html+='<details class="ipo-wait" data-code="pending"'+(!rows.length?' open':'')+'><summary>Closed · Scheduled listings ('+waiting.length+')</summary><div class="ipo-list">'+waiting.map(r=>card(r,time)).join('')+'</div></details>';
-  onScreen.innerHTML=html;
-  for(const d of onScreen.querySelectorAll('details')){
-   if(expanded.has(d.dataset.code))d.open=true;
-   if(d.dataset.code===focusCode&&focusIndex>=0)d.querySelectorAll('summary,a,button')[focusIndex]?.focus({preventScroll:true});
-  }
+  if(!rows.length)out='<div class="ipo-empty">No matching entries in this calendar. <div class="ipo-links"><button type="button" id="ipoClear">Show all offers</button></div></div>';
+  onScreen.innerHTML=out;
+  for(const d of onScreen.querySelectorAll('details')){if(expanded.has(d.dataset.code))d.open=true;if(d.dataset.code===focusCode&&focusIndex>=0)d.querySelectorAll('summary,a,button')[focusIndex]?.focus({preventScroll:true})}
  }
- faIPO=()=>{
-  const now=clock();
-  return {checked:data.checked,stale:failed||data.checked<now.slice(0,10),issues:data.issues.map(r=>({
-   name:r.name,symbol:r.symbol,segment:r.segment,opens:r.opens,closes:r.closes,allotment:r.allotment,listing:r.listing,low:r.low,high:r.high,lot:r.lot,minLots:r.minLots,state:phase(r,now)
-  })).filter(r=>r.state!=='past')};
- };
- const visible=()=>!panel.hidden && by('markets').classList.contains('active');
+ faIPO=()=>({checked:data.checked,stale:stale(clock()),issues:all().map(r=>({
+   name:r.name,symbol:r.symbol,segment:r.segment,opens:r.opens,closes:r.closes,allotment:r.allotment,listing:r.listing,low:r.low,high:r.high,lot:r.lot,minLots:r.minLots,state:phase(r,clock()),filing:r.filing,noticeDate:r.noticeDate,note:r.note
+ }))});
+ const visible=()=>!panel.hidden&&by('markets').classList.contains('active');
  async function read(url){
-  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),7000);
-  try{
-   const res=await fetch(url,{cache:'no-store',signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
-   if(!res.ok)throw Error('No calendar');
-   const x=await res.json();if(!valid(x))throw Error('Invalid calendar');return x;
-  }finally{clearTimeout(timer)}
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8500);
+  try{const res=await fetch(url,{cache:'no-store',signal:ctl.signal,credentials:'omit',referrerPolicy:'no-referrer'});if(!res.ok)throw Error('Calendar unavailable');const x=await res.json();if(!valid(x))throw Error('Invalid calendar');return x}finally{clearTimeout(timer)}
  }
  async function check(manual=false){
-  if(busy||!visible()||(!manual&&lastCheck&&Date.now()-lastCheck<(failed?300000:10800000)))return;
-  lastCheck=Date.now();
-  if(!/^https?:$/.test(location.protocol)){by('ipoRefresh').hidden=true;return}
-  busy=true;const btn=by('ipoRefresh');
-  const label=btn.lastChild;clearTimeout(noticeTimer);
-  if(manual)label.textContent='Checking…';btn.disabled=true;btn.setAttribute('aria-busy','true');
-  const urls=['./ipo-calendar.json'];
-  if(location.hostname==='pranavgangurde-mm9.github.io' && location.pathname.startsWith('/moneymantra9-market-intelligence/')){
-   urls.push('https://raw.githubusercontent.com/pranavgangurde-mm9/moneymantra9-market-intelligence/main/ipo-calendar.json');
-  }
+  if(busy||!manual&&lastCheck&&Date.now()-lastCheck<300000||!manual&&!visible())return;
+  lastCheck=Date.now();if(!/^https?:$/.test(location.protocol)){by('ipoRefresh').hidden=true;return}
+  busy=true;const btn=by('ipoRefresh'),label=btn.lastChild;clearTimeout(noticeTimer);if(manual)label.textContent='Checking…';btn.disabled=true;btn.setAttribute('aria-busy','true');
+  const nonce='?v='+Math.floor(Date.now()/60000),urls=['./ipo-calendar.json'+nonce];
+  if(location.hostname==='pranavgangurde-mm9.github.io'&&location.pathname.startsWith('/moneymantra9-market-intelligence/'))urls.push('https://raw.githubusercontent.com/pranavgangurde-mm9/moneymantra9-market-intelligence/main/ipo-calendar.json'+nonce);
   try{
-   const results=await Promise.allSettled(urls.map(read));
-   const before=JSON.stringify(data);
+   const results=await Promise.allSettled(urls.map(read)),before=age(data);
    failed=true;
-   for(const r of results)if(r.status==='fulfilled'&&r.value.checked>=data.checked){data=r.value;failed=false}
-   if(before!==JSON.stringify(data)){
-    try{localStorage.setItem(key,JSON.stringify(data))}catch{}
-   }
+   for(const r of results)if(r.status==='fulfilled'&&age(r.value)>=age(data)){data=r.value;failed=false}
+   if(age(data)>before){try{localStorage.setItem(key,JSON.stringify(data))}catch{}}
    if(visible())render();
-  }finally{
-   busy=false;btn.disabled=false;btn.removeAttribute('aria-busy');
-   if(manual&&!failed){label.textContent='Checked';noticeTimer=setTimeout(()=>{label.textContent='Refresh'},2500)}
-   else label.textContent='Refresh';
-  }
+  }finally{busy=false;btn.disabled=false;btn.removeAttribute('aria-busy');if(manual&&!failed){label.textContent='Checked';noticeTimer=setTimeout(()=>{label.textContent='Refresh'},2500)}else label.textContent='Refresh'}
  }
- by('ipoFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-stage]');if(b){stage=b.dataset.stage;render()}});
- board.addEventListener('change',render);query.addEventListener('input',render);
- by('ipoResults').addEventListener('click',e=>{
-  const btn=e.target.closest('button');if(!btn)return;
+ function selectStage(which){if(!states[which])return;stage=which;render()}
+ by('ipoFilters').addEventListener('click',e=>{const b=e.target.closest('button[data-stage]');if(b)selectStage(b.dataset.stage)});
+ board.addEventListener('change',render);query.addEventListener('input',()=>{if(query.value.trim()&&stage!=='all')stage='all';render()});
+ by('ipoResults').addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;
   if(btn.id==='ipoClear'){stage='all';board.value='';query.value='';render();by('ipoFilters').querySelector('button').focus()}
+  else if(btn.dataset.showStage){selectStage(btn.dataset.showStage);by('ipoFilters').scrollIntoView({block:'nearest'});by('ipoFilters').querySelector('[data-stage="'+btn.dataset.showStage+'"]')?.focus()}
   else if(btn.dataset.dates){const issue=data.issues.find(r=>r.symbol===btn.dataset.dates);if(issue)saveDates(issue)}
  });
  by('ipoRefresh').addEventListener('click',()=>check(true));
- function sync(){
-  app.classList.toggle('mm9-ipo',visible());
-  if(visible()){render();check()}
- }
- function select(on){
-  panel.hidden=!on;by('ipoOverview').hidden=on;
-  for(const [btn,pressed] of [[by('ipoCalendarBtn'),on],[by('ipoOverviewBtn'),!on]]){
-   btn.classList.toggle('active',pressed);btn.setAttribute('aria-pressed',pressed);
-  }
-  sync();
- }
- by('ipoCalendarBtn').addEventListener('click',()=>select(true));
- by('ipoOverviewBtn').addEventListener('click',()=>select(false));
+ function sync(){app.classList.toggle('mm9-ipo',visible());if(visible()){render();check()}}
+ function select(on){panel.hidden=!on;by('ipoOverview').hidden=on;for(const [btn,pressed] of [[by('ipoCalendarBtn'),on],[by('ipoOverviewBtn'),!on]]){btn.classList.toggle('active',pressed);btn.setAttribute('aria-pressed',pressed)}sync()}
+ by('ipoCalendarBtn').addEventListener('click',()=>select(true));by('ipoOverviewBtn').addEventListener('click',()=>select(false));
  document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',sync));
- function tick(){
-  if(document.hidden||!visible())return;
-  const now=clock().slice(0,16);
-  if(lastKey!==now){
-   const newDay=lastKey.slice(0,10)!==now.slice(0,10);
-   if(newDay)lastCheck=0;
-   if(newDay||data.issues.some(r=>phase(r,lastKey)!==phase(r,now)))render();
-   else lastKey=now;
-  }
-  check();
- }
+ function tick(){if(document.hidden||!visible())return;const now=clock().slice(0,16);if(lastKey!==now){if(lastKey.slice(0,10)!==now.slice(0,10))lastCheck=0;render()}check()}
  setInterval(tick,15000);document.addEventListener('visibilitychange',tick);window.addEventListener('online',()=>check(true));
+ // Fetch on first app load too, so AI answers can use the published snapshot
+ // without requiring the user to open Markets first.
+ setTimeout(()=>check(true),1200);
 })();
+
 </script>
 </body>
 </html>
