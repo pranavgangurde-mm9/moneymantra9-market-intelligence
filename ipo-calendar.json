@@ -2,38 +2,38 @@
   "schema": 1,
   "enhanced": true,
   "checked": "2026-12-29",
-  "checkedAt": "2026-12-29T15:06:22+05:30",
-  "updatedAt": "2026-12-29T15:06:22+05:30",
+  "checkedAt": "2026-12-29T18:36:32+05:30",
+  "updatedAt": "2026-12-29T18:36:32+05:30",
   "sources": {
     "schedule": {
       "state": "ok",
       "label": "Zerodha schedule",
       "url": "https://zerodha.com/ipo/",
-      "checkedAt": "2026-12-29T15:06:22+05:30"
+      "checkedAt": "2026-12-29T18:36:32+05:30"
     },
     "filings": {
       "state": "ok",
       "label": "SEBI draft filings",
       "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&smid=10&ssid=15",
-      "checkedAt": "2026-12-29T15:06:22+05:30"
+      "checkedAt": "2026-12-29T18:36:32+05:30"
     },
     "bseNotices": {
       "state": "ok",
       "label": "BSE notice index (TBTflow)",
       "url": "https://tbtflow.com/circulars/bse",
-      "checkedAt": "2026-12-29T15:06:22+05:30"
+      "checkedAt": "2026-12-29T18:36:32+05:30"
     },
     "nseNotices": {
       "state": "ok",
       "label": "NSE notice index (TBTflow)",
       "url": "https://tbtflow.com/circulars/nse",
-      "checkedAt": "2026-12-29T15:06:22+05:30"
+      "checkedAt": "2026-12-29T18:36:32+05:30"
     },
     "nseIssues": {
       "state": "unavailable",
       "label": "NSE direct issue feed",
       "url": "https://www.nseindia.in/api/ipo-current-issue",
-      "checkedAt": "2026-12-29T15:06:22+05:30"
+      "checkedAt": "2026-12-29T18:36:32+05:30"
     }
   },
   "issues": [
@@ -214,6 +214,7 @@
       "listing": "2026-12-23",
       "low": 68.0,
       "high": 72.0,
+      "listingGain": 2.0,
       "biddingClosed": true
     },
     {
@@ -228,6 +229,7 @@
       "listing": "2026-12-23",
       "low": 104.0,
       "high": 110.0,
+      "listingGain": 2.0,
       "biddingClosed": true
     },
     {
@@ -242,6 +244,7 @@
       "listing": "2026-12-24",
       "low": 774.0,
       "high": 819.0,
+      "listingGain": 19.0,
       "biddingClosed": true
     },
     {
@@ -256,6 +259,7 @@
       "listing": "2026-12-24",
       "low": 404.0,
       "high": 425.0,
+      "listingGain": 19.0,
       "biddingClosed": true
     },
     {
@@ -270,6 +274,7 @@
       "listing": "2026-12-24",
       "low": 114.0,
       "high": 120.0,
+      "listingGain": -9.0,
       "biddingClosed": true
     },
     {
@@ -284,6 +289,7 @@
       "listing": "2026-12-24",
       "low": 255.0,
       "high": 268.0,
+      "listingGain": -10.0,
       "biddingClosed": true
     },
     {
@@ -298,6 +304,7 @@
       "listing": "2026-12-24",
       "low": 145.0,
       "high": 153.0,
+      "listingGain": 9.0,
       "biddingClosed": true
     },
     {
@@ -312,6 +319,7 @@
       "listing": "2026-12-28",
       "low": 512.0,
       "high": 539.0,
+      "listingGain": 55.0,
       "biddingClosed": true,
       "lot": 27,
       "minLots": 1,
@@ -332,6 +340,7 @@
       "listing": "2026-12-28",
       "low": 71.0,
       "high": 75.0,
+      "listingGain": 8.0,
       "biddingClosed": true,
       "lot": 1600,
       "minLots": 2,
@@ -627,7 +636,7 @@
       "filing": "2026-12-29",
       "seen": "2026-12-29",
       "origin": "SEBI draft filings",
-      "note": "Draft filing or update published; subscription dates unannounced."
+      "note": "SEBI draft filing / update published. Subscription dates unannounced."
     },
     {
       "symbol": "BOAT",
@@ -989,6 +998,19 @@
       "seen": "2026-12-28",
       "origin": "SEBI draft filings",
       "note": "SEBI draft filing / update published. Subscription dates unannounced."
+    },
+    {
+      "symbol": "DRHP_BD18A2DDE869",
+      "name": "S.D. International Limited",
+      "segment": "Pending",
+      "status": "pipeline",
+      "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/s-d-international-limited-addendum-to-drhp_106515.html",
+      "document": "https://www.sebi.gov.in/filings/public-issues/dec-2026/s-d-international-limited-addendum-to-drhp_106515.html",
+      "documentLabel": "SEBI draft filing",
+      "filing": "2026-12-29",
+      "seen": "2026-12-29",
+      "origin": "SEBI draft filings",
+      "note": "Draft filing or update published; subscription dates unannounced."
     },
     {
       "symbol": "DRHP_160D46BA5DF8",
