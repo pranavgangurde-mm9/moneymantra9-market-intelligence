@@ -1,39 +1,39 @@
 {
   "schema": 1,
   "enhanced": true,
-  "checked": "2026-12-30",
-  "checkedAt": "2026-12-30T21:30:31+05:30",
-  "updatedAt": "2026-12-30T21:30:31+05:30",
+  "checked": "2026-12-31",
+  "checkedAt": "2026-12-31T01:45:06+05:30",
+  "updatedAt": "2026-12-31T01:45:06+05:30",
   "sources": {
     "schedule": {
       "state": "ok",
       "label": "Zerodha schedule",
       "url": "https://zerodha.com/ipo/",
-      "checkedAt": "2026-12-30T21:30:31+05:30"
+      "checkedAt": "2026-12-31T01:45:06+05:30"
     },
     "filings": {
       "state": "ok",
       "label": "SEBI draft filings",
       "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&smid=10&ssid=15",
-      "checkedAt": "2026-12-30T21:30:31+05:30"
+      "checkedAt": "2026-12-31T01:45:06+05:30"
     },
     "bseNotices": {
       "state": "ok",
       "label": "BSE notice index (TBTflow)",
       "url": "https://tbtflow.com/circulars/bse",
-      "checkedAt": "2026-12-30T21:30:31+05:30"
+      "checkedAt": "2026-12-31T01:45:06+05:30"
     },
     "nseNotices": {
       "state": "ok",
       "label": "NSE notice index (TBTflow)",
       "url": "https://tbtflow.com/circulars/nse",
-      "checkedAt": "2026-12-30T21:30:31+05:30"
+      "checkedAt": "2026-12-31T01:45:06+05:30"
     },
     "nseIssues": {
       "state": "unavailable",
       "label": "NSE direct issue feed",
       "url": "https://www.nseindia.in/api/ipo-current-issue",
-      "checkedAt": "2026-12-30T21:30:31+05:30"
+      "checkedAt": "2026-12-31T01:45:06+05:30"
     }
   },
   "issues": [
@@ -147,7 +147,7 @@
       "segment": "SME",
       "name": "Alps Digital Devices",
       "url": "https://zerodha.com/ipo/465050/alps-digital-devices",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-15",
       "closes": "2026-12-17",
@@ -162,7 +162,7 @@
       "segment": "SME",
       "name": "Dasra Healthcare",
       "url": "https://zerodha.com/ipo/465016/dasra-healthcare",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-15",
       "closes": "2026-12-17",
@@ -177,7 +177,7 @@
       "segment": "SME",
       "name": "Meta Tech Ventures",
       "url": "https://zerodha.com/ipo/465021/meta-tech-ventures",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-15",
       "closes": "2026-12-17",
@@ -192,7 +192,7 @@
       "segment": "SME",
       "name": "Paptech Corp",
       "url": "https://zerodha.com/ipo/465028/paptech-corp",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-15",
       "closes": "2026-12-17",
@@ -207,7 +207,7 @@
       "segment": "Mainboard",
       "name": "Sillverton Industries",
       "url": "https://zerodha.com/ipo/419916/silverton-industries",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-16",
       "closes": "2026-12-18",
@@ -222,7 +222,7 @@
       "segment": "Mainboard",
       "name": "Svatantra Microfin",
       "url": "https://zerodha.com/ipo/465169/svatantra-microfin",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-16",
       "closes": "2026-12-18",
@@ -237,7 +237,7 @@
       "segment": "Mainboard",
       "name": "APPL Containers",
       "url": "https://zerodha.com/ipo/465174/appl-containers",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-17",
       "closes": "2026-12-21",
@@ -252,7 +252,7 @@
       "segment": "Mainboard",
       "name": "Carlsberg India",
       "url": "https://zerodha.com/ipo/463795/carlsberg-india",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-17",
       "closes": "2026-12-21",
@@ -267,7 +267,7 @@
       "segment": "SME",
       "name": "Harit Industries",
       "url": "https://zerodha.com/ipo/465452/harit-industries",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-17",
       "closes": "2026-12-21",
@@ -282,7 +282,7 @@
       "segment": "Mainboard",
       "name": "Hotel Polo Towers",
       "url": "https://zerodha.com/ipo/465183/hotel-polo-towers",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-17",
       "closes": "2026-12-21",
@@ -297,7 +297,7 @@
       "segment": "Mainboard",
       "name": "Ujin Pharma",
       "url": "https://zerodha.com/ipo/465286/ujin-pharma",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-17",
       "closes": "2026-12-21",
@@ -312,7 +312,7 @@
       "segment": "Mainboard",
       "name": "Anjali LabTech",
       "url": "https://zerodha.com/ipo/465421/anjali-labtech",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-18",
       "closes": "2026-12-22",
@@ -333,7 +333,7 @@
       "segment": "SME",
       "name": "Apar Advertisers",
       "url": "https://zerodha.com/ipo/465456/apar-advertisers",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-18",
       "closes": "2026-12-22",
@@ -354,7 +354,7 @@
       "segment": "SME",
       "name": "Eco Fuel Systems (India)",
       "url": "https://zerodha.com/ipo/465570/eco-fuel-systems-india",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-21",
       "closes": "2026-12-23",
@@ -375,7 +375,7 @@
       "segment": "SME",
       "name": "Neptune Holidays",
       "url": "https://zerodha.com/ipo/465566/neptune-holidays",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-21",
       "closes": "2026-12-23",
@@ -396,7 +396,7 @@
       "segment": "Mainboard",
       "name": "Krishna Buildspace",
       "url": "https://zerodha.com/ipo/465577/krishna-buildspace",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-22",
       "closes": "2026-12-24",
@@ -416,7 +416,7 @@
       "segment": "SME",
       "name": "Maharaja Polyfab",
       "url": "https://zerodha.com/ipo/465727/maharaja-polyfab",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-22",
       "closes": "2026-12-24",
@@ -436,7 +436,7 @@
       "segment": "Mainboard",
       "name": "Sagar Defence Engineering",
       "url": "https://zerodha.com/ipo/465712/sagar-defence-engineering",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-22",
       "closes": "2026-12-24",
@@ -459,7 +459,7 @@
       "segment": "Mainboard",
       "name": "Supreet Chemicals",
       "url": "https://zerodha.com/ipo/465574/supreet-chemicals",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-22",
       "closes": "2026-12-24",
@@ -479,13 +479,14 @@
       "segment": "SME",
       "name": "Conceptia Technologies",
       "url": "https://zerodha.com/ipo/465842/conceptia-technologies",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-28",
       "closes": "2026-12-30",
       "listing": "2027-01-04",
       "low": 77.0,
       "high": 81.0,
+      "biddingClosed": true,
       "exchange": "NSE SME",
       "registrar": "Integrated Registry Management Services",
       "sector": "Engineering design software and services",
@@ -498,20 +499,21 @@
       "credit": "2027-01-01",
       "crore": 21.07,
       "split": "New shares only",
-      "detailChecked": "2026-12-30"
+      "detailChecked": "2026-12-31"
     },
     {
       "symbol": "OSWALCABLE",
       "segment": "Mainboard",
       "name": "Oswal Cables",
       "url": "https://zerodha.com/ipo/440848/oswal-cables",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-28",
       "closes": "2026-12-30",
       "listing": "2027-01-04",
       "low": 100.0,
       "high": 106.0,
+      "biddingClosed": true,
       "exchange": "NSE & BSE",
       "registrar": "MUFG Intime India",
       "sector": "Power cables and conductors",
@@ -525,20 +527,21 @@
       "credit": "2027-01-01",
       "crore": 435,
       "split": "₹300 cr in new shares and ₹135 cr from selling shareholders",
-      "detailChecked": "2026-12-30"
+      "detailChecked": "2026-12-31"
     },
     {
       "symbol": "SFIL",
       "segment": "Mainboard",
       "name": "Shriram Food Industry",
       "url": "https://zerodha.com/ipo/466093/shriram-food-industry",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-28",
       "closes": "2026-12-30",
       "listing": "2027-01-04",
       "low": 52.0,
       "high": 57.0,
+      "biddingClosed": true,
       "exchange": "NSE & BSE",
       "registrar": "MUFG Intime India",
       "sector": "Rice processing and exports",
@@ -551,20 +554,21 @@
       "credit": "2027-01-01",
       "crore": 150.43,
       "split": "₹120.79 cr in new shares and ₹29.64 cr from selling shareholders",
-      "detailChecked": "2026-12-30"
+      "detailChecked": "2026-12-31"
     },
     {
       "symbol": "TRANSLINE",
       "segment": "Mainboard",
       "name": "Transline Technologies",
       "url": "https://zerodha.com/ipo/440628/transline-technologies",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "opens": "2026-12-28",
       "closes": "2026-12-30",
       "listing": "2027-01-04",
       "low": 252.0,
       "high": 265.0,
+      "biddingClosed": true,
       "exchange": "NSE & BSE",
       "registrar": "Bigshare Services",
       "sector": "Video surveillance and biometrics",
@@ -577,7 +581,7 @@
       "credit": "2027-01-01",
       "crore": 429.07,
       "split": "Offer for sale only. The company receives no proceeds.",
-      "detailChecked": "2026-12-30"
+      "detailChecked": "2026-12-31"
     }
   ],
   "pipeline": [
@@ -599,7 +603,7 @@
       "segment": "Mainboard",
       "name": "Acko Technology & Services Limited",
       "url": "https://zerodha.com/ipo/447335/acko",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "SEBI draft filing / update published. Subscription dates unannounced.",
@@ -612,7 +616,7 @@
       "segment": "Mainboard",
       "name": "Anarock Property Consultants",
       "url": "https://zerodha.com/ipo/466546/anarock-property-consultants",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -622,7 +626,7 @@
       "segment": "Mainboard",
       "name": "Avaada Electro",
       "url": "https://zerodha.com/ipo/462474/avaada-electro",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -645,7 +649,7 @@
       "segment": "Mainboard",
       "name": "BOAT",
       "url": "https://zerodha.com/ipo/390366/boat",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -655,7 +659,7 @@
       "segment": "Mainboard",
       "name": "Casagrand Premier Builder",
       "url": "https://zerodha.com/ipo/415831/casagrand-premier-builder",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -704,7 +708,7 @@
       "segment": "Mainboard",
       "name": "Cult.fit",
       "url": "https://zerodha.com/ipo/409435/cult-fit",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -714,7 +718,7 @@
       "segment": "Mainboard",
       "name": "Eldeco Infrastructure and Properties",
       "url": "https://zerodha.com/ipo/466550/eldeco-infrastructure-and-properties",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -750,7 +754,7 @@
       "segment": "Mainboard",
       "name": "Hero Fincorp",
       "url": "https://zerodha.com/ipo/390195/hero-fincorp",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -760,7 +764,7 @@
       "segment": "Mainboard",
       "name": "Hindustan Coca-Cola Beverages",
       "url": "https://zerodha.com/ipo/431206/hindustan-coca-cola-beverages",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -783,7 +787,7 @@
       "segment": "Mainboard",
       "name": "Indian Gas Exchange",
       "url": "https://zerodha.com/ipo/466560/indian-gas-exchange",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -806,7 +810,7 @@
       "segment": "Mainboard",
       "name": "Inox Clean Energy",
       "url": "https://zerodha.com/ipo/459911/inox-clean-energy",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -816,7 +820,7 @@
       "segment": "Mainboard",
       "name": "JSW One Platforms",
       "url": "https://zerodha.com/ipo/463665/jsw-one-platforms",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -839,7 +843,7 @@
       "segment": "Mainboard",
       "name": "MakeMyTrip",
       "url": "https://zerodha.com/ipo/444843/makemytrip",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -875,7 +879,7 @@
       "segment": "Mainboard",
       "name": "Muthoot FinCorp",
       "url": "https://zerodha.com/ipo/466536/466536",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -911,7 +915,7 @@
       "segment": "Mainboard",
       "name": "NLC India Renewables Limited",
       "url": "https://zerodha.com/ipo/466458/nlc-india-renewables",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "SEBI draft filing / update published. Subscription dates unannounced.",
@@ -924,7 +928,7 @@
       "segment": "Mainboard",
       "name": "Parle Products",
       "url": "https://zerodha.com/ipo/447344/parle-products",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -934,7 +938,7 @@
       "segment": "Mainboard",
       "name": "PhonePe Limited",
       "url": "https://zerodha.com/ipo/406555/phonepe",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "SEBI draft filing / update published. Subscription dates unannounced.",
@@ -960,7 +964,7 @@
       "segment": "Mainboard",
       "name": "Prestige Hospitality Ventures",
       "url": "https://zerodha.com/ipo/414398/prestige-hospitality-ventures",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -983,7 +987,7 @@
       "segment": "Mainboard",
       "name": "Ratnadeep Retail",
       "url": "https://zerodha.com/ipo/466557/ratnadeep-retail",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -993,7 +997,7 @@
       "segment": "Mainboard",
       "name": "Razorpay Software Limited",
       "url": "https://zerodha.com/ipo/465851/razorpay",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "SEBI draft filing / update published. Subscription dates unannounced.",
@@ -1058,7 +1062,7 @@
       "segment": "Mainboard",
       "name": "South Eastern Coalfields",
       "url": "https://zerodha.com/ipo/466452/south-eastern-coalfields",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -1074,14 +1078,14 @@
       "filing": "2026-12-30",
       "seen": "2026-12-30",
       "origin": "SEBI draft filings",
-      "note": "Draft filing or update published; subscription dates unannounced."
+      "note": "SEBI draft filing / update published. Subscription dates unannounced."
     },
     {
       "symbol": "SUBWAY",
       "segment": "Mainboard",
       "name": "Subway",
       "url": "https://zerodha.com/ipo/466554/subway",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -1104,7 +1108,7 @@
       "segment": "Mainboard",
       "name": "Tata Sons",
       "url": "https://zerodha.com/ipo/458508/tata-sons",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -1114,7 +1118,7 @@
       "segment": "Mainboard",
       "name": "Upstox",
       "url": "https://zerodha.com/ipo/455729/upstox",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -1137,7 +1141,7 @@
       "segment": "Mainboard",
       "name": "Zepto",
       "url": "https://zerodha.com/ipo/391072/zepto",
-      "seen": "2026-12-30",
+      "seen": "2026-12-31",
       "origin": "Zerodha schedule",
       "status": "pipeline",
       "note": "Broker watch list; subscription dates unannounced."
@@ -1162,7 +1166,7 @@
       "noticeUrl": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261224-47/20261224-47.pdf",
       "noticeTitle": "Postponement of the SME IPO of Utazzo Services Pvt. Ltd",
       "noticeExchange": "BSE",
-      "seen": "2026-12-30"
+      "seen": "2026-12-31"
     }
   ]
 }
