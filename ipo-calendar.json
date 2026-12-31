@@ -2,38 +2,38 @@
   "schema": 1,
   "enhanced": true,
   "checked": "2026-12-31",
-  "checkedAt": "2026-12-31T14:56:35+05:30",
-  "updatedAt": "2026-12-31T14:56:35+05:30",
+  "checkedAt": "2026-12-31T18:14:22+05:30",
+  "updatedAt": "2026-12-31T18:14:22+05:30",
   "sources": {
     "schedule": {
       "state": "ok",
       "label": "Zerodha schedule",
       "url": "https://zerodha.com/ipo/",
-      "checkedAt": "2026-12-31T14:56:35+05:30"
+      "checkedAt": "2026-12-31T18:14:22+05:30"
     },
     "filings": {
       "state": "ok",
       "label": "SEBI draft filings",
       "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&smid=10&ssid=15",
-      "checkedAt": "2026-12-31T14:56:35+05:30"
+      "checkedAt": "2026-12-31T18:14:22+05:30"
     },
     "bseNotices": {
       "state": "ok",
       "label": "BSE notice index (TBTflow)",
       "url": "https://tbtflow.com/circulars/bse",
-      "checkedAt": "2026-12-31T14:56:35+05:30"
+      "checkedAt": "2026-12-31T18:14:22+05:30"
     },
     "nseNotices": {
       "state": "ok",
       "label": "NSE notice index (TBTflow)",
       "url": "https://tbtflow.com/circulars/nse",
-      "checkedAt": "2026-12-31T14:56:35+05:30"
+      "checkedAt": "2026-12-31T18:14:22+05:30"
     },
     "nseIssues": {
       "state": "unavailable",
       "label": "NSE direct issue feed",
       "url": "https://www.nseindia.in/api/ipo-current-issue",
-      "checkedAt": "2026-12-31T14:56:35+05:30"
+      "checkedAt": "2026-12-31T18:14:22+05:30"
     }
   },
   "issues": [
