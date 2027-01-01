@@ -2,38 +2,38 @@
   "schema": 1,
   "enhanced": true,
   "checked": "2027-01-01",
-  "checkedAt": "2027-01-01T15:17:29+05:30",
-  "updatedAt": "2027-01-01T15:17:29+05:30",
+  "checkedAt": "2027-01-01T18:44:02+05:30",
+  "updatedAt": "2027-01-01T18:44:02+05:30",
   "sources": {
     "schedule": {
       "state": "ok",
       "label": "Zerodha schedule",
       "url": "https://zerodha.com/ipo/",
-      "checkedAt": "2027-01-01T15:17:29+05:30"
+      "checkedAt": "2027-01-01T18:44:02+05:30"
     },
     "filings": {
       "state": "ok",
       "label": "SEBI draft filings",
       "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&smid=10&ssid=15",
-      "checkedAt": "2027-01-01T15:17:29+05:30"
+      "checkedAt": "2027-01-01T18:44:02+05:30"
     },
     "bseNotices": {
       "state": "ok",
       "label": "BSE notice index (TBTflow)",
       "url": "https://tbtflow.com/circulars/bse",
-      "checkedAt": "2027-01-01T15:17:29+05:30"
+      "checkedAt": "2027-01-01T18:44:02+05:30"
     },
     "nseNotices": {
       "state": "ok",
       "label": "NSE notice index (TBTflow)",
       "url": "https://tbtflow.com/circulars/nse",
-      "checkedAt": "2027-01-01T15:17:29+05:30"
+      "checkedAt": "2027-01-01T18:44:02+05:30"
     },
     "nseIssues": {
       "state": "unavailable",
       "label": "NSE direct issue feed",
       "url": "https://www.nseindia.in/api/ipo-current-issue",
-      "checkedAt": "2027-01-01T15:17:29+05:30"
+      "checkedAt": "2027-01-01T18:44:02+05:30"
     }
   },
   "issues": [
@@ -612,6 +612,19 @@
       "filing": "2026-12-24"
     },
     {
+      "symbol": "DRHP_5440FB8E6703",
+      "name": "Aggcon Equipments Limited",
+      "segment": "Pending",
+      "status": "pipeline",
+      "url": "https://www.sebi.gov.in/filings/public-issues/jan-2027/aggcon-equipments-limited-drhp_106613.html",
+      "document": "https://www.sebi.gov.in/filings/public-issues/jan-2027/aggcon-equipments-limited-drhp_106613.html",
+      "documentLabel": "SEBI draft filing",
+      "filing": "2027-01-01",
+      "seen": "2027-01-01",
+      "origin": "SEBI draft filings",
+      "note": "Draft filing or update published; subscription dates unannounced."
+    },
+    {
       "symbol": "ANAROCK",
       "segment": "Mainboard",
       "name": "Anarock Property Consultants",
@@ -1139,12 +1152,15 @@
     {
       "symbol": "ZEPTO",
       "segment": "Mainboard",
-      "name": "Zepto",
+      "name": "Zepto Limited",
       "url": "https://zerodha.com/ipo/391072/zepto",
       "seen": "2027-01-01",
       "origin": "Zerodha schedule",
       "status": "pipeline",
-      "note": "Broker watch list; subscription dates unannounced."
+      "note": "SEBI draft filing / update published. Subscription dates unannounced.",
+      "filing": "2027-01-01",
+      "document": "https://www.sebi.gov.in/filings/public-issues/jan-2027/zepto-limited-addendum-to-udrhp-i_106611.html",
+      "documentLabel": "SEBI draft filing"
     },
     {
       "symbol": "UTAZZO",
